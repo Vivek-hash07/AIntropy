@@ -1,0 +1,6 @@
+numpy>=1.26
+pillow>=10
+pixeltable>=0.4
+imageio-ffmpeg>=0.5
+torch
+transformers>=4.44,<5
