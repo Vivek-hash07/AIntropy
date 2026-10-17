@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: setup download test benchmark classify intent-benchmark intent-classify compress-benchmark compress-decide
+.PHONY: setup download test benchmark classify intent-benchmark intent-classify compress-benchmark compress-decide chunk-benchmark chunk
 
 setup:
 	python3 -m venv .venv
@@ -29,3 +29,9 @@ compress-benchmark:
 
 compress-decide:
 	$(PYTHON) -m aintropy_compress decide $(VIDEO)
+
+chunk-benchmark:
+	$(PYTHON) -m aintropy_chunker benchmark
+
+chunk:
+	$(PYTHON) -m aintropy_chunker chunk $(VIDEO) --class $(CLASS)

@@ -1,3 +1,102 @@
+# Intelligent chunking
+
+A cutter for one video. It returns time spans. A later component reads those spans, pulls out events and objects, and indexes them. This one does not embed, caption, or search.
+
+The customer's corpus mixes meetings, screen shares, surveillance, sports, concerts, and gameplay. One boundary rule is wrong for all of them: a shot cut splits a rally, and a silence cut ignores a slide change. The cutter takes a class, from the chunk router or from the caller, and runs that class's rule. On this sample the class is the Video-MME silver label, so the numbers below are the cut, not the router.
+
+## Commands
+
+```bash
+python -m aintropy_chunker benchmark
+python -m aintropy_chunker chunk path/to/video.mp4 --class sports
+```
+
+`make chunk-benchmark` and `make chunk VIDEO=path/to/video.mp4 CLASS=sports` run the same steps.
+
+`benchmark` writes `results/chunk_benchmark.json` and the spans to `results/chunks.jsonl`.
+
+## What a chunk is
+
+A chunk is a half-open time span with a kind: `play`, `break`, `speech`, `gap`, `event`, `idle`, `slide`, `package`, `hud`, `phrase`, or `scene`. The span is what gets indexed. The kind tells the indexer whether the span is the thing a question would name (a play, a slide, an event) or the stretch between those things.
+
+Every class is one forward pass:
+
+1. Decode gray frames at a fixed rate, 48×27. Speech classes add a second pass that reads mono audio and never touches the picture.
+2. Turn the samples into one score: luma change, center motion, border motion, the bottom strip, or loudness.
+3. Open and close spans with hysteresis, or at local peaks, then bridge short gaps, drop flickers, and split anything longer than that class's cap at the quietest interior sample.
+4. Pad the boundary by a fixed overlap so an action sitting on the cut is still inside a span.
+
+Rates and caps are in `aintropy_chunker/taxonomy.py`. They were set before this run.
+
+| Class | Used for | Boundary | Sample | Cap |
+| --- | --- | --- | --- | --- |
+| meeting | Meeting, no screen share | Speech versus silence | 1 fps + audio | 5–90 s |
+| meeting_screen | Meeting with a shared screen | Silence, plus a luma jump for a slide | 2 fps + audio | 3–60 s |
+| surveillance | Static cameras | Motion above the 90th percentile. The rest is `idle` | 2 fps | 0.5–30 s |
+| sports | Field, court, track | Play versus break from motion | 4 fps | 2–45 s |
+| gameplay | HUD-driven play | Center motion, plus a border change only while the center is quiet | 4 fps | 2–20 s |
+| performance | Concert, stage, magic | Shot peaks and audio onsets | 2 fps + audio | 4–60 s |
+| podcast | Lecture, interview | Same speech rule as a meeting | 1 fps + audio | 5–90 s |
+| news | Broadcast news | Speech, plus a lower-third change that is also a shot change above the strip | 2 fps + audio | 4–90 s |
+| narrative, lifestyle | Film, travel, fashion | Shot peaks | 2 fps | 2–45 s |
+| wildlife | Slow observation | Only the strongest peaks, so a long take stays one span | 1 fps | 8–180 s |
+| egocentric | Hands, craft, food | Motion, shorter cap than sports | 4 fps | 2–30 s |
+| generic | Router abstained | Shot peaks, 30 s cap | 2 fps | 2–30 s |
+
+`concert` is the performance cutter. A meeting without a screen is the speech cutter. A ticker that only moves the bottom strip does not open a news package; the picture above the strip has to change too.
+
+## Cost and scale
+
+Work per video is proportional to its duration. The sample rate does not grow with the file, and no video is compared with another. A corpus of any size is the sum of independent jobs.
+
+On this sample, 25.9 hours, the decode is 1.72 seconds per minute of source. Short videos cost 1.44 s/min and long videos 1.77 s/min, so an hour does not get more expensive per minute than a minute does. Four workers finished the 90 files in about 12 minutes of wall clock, 45 core-minutes. At the same 4-vCPU rate used for the compression estimate, that is about $0.03.
+
+The whole pass emits 14,707 spans and covers every video from start to end. A second upload of the same file can skip the decode; the span list is the cache key's payload. Nothing in the cutter has a term in (number of videos)² or (duration)².
+
+## Score
+
+Video-MME has no human chunk boundaries. The reference is computed from the same samples with a rule that is not the cutter: runs or peaks above the 80th percentile. Production hysteresis uses the 60th and 35th, surveillance uses the 90th, and shot peaks use the 90th. A reference event that no span contains whole is a split. A span that holds more events than the class allows is a merge. Regret is half of each. Lower is better.
+
+Two baselines see the same samples. Uniform cuts the file into windows of that class's cap. Generic is shot peaks for every class, 2–30 s, no audio.
+
+| System | Regret |
+| --- | ---: |
+| Uniform windows | 0.449 |
+| Generic shot peaks | 0.304 |
+| Class cutter | **0.225** |
+
+81% of spans fall inside the class duration band, overlap included. Coverage is 1.
+
+| Class | Videos | Cutter | Generic | Uniform | Mean span |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| sports | 18 | **0.106** | 0.316 | 0.465 | 7.8 s |
+| gameplay | 3 | **0.111** | 0.256 | 0.354 | 5.4 s |
+| egocentric | 11 | **0.097** | 0.280 | 0.382 | 6.6 s |
+| performance | 11 | **0.280** | 0.391 | 0.474 | 3.2 s |
+| podcast | 18 | **0.182** | 0.199 | 0.429 | 11.9 s |
+| narrative | 7 | 0.323 | 0.320 | 0.429 | 5.6 s |
+| lifestyle | 11 | 0.332 | 0.331 | 0.486 | 5.5 s |
+| news | 4 | 0.428 | 0.391 | 0.504 | 5.6 s |
+| wildlife | 7 | 0.426 | 0.361 | 0.500 | 31.9 s |
+
+Sports, gameplay, and egocentric are where a shot cutter is the wrong tool, and that is where the gap is largest. Narrative and lifestyle use shot peaks, so they tie the generic baseline and both beat uniform windows. Wildlife is cut sparsely on purpose; the reference counts ordinary peaks the policy refuses, and the generic cutter scores better on that definition. News still trails the generic cutter: the reference treats lower-third peaks as events, and the policy ignores a peak that is only the ticker.
+
+Meetings, screen shares, and surveillance are implemented and covered by tests. This sample has no silver label for them, so they are not in the table.
+
+## Deployment
+
+The chunk router picks the class. This cutter does not. A worker handles one video: probe, decode at the class rate, write the span list, delete the samples. Workers do not talk. p95 time is a property of duration and the sample rate, not of how many other videos are in the corpus.
+
+The indexer that consumes `results/chunks.jsonl` is a different job. It should skip `idle`, `break`, and `gap` when the question is about an event, and keep them when the question is about what happened in between.
+
+## Limitations
+
+The reference is a percentile of the same pixels, not a person marking rallies and slides. A class can lose that score by doing what it was built to do. Wildlife is the clear case.
+
+Gray 48×27 cannot read a lower-third's words or a HUD's digits. It can see that the strip changed. Speech is loudness, not a speaker id, so two people talking over each other stay one span. A meeting that shares a screen for ten seconds inside an hour is still one class for the whole file; mixed videos want the chunker to be re-run on spans, which is another linear pass, not a different algorithm.
+
+Per-video regrets and the span lists: `results/chunk_benchmark.json`, `results/chunks.jsonl`.
+
 # Lossy conversion
 
 A metadata gate in front of Qwen3-VL captioning. It does not re-encode the corpus. It decides which files should be replaced by a smaller proxy, and which proxy that is.
