@@ -1,3 +1,153 @@
+# Query-intent router
+
+A lightweight router for an incoming question. It chooses the index that should retrieve the evidence: a frame, a section, or the whole video.
+
+The benchmark is the [Video-MME 10% sample](https://huggingface.co/datasets/aintropy-ai/video-mme-sample10) (90 videos, 270 questions). Scores below are out-of-fold on those questions. The upload-time chunk router is documented further down. One decides how a video is cut. This one decides which of those cuts a question reads. They do not call each other.
+
+## Commands
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python -m aintropy_intent download
+python -m unittest discover -s tests -v
+python -m aintropy_intent benchmark
+python -m aintropy_intent classify "How many bridges can be spotted in the video?"
+```
+
+`make setup`, `make test`, `make intent-benchmark`, and `make intent-classify QUERY="How many bridges can be spotted in the video?"` run the same steps.
+
+`download` fetches the questions and the manifest. It does not fetch the videos. This router never opens one.
+
+Benchmark output is `results/intent_benchmark.json`. The fitted router is `results/intent_router.joblib`.
+
+## What the router decides
+
+Every Video-MME task type in the sample maps onto one scope. The map is `SILVER_MAP` in `aintropy_intent/taxonomy.py`. It was fixed before the benchmark. Video-MME does not annotate retrieval scope, so the task type is a proxy, and the limitations section says where the proxy is noisy.
+
+| Scope | Task types | Questions | Treatment |
+| --- | --- | ---: | --- |
+| frame | OCR, spatial perception, object recognition, attribute perception | 93 | Keyframe index and OCR posting list. Return frames. Do not expand the hit in time. |
+| section | Action recognition, action reasoning, temporal perception, temporal reasoning, spatial reasoning, object reasoning | 121 | Clip embeddings and subtitle segments. Return the span plus one neighboring chunk on each side. |
+| whole_video | Information synopsis, counting | 56 | One summary embedding per video and the full transcript as a document. Return the video. |
+
+A frame question on a podcast still reads the sparse frames the chunk router stored for that video. The scope picks the index. The chunk class picks what is inside it.
+
+Confidence 0.50 is fixed in `taxonomy.py` and was not tuned. Three-way chance is 1/3. Below 0.50 the router fans out to all three indexes and merges them. A fan-out costs 0.45, which is more than answering a section question from the whole-video index (0.40) and less than missing a section by reading only a frame (0.85).
+
+## Feature engineering
+
+The feature code sees the question string and nothing else. Options, the answer letter, `task_type`, domain, and duration are not features. Those would leak the silver label, and an open query has no options.
+
+The shipped vector has 25 numbers, all counted from the string:
+
+- **Length.** `log(1 + characters)`, `log(1 + tokens)`, token count, mean token length, clause marks (commas, semicolons, and the word "and").
+- **Shape.** Share of letters that are uppercase, share of characters that are digits, and whether the question contains a quote.
+- **Question word.** A one-hot of the first wh-word in the first eight tokens: what, why, how, when, where, which, who.
+- **Scope cues.** Counts of fixed phrases and words. `cue_count` is "how many", "how often", "exact number". `cue_whole` is synopsis wording ("what is this video about", "primary focus", "main topic"). `cue_frame` is color, clothing, and on-screen layout ("what color", "wearing", "on the left", "on the screen"). `cue_order` is chronological order and sequence. `cue_section` is "how did", "what happened", "at the end", "just after". Single-word buckets cover temporal, spatial, attribute, on-screen text, and causal wording.
+
+"in the video" is on almost every question here, so it is not a cue. "how much" and "number of" are shared with on-screen figures, so they are not count cues. The lists are in `aintropy_intent/features.py`.
+
+A 128-bucket hash of content unigrams and bigrams was the other candidate. English stopwords are removed before the hash, so "how many" stays in `cue_count` instead of being thrown away as two stopwords. Collisions add or subtract at random (`alternate_sign`) so they do not systematically push one class. Each feature is z-scored inside the training fold. The classifier is L2 logistic regression, `C=1`, with balanced class weights. `C` was not grid-searched.
+
+The hash does not ship. On the same folds it raised retrieval regret from 0.192 to 0.212 and dropped macro-F1 from 0.604 to 0.534. The content words are names from one video ("lava", "Polonius"), and the split keeps a video entirely on one side, so those n-grams do not transfer. The deploy rule was fixed first: ship the hand cues unless the hash beats them by more than 0.01 regret. It did not. The shipped model is 25 × 3 weights plus 3 intercepts: 78 parameters, and a model file of 3,037 bytes.
+
+A depth-3 gradient boosting tree on the hashed vectors scored 0.597 macro-F1 and 0.198 regret. It did not beat the linear cues, and it was not eligible to ship. The linear model is the one on the query path.
+
+Why this model and not a language model: a 7B model is accurate at reading a question and far too slow and large to run on every query. Routing needs the scope cues (a count, a color, an order), which these features count directly. The lexicon rule in the results is those same cues with no fitted weights, so the coefficients have to earn their keep.
+
+## Deployment
+
+On paper this is a stateless CPU function on the query path, in front of the indexes. The cost does not grow with the number of videos. The classifier only chooses an index. The index lookup is downstream and is not in the latency below.
+
+1. A query arrives as a string. The worker lowercases it, collapses whitespace, and counts the 25 cues. No GPU, no video, no hash on this path.
+2. The logistic regression returns a scope and a probability. At or above 0.50, the worker queries that index and follows the treatment in the table. Below 0.50, it queries all three and merges, keeping a frame hit that falls inside a returned span.
+3. The route is cached on a hash of the normalized question. A repeated query does not recompute the vector.
+4. Workers scale horizontally. One question does not talk to another. p95 latency is a property of counting phrases in a short string.
+5. A daily audit samples routes for a human or a heavier model. Drift in the scope mix, in confidence, and in audit disagreement is the page to watch. The linear model can be refit from that audit set without changing the feature code.
+
+The fitted file `results/intent_router.joblib` is the artifact a worker loads. It was fit on all 270 questions for deployment. The numbers in the benchmark are not from that fit. They are from stratified 5-fold predictions grouped by video, so each question is scored by a model that did not train on it or on the other questions from the same video. Five folds leave every scope in every training fold.
+
+## Metrics
+
+Standard scores:
+
+- **Accuracy** and **balanced accuracy**. Balanced accuracy is the mean of per-scope recall, so whole-video (56 questions) counts as much as section (121).
+- **Macro-F1** and **weighted-F1**. Macro-F1 is the headline classification score, because a router that always returns section does not use the other two indexes.
+- **Cohen's kappa**. Agreement after correcting for a chance guess.
+
+Task-specific scores:
+
+- **Retrieval regret.** For a true scope `y` and a predicted scope `ŷ`:
+  - `0` if they match
+  - `0.15 + 0.70 * under + 0.25 * over` otherwise
+  - `under` is how many ranks the prediction narrowed, `over` is how many it widened
+  - Rank is 2 for frame, 1 for section, and 0 for whole_video
+  - The reported regret is the mean of those costs divided by `1.55` (the cost of sending a whole-video question to the frame index). It lies in `[0, 1]`. Lower is better.
+- **Under-retrieve rate.** The fraction of questions sent to a narrower index than they need. This is the failure that drops evidence.
+- **Regret with fan-out.** If the top probability is below 0.50, the question pays the fan-out cost `0.45` instead of the predicted scope cost. The threshold was fixed before the run.
+
+Uncertainty is a stratified bootstrap: questions are resampled with replacement inside each scope, 1000 times, and the 2.5 and 97.5 percentiles are the 95% interval.
+
+Baselines on the same folds: majority scope, the untaught lexicon rule, logistic regression on the 25 cues plus the 128 hash buckets, and the depth-3 tree on those hashed vectors.
+
+## Results
+
+Out-of-fold on all 270 questions. Each score is from a model that did not train on that question or on its video. The 95% intervals are a stratified bootstrap with 1000 resamples.
+
+| System | Macro-F1 | Balanced accuracy | Cohen's kappa | Retrieval regret | Under-retrieve rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Majority (always section) | 0.206 | 0.333 | 0.000 | 0.203 | 0.207 |
+| Lexicon rule | 0.547 | 0.548 | 0.304 | **0.145** | **0.126** |
+| Hash plus cues (153 features) | 0.534 | 0.544 | 0.266 | 0.212 | 0.230 |
+| Depth-3 tree on the hash | 0.597 | 0.584 | 0.336 | 0.198 | 0.226 |
+| Router (25 cues) | **0.604** | **0.615** | **0.379** | 0.192 | 0.207 |
+
+Router macro-F1 95% interval: 0.544 to 0.661. Retrieval regret 95% interval: 0.159 to 0.222. Plain accuracy is 0.596 and weighted F1 is 0.598.
+
+Sending low-confidence questions (top probability under 0.50) to all three indexes lowers regret from 0.192 to 0.183. That fires on 33% of questions. Many of those are "which of the following" with no scope cue, and a flat probability is the case fan-out is for.
+
+| Scope | Precision | Recall | F1 | Questions |
+| --- | ---: | ---: | ---: | ---: |
+| frame | 0.50 | 0.56 | 0.53 | 93 |
+| section | 0.68 | 0.57 | 0.62 | 121 |
+| whole_video | 0.62 | 0.71 | 0.66 | 56 |
+
+The largest weights match the treatments. Whole-video loads on `cue_count` (+1.24) and `cue_whole` (+0.88). Frame loads on `cue_frame` (+0.96) and against "why" and synopsis cues. Section loads against `cue_count` (−1.04) and on `q_how` (+0.59) and `cue_order` (+0.54).
+
+| Task type | Scope | Accuracy | Questions |
+| --- | --- | ---: | ---: |
+| Counting Problem | whole_video | 0.950 | 20 |
+| Temporal Reasoning | section | 0.882 | 17 |
+| Attribute Perception | frame | 0.759 | 29 |
+| Spatial Perception | frame | 0.750 | 4 |
+| Action Reasoning | section | 0.708 | 24 |
+| Information Synopsis | whole_video | 0.583 | 36 |
+| Object Recognition | frame | 0.550 | 40 |
+| Object Reasoning | section | 0.537 | 41 |
+| Temporal Perception | section | 0.400 | 5 |
+| Action Recognition | section | 0.385 | 26 |
+| Spatial Reasoning | section | 0.375 | 8 |
+| OCR Problems | frame | 0.250 | 20 |
+
+Counting and temporal order are where the wording and the scope agree, and that is where the router is sharp. OCR is where they do not: "what is the driving range of Tesla Model X" is a frame in the crosswalk because the figure is on screen, and the sentence has no frame cue.
+
+The lexicon rule has the lowest regret (0.145) and the worst frame recall (0.183, F1 0.286, against the router's frame F1 0.528). It sends almost everything that is not a count or a synopsis to the section index. A section lookup of a frame question costs only 0.40 in this metric, so refusing the frame index looks cheap. The router is the system that actually uses all three treatments. Its under-retrieve rate ties the majority (0.207): it recovers whole-video questions (recall 0.71) and pays that back with section questions sent to frames (40 of 121). Twelve whole-video questions are sent all the way to frames, which is the worst pair.
+
+Latency is the phrase counts, not the dot product. Median 0.146 ms per question, 95th percentile 0.207 ms, measured on the shipped path with the hash turned off. The fitted file is 3,037 bytes.
+
+Full confusion matrix, coefficients, and per-question predictions: `results/intent_benchmark.json`.
+
+## Limitations
+
+The silver labels are task types. A counting question about "the first few seconds" is still whole-video in the map, because dropping a span corrupts a count, even when the wording names a section. An attribute question about how lava changes color is a frame in the map and a change over time in the sentence. An OCR question often asks for a number or a name and never says that the answer is written down. Some errors are the crosswalk.
+
+The cues are English. A question with none of them falls through to a flat probability and then to fan-out, which is the safe path. The router reads one question at a time. It does not resolve "the same man" back to an earlier query, and it does not open the video to check that the thing being asked about is visible.
+
+The regret metric under-prices a correct frame route. Use macro-F1 when the question is whether all three indexes are actually selected. Use regret when the question is whether evidence was dropped.
+
 # Chunking-route video classifier
 
 A lightweight router for an incoming video. It does not describe the video. It chooses the chunker that should index it: gameplay, sports, egocentric footage, podcast, wildlife, performance, narrative, news, or lifestyle.
@@ -138,86 +288,6 @@ Sports is the class where a wrong chunker drops the most events, and it is the c
 Latency is the decode, not the dot product. Median 0.24 seconds per video, 95th percentile 0.33 seconds. Per minute of source video the median is 0.026 seconds, so an hour is still a fraction of a second of work. The fitted file is 9,590 bytes.
 
 Full confusion matrix, coefficients, and per-video predictions: `results/benchmark.json`.
-
-I checked the motion-only regret number - I guessed 0.307 and 0.289 and majority kappa 0 and family 0.200 and under 0.533. I need to verify those before leaving them in the README. Let me get exact baseline numbers. I printed a command... the function results might come back. I already have the command running in parallel. I'll wait and fix if wrong.
-
-Looking at my StrReplace, I used numbers I didn't fully verify for majority balanced accuracy, kappa, family, underchunk, and motion details. I MUST verify and correct.
-
-Let me read the command output when it returns. I'll call the numbers again if needed after this.
-
-Also I said majority balanced accuracy 0.111 which is 1/9 if it always predicts one class... balanced accuracy is mean recall. If majority always predicts sports, sports recall is 1 and others 0, balanced accuracy = 1/9 = 0.111. Yes if the majority class is sports (18/90) and it's the same in every fold. Sports is the unique mode. Recall of sports = 1, others 0, balanced = 1/9 ≈ 0.111. Good.
-
-Kappa of a constant predictor is 0. Yes.
-
-Family accuracy: if always predict sports, family is "play". True play family is gameplay+sports = 21/90 = 0.233, not 0.200. I wrote 0.200 which is accuracy not family accuracy. NEED TO FIX.
-
-Under-chunk: sports rank is 2, so predicting sports never under-chunks (rank 2 is max). Under-chunk rate would be 0 if we always predict sports! Because rank(pred)=2 which is never less than rank(true). I wrote 0.533 which is WRONG.
-
-Majority regret: predicting sports for everyone:
-- sports: 0
-- gameplay: same family 0.25
-- egocentric: rank 2 vs 2, different family: under=0, over=0, cost=0.40
-- podcast: rank 0 vs 2, over=2, cost=0.40+0.70=1.10
-- wildlife: rank 1 vs 2, over=1, cost=0.40+0.35=0.75
-- performance, narrative, lifestyle: rank 1, cost=0.75
-- news: rank 0, cost=1.10
-
-Counts:
-sports 18 * 0 = 0
-gameplay 3 * 0.25 = 0.75
-egocentric 11 * 0.40 = 4.4
-podcast 18 * 1.10 = 19.8
-wildlife 7 * 0.75 = 5.25
-performance 11 * 0.75 = 8.25
-narrative 7 * 0.75 = 5.25
-news 4 * 1.10 = 4.4
-lifestyle 11 * 0.75 = 8.25
-
-Sum = 0.75+4.4+19.8+5.25+8.25+5.25+4.4+8.25 = let's add
-0.75+4.4=5.15
-5.15+19.8=24.95
-24.95+5.25=30.2
-30.2+8.25=38.45
-38.45+5.25=43.7
-43.7+4.4=48.1
-48.1+8.25=56.35
-mean = 56.35/90 = 0.6261
-normalized = 0.6261/2.40 = 0.2609
-
-Wait that doesn't match the first run's reported majority regret of 0.594. So my assumption that majority is always sports might be wrong if folds have different majorities... Sports is 18, podcast is 18. TIE. The majority in a fold depends on which are held out!
-
-Stratified 3-fold: each class is split evenly. Sports 18 → 12 train, 6 test each fold. Podcast 18 → 12 train, 6 test. They're tied in every training fold!
-
-np.unique order then argmax: if counts tie, argmax returns the first max. np.unique sorts labels. "podcast" vs "sports": podcast < sports alphabetically, so unique order puts podcast first if counts are equal... argmax returns the first index of the max count. If both have count 12, the one that appears first in the sorted unique array wins.
-
-Alphabetically: egocentric, gameplay, lifestyle, narrative, news, performance, podcast, sports, wildlife.
-podcast comes before sports. If counts are equal, podcast wins.
-
-So majority baseline predicts podcast every time (tie break by sorted label).
-
-Then:
-accuracy = 18/90 = 0.2. Matches the reported 0.2. Good, it's podcast not sports? 18/90=0.2. Both sports and podcast are 18. Accuracy 0.2 matches either.
-
-macro-F1 of always-podcast:
-podcast f1 = 2*1*1/(1+1) wait precision = 18/90 = 0.2, recall = 1, f1 = 2*0.2*1/(1.2) = 0.333
-others f1 = 0
-macro = 0.333/9 = 0.037. Yes matches 0.037. So it's a single class. Could be either sports or podcast since both have n=18 and f1 would be the same 0.333 for that class.
-
-Family accuracy if always podcast (speech family): speech is podcast+news = 22/90 = 0.244.
-If always sports (play): 21/90 = 0.233.
-
-Under-chunk if always podcast (rank 0): underchunk whenever true rank > 0.
-rank 0: podcast 18 + news 4 = 22, not under
-rank 1: wildlife 7 + performance 11 + narrative 7 + lifestyle 11 = 36
-rank 2: gameplay 3 + sports 18 + egocentric 11 = 32
-under rate = 68/90 = 0.756
-
-Regret if always podcast:
-I should just read the JSON. I already launched that command. I'll fix the README table once I have exact numbers.
-
-I put wrong majority numbers. Must fix before finishing.
-
-Motion-only numbers I also guessed. Fix those too.
 
 ## Limitations
 

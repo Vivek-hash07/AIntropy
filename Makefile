@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: setup download test benchmark classify
+.PHONY: setup download test benchmark classify intent-benchmark intent-classify
 
 setup:
 	python3 -m venv .venv
@@ -17,3 +17,9 @@ benchmark:
 
 classify:
 	$(PYTHON) -m aintropy_classifier classify $(VIDEO)
+
+intent-benchmark:
+	$(PYTHON) -m aintropy_intent benchmark
+
+intent-classify:
+	$(PYTHON) -m aintropy_intent classify $(QUERY)

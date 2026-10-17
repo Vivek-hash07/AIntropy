@@ -1,0 +1,2690 @@
+{
+  "dataset": "aintropy-ai/video-mme-sample10",
+  "n_questions": 270,
+  "n_videos": 90,
+  "feature_version": 1,
+  "deployed_feature_mode": "hand",
+  "deploy_rule": "Out-of-fold retrieval regret. The hand-only model ships only if it beats the hashed model by more than 0.01. Otherwise the hash ships, because a fixed lexicon misses paraphrases.",
+  "model": "StandardScaler + L2 logistic regression (C=1, class_weight=balanced)",
+  "validation": "stratified group 5-fold by video_id, shuffle, seed 42. Questions from the same video stay in one fold.",
+  "labels_are": "silver crosswalk from Video-MME task_type, not human retrieval labels",
+  "full_regret": 0.21242532855436078,
+  "hand_regret": 0.19223416965352447,
+  "router": {
+    "accuracy": 0.5962962962962963,
+    "balanced_accuracy": 0.6145578110387495,
+    "macro_f1": 0.6035658093802995,
+    "weighted_f1": 0.5975461344635318,
+    "cohen_kappa": 0.37868136044081324,
+    "retrieval_regret": 0.19223416965352447,
+    "mean_pair_cost": 0.29796296296296293,
+    "underretrieve_rate": 0.2074074074074074,
+    "per_class": [
+      {
+        "label": "frame",
+        "precision": 0.5,
+        "recall": 0.5591397849462365,
+        "f1": 0.5279187817258884,
+        "support": 93
+      },
+      {
+        "label": "section",
+        "precision": 0.6831683168316832,
+        "recall": 0.5702479338842975,
+        "f1": 0.6216216216216216,
+        "support": 121
+      },
+      {
+        "label": "whole_video",
+        "precision": 0.6153846153846154,
+        "recall": 0.7142857142857143,
+        "f1": 0.6611570247933884,
+        "support": 56
+      }
+    ],
+    "labels": [
+      "frame",
+      "section",
+      "whole_video"
+    ],
+    "confusion_matrix": [
+      [
+        52,
+        28,
+        13
+      ],
+      [
+        40,
+        69,
+        12
+      ],
+      [
+        12,
+        4,
+        40
+      ]
+    ]
+  },
+  "full_model": {
+    "accuracy": 0.5259259259259259,
+    "balanced_accuracy": 0.5435000402009199,
+    "macro_f1": 0.5339288953878711,
+    "weighted_f1": 0.524889025513294,
+    "cohen_kappa": 0.2656027539896726,
+    "retrieval_regret": 0.21242532855436078,
+    "mean_pair_cost": 0.3292592592592592,
+    "underretrieve_rate": 0.22962962962962963,
+    "per_class": [
+      {
+        "label": "frame",
+        "precision": 0.44086021505376344,
+        "recall": 0.44086021505376344,
+        "f1": 0.44086021505376344,
+        "support": 93
+      },
+      {
+        "label": "section",
+        "precision": 0.5714285714285714,
+        "recall": 0.5289256198347108,
+        "f1": 0.5493562231759657,
+        "support": 121
+      },
+      {
+        "label": "whole_video",
+        "precision": 0.5692307692307692,
+        "recall": 0.6607142857142857,
+        "f1": 0.6115702479338843,
+        "support": 56
+      }
+    ],
+    "labels": [
+      "frame",
+      "section",
+      "whole_video"
+    ],
+    "confusion_matrix": [
+      [
+        41,
+        38,
+        14
+      ],
+      [
+        43,
+        64,
+        14
+      ],
+      [
+        9,
+        10,
+        37
+      ]
+    ]
+  },
+  "hand_only": {
+    "accuracy": 0.5962962962962963,
+    "balanced_accuracy": 0.6145578110387495,
+    "macro_f1": 0.6035658093802995,
+    "weighted_f1": 0.5975461344635318,
+    "cohen_kappa": 0.37868136044081324,
+    "retrieval_regret": 0.19223416965352447,
+    "mean_pair_cost": 0.29796296296296293,
+    "underretrieve_rate": 0.2074074074074074,
+    "per_class": [
+      {
+        "label": "frame",
+        "precision": 0.5,
+        "recall": 0.5591397849462365,
+        "f1": 0.5279187817258884,
+        "support": 93
+      },
+      {
+        "label": "section",
+        "precision": 0.6831683168316832,
+        "recall": 0.5702479338842975,
+        "f1": 0.6216216216216216,
+        "support": 121
+      },
+      {
+        "label": "whole_video",
+        "precision": 0.6153846153846154,
+        "recall": 0.7142857142857143,
+        "f1": 0.6611570247933884,
+        "support": 56
+      }
+    ],
+    "labels": [
+      "frame",
+      "section",
+      "whole_video"
+    ],
+    "confusion_matrix": [
+      [
+        52,
+        28,
+        13
+      ],
+      [
+        40,
+        69,
+        12
+      ],
+      [
+        12,
+        4,
+        40
+      ]
+    ]
+  },
+  "majority_baseline": {
+    "accuracy": 0.44814814814814813,
+    "balanced_accuracy": 0.3333333333333333,
+    "macro_f1": 0.20630861040068202,
+    "weighted_f1": 0.27737046509425023,
+    "cohen_kappa": 0.0,
+    "retrieval_regret": 0.20262843488649934,
+    "mean_pair_cost": 0.314074074074074,
+    "underretrieve_rate": 0.2074074074074074,
+    "per_class": [
+      {
+        "label": "frame",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 93
+      },
+      {
+        "label": "section",
+        "precision": 0.44814814814814813,
+        "recall": 1.0,
+        "f1": 0.618925831202046,
+        "support": 121
+      },
+      {
+        "label": "whole_video",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 56
+      }
+    ],
+    "labels": [
+      "frame",
+      "section",
+      "whole_video"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        93,
+        0
+      ],
+      [
+        0,
+        121,
+        0
+      ],
+      [
+        0,
+        56,
+        0
+      ]
+    ]
+  },
+  "lexicon_rule": {
+    "accuracy": 0.5888888888888889,
+    "balanced_accuracy": 0.548043273116587,
+    "macro_f1": 0.5467350467350468,
+    "weighted_f1": 0.5412838523949636,
+    "cohen_kappa": 0.30363864491844406,
+    "retrieval_regret": 0.14492234169653523,
+    "mean_pair_cost": 0.22462962962962962,
+    "underretrieve_rate": 0.1259259259259259,
+    "per_class": [
+      {
+        "label": "frame",
+        "precision": 0.6538461538461539,
+        "recall": 0.1827956989247312,
+        "f1": 0.2857142857142857,
+        "support": 93
+      },
+      {
+        "label": "section",
+        "precision": 0.5283018867924528,
+        "recall": 0.9256198347107438,
+        "f1": 0.6726726726726727,
+        "support": 121
+      },
+      {
+        "label": "whole_video",
+        "precision": 0.9375,
+        "recall": 0.5357142857142857,
+        "f1": 0.6818181818181818,
+        "support": 56
+      }
+    ],
+    "labels": [
+      "frame",
+      "section",
+      "whole_video"
+    ],
+    "confusion_matrix": [
+      [
+        17,
+        75,
+        1
+      ],
+      [
+        8,
+        112,
+        1
+      ],
+      [
+        1,
+        25,
+        30
+      ]
+    ]
+  },
+  "tree_baseline": {
+    "accuracy": 0.5814814814814815,
+    "balanced_accuracy": 0.5841130195968905,
+    "macro_f1": 0.5966693298711675,
+    "weighted_f1": 0.5842229361089842,
+    "cohen_kappa": 0.33581504702194354,
+    "retrieval_regret": 0.19784946236559134,
+    "mean_pair_cost": 0.3066666666666666,
+    "underretrieve_rate": 0.22592592592592592,
+    "per_class": [
+      {
+        "label": "frame",
+        "precision": 0.4536082474226804,
+        "recall": 0.4731182795698925,
+        "f1": 0.4631578947368421,
+        "support": 93
+      },
+      {
+        "label": "section",
+        "precision": 0.6062992125984252,
+        "recall": 0.6363636363636364,
+        "f1": 0.6209677419354839,
+        "support": 121
+      },
+      {
+        "label": "whole_video",
+        "precision": 0.782608695652174,
+        "recall": 0.6428571428571429,
+        "f1": 0.7058823529411765,
+        "support": 56
+      }
+    ],
+    "labels": [
+      "frame",
+      "section",
+      "whole_video"
+    ],
+    "confusion_matrix": [
+      [
+        44,
+        42,
+        7
+      ],
+      [
+        41,
+        77,
+        3
+      ],
+      [
+        12,
+        8,
+        36
+      ]
+    ]
+  },
+  "bootstrap_95": {
+    "macro_f1": {
+      "mean": 0.6045425726663392,
+      "ci95_low": 0.5440472132808971,
+      "ci95_high": 0.6607455833703394
+    },
+    "retrieval_regret": {
+      "mean": 0.19168637992831544,
+      "ci95_low": 0.15877538829151733,
+      "ci95_high": 0.2224611708482676
+    },
+    "underretrieve_rate": {
+      "mean": 0.2073222222222222,
+      "ci95_low": 0.16296296296296298,
+      "ci95_high": 0.2518518518518518
+    }
+  },
+  "abstain": {
+    "retrieval_regret": 0.18339307048984468,
+    "abstain_rate": 0.3296296296296296,
+    "mean_pair_cost": 0.28425925925925927,
+    "tau": 0.5
+  },
+  "latency": {
+    "mean_ms": 0.1536970608867705,
+    "p50_ms": 0.14602098963223398,
+    "p95_ms": 0.2073186245979741
+  },
+  "model_file_bytes": 3037,
+  "parameter_count": 78,
+  "n_features": 25,
+  "top_coefficients": {
+    "frame": [
+      {
+        "feature": "cue_frame",
+        "coefficient": 0.9578730335723984
+      },
+      {
+        "feature": "q_why",
+        "coefficient": -0.5607634850328974
+      },
+      {
+        "feature": "cue_whole",
+        "coefficient": -0.5211899298390573
+      },
+      {
+        "feature": "cue_order",
+        "coefficient": -0.3198545550613467
+      },
+      {
+        "feature": "n_tokens",
+        "coefficient": -0.31827939458675275
+      },
+      {
+        "feature": "cue_count",
+        "coefficient": -0.19302515399506331
+      }
+    ],
+    "section": [
+      {
+        "feature": "cue_count",
+        "coefficient": -1.0428719679957048
+      },
+      {
+        "feature": "q_how",
+        "coefficient": 0.5853166240931515
+      },
+      {
+        "feature": "cue_order",
+        "coefficient": 0.5423463236959079
+      },
+      {
+        "feature": "cue_frame",
+        "coefficient": -0.5107356072987025
+      },
+      {
+        "feature": "q_when",
+        "coefficient": 0.4105152057777708
+      },
+      {
+        "feature": "cue_attr",
+        "coefficient": 0.38041951769424487
+      }
+    ],
+    "whole_video": [
+      {
+        "feature": "cue_count",
+        "coefficient": 1.2358971219907686
+      },
+      {
+        "feature": "cue_whole",
+        "coefficient": 0.8824878553863611
+      },
+      {
+        "feature": "q_where",
+        "coefficient": -0.4860680866259764
+      },
+      {
+        "feature": "cue_frame",
+        "coefficient": -0.44713742627369674
+      },
+      {
+        "feature": "q_how",
+        "coefficient": -0.43113341077887457
+      },
+      {
+        "feature": "cue_attr",
+        "coefficient": -0.4298096263310603
+      }
+    ]
+  },
+  "by_task_type": [
+    {
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "n": 24,
+      "accuracy": 0.7083333333333334
+    },
+    {
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "n": 26,
+      "accuracy": 0.38461538461538464
+    },
+    {
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "n": 29,
+      "accuracy": 0.7586206896551724
+    },
+    {
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "n": 20,
+      "accuracy": 0.95
+    },
+    {
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "n": 36,
+      "accuracy": 0.5833333333333334
+    },
+    {
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "n": 20,
+      "accuracy": 0.25
+    },
+    {
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "n": 41,
+      "accuracy": 0.5365853658536586
+    },
+    {
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "n": 40,
+      "accuracy": 0.55
+    },
+    {
+      "task_type": "Spatial Perception",
+      "silver_label": "frame",
+      "n": 4,
+      "accuracy": 0.75
+    },
+    {
+      "task_type": "Spatial Reasoning",
+      "silver_label": "section",
+      "n": 8,
+      "accuracy": 0.375
+    },
+    {
+      "task_type": "Temporal Perception",
+      "silver_label": "section",
+      "n": 5,
+      "accuracy": 0.4
+    },
+    {
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "n": 17,
+      "accuracy": 0.8823529411764706
+    }
+  ],
+  "predictions": [
+    {
+      "question_id": "212-1",
+      "video_id": "026dzf-vc5g",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.6395569014518523
+    },
+    {
+      "question_id": "212-2",
+      "video_id": "026dzf-vc5g",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.849849278243542
+    },
+    {
+      "question_id": "212-3",
+      "video_id": "026dzf-vc5g",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9973791273075071
+    },
+    {
+      "question_id": "700-1",
+      "video_id": "1NYQf_OXDqI",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.4583662309231867
+    },
+    {
+      "question_id": "700-2",
+      "video_id": "1NYQf_OXDqI",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.7998243082479746
+    },
+    {
+      "question_id": "700-3",
+      "video_id": "1NYQf_OXDqI",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.3980834870481661
+    },
+    {
+      "question_id": "268-1",
+      "video_id": "27YZLpw0M98",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.3917981324696128
+    },
+    {
+      "question_id": "268-2",
+      "video_id": "27YZLpw0M98",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9976356598396505
+    },
+    {
+      "question_id": "268-3",
+      "video_id": "27YZLpw0M98",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.505223741274164
+    },
+    {
+      "question_id": "182-1",
+      "video_id": "2QTiAmvygC4",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9999505720711788
+    },
+    {
+      "question_id": "182-2",
+      "video_id": "2QTiAmvygC4",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9927246870393608
+    },
+    {
+      "question_id": "182-3",
+      "video_id": "2QTiAmvygC4",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9999840058545185
+    },
+    {
+      "question_id": "266-1",
+      "video_id": "2gFxZmb0dMo",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.955061677345956
+    },
+    {
+      "question_id": "266-2",
+      "video_id": "2gFxZmb0dMo",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.4017096967242613
+    },
+    {
+      "question_id": "266-3",
+      "video_id": "2gFxZmb0dMo",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.46675472837137194
+    },
+    {
+      "question_id": "250-1",
+      "video_id": "2iHmlBmLKUE",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.5555367159430975
+    },
+    {
+      "question_id": "250-2",
+      "video_id": "2iHmlBmLKUE",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.5503828818008368
+    },
+    {
+      "question_id": "250-3",
+      "video_id": "2iHmlBmLKUE",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.47001737882265265
+    },
+    {
+      "question_id": "419-1",
+      "video_id": "3EQLFHRHpag",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.6436663150551541
+    },
+    {
+      "question_id": "419-2",
+      "video_id": "3EQLFHRHpag",
+      "task_type": "Temporal Perception",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.9762924930321837
+    },
+    {
+      "question_id": "419-3",
+      "video_id": "3EQLFHRHpag",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.5797062018543827
+    },
+    {
+      "question_id": "526-1",
+      "video_id": "3EQzRz-V7uE",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.8311434886470676
+    },
+    {
+      "question_id": "526-2",
+      "video_id": "3EQzRz-V7uE",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.5840536506969386
+    },
+    {
+      "question_id": "526-3",
+      "video_id": "3EQzRz-V7uE",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.5895155889450072
+    },
+    {
+      "question_id": "747-1",
+      "video_id": "4qYqPmIO0v0",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5387903801179268
+    },
+    {
+      "question_id": "747-2",
+      "video_id": "4qYqPmIO0v0",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9896470727917408
+    },
+    {
+      "question_id": "747-3",
+      "video_id": "4qYqPmIO0v0",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9973573157199729
+    },
+    {
+      "question_id": "621-1",
+      "video_id": "5LU_XY0z2ZY",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.4531201783003403
+    },
+    {
+      "question_id": "621-2",
+      "video_id": "5LU_XY0z2ZY",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.5118564027657253
+    },
+    {
+      "question_id": "621-3",
+      "video_id": "5LU_XY0z2ZY",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.5585272994981691
+    },
+    {
+      "question_id": "858-1",
+      "video_id": "5i5Be73ESUc",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.48985754869005976
+    },
+    {
+      "question_id": "858-2",
+      "video_id": "5i5Be73ESUc",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.4641397552162137
+    },
+    {
+      "question_id": "858-3",
+      "video_id": "5i5Be73ESUc",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9947740006476093
+    },
+    {
+      "question_id": "540-1",
+      "video_id": "6DbsOZU8mBM",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.5502993123355474
+    },
+    {
+      "question_id": "540-2",
+      "video_id": "6DbsOZU8mBM",
+      "task_type": "Temporal Perception",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.4302533128030483
+    },
+    {
+      "question_id": "540-3",
+      "video_id": "6DbsOZU8mBM",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.526980570487148
+    },
+    {
+      "question_id": "371-1",
+      "video_id": "7fnVcXfPe5c",
+      "task_type": "Spatial Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9308506304707248
+    },
+    {
+      "question_id": "371-2",
+      "video_id": "7fnVcXfPe5c",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.38081575862544426
+    },
+    {
+      "question_id": "371-3",
+      "video_id": "7fnVcXfPe5c",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.3784911314404223
+    },
+    {
+      "question_id": "073-1",
+      "video_id": "7iXM5aq53Ts",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9268695434917621
+    },
+    {
+      "question_id": "073-2",
+      "video_id": "7iXM5aq53Ts",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.4865505603997812
+    },
+    {
+      "question_id": "073-3",
+      "video_id": "7iXM5aq53Ts",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.43674269963180024
+    },
+    {
+      "question_id": "060-1",
+      "video_id": "8TNPeimqOO0",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.48640352259509545
+    },
+    {
+      "question_id": "060-2",
+      "video_id": "8TNPeimqOO0",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.5453047880792691
+    },
+    {
+      "question_id": "060-3",
+      "video_id": "8TNPeimqOO0",
+      "task_type": "Spatial Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5181982231719864
+    },
+    {
+      "question_id": "167-1",
+      "video_id": "913JhnW28U4",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.5363424969875265
+    },
+    {
+      "question_id": "167-2",
+      "video_id": "913JhnW28U4",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.45960427494224476
+    },
+    {
+      "question_id": "167-3",
+      "video_id": "913JhnW28U4",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "section",
+      "confidence": 0.6020170566429567
+    },
+    {
+      "question_id": "244-1",
+      "video_id": "9v9NHoTXc-Q",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.6269128118490368
+    },
+    {
+      "question_id": "244-2",
+      "video_id": "9v9NHoTXc-Q",
+      "task_type": "Spatial Perception",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.468775561950659
+    },
+    {
+      "question_id": "244-3",
+      "video_id": "9v9NHoTXc-Q",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9998700052682886
+    },
+    {
+      "question_id": "561-1",
+      "video_id": "A30IuIjQYYg",
+      "task_type": "Spatial Reasoning",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.4509679813599502
+    },
+    {
+      "question_id": "561-2",
+      "video_id": "A30IuIjQYYg",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.4595905854720332
+    },
+    {
+      "question_id": "561-3",
+      "video_id": "A30IuIjQYYg",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9863231278133017
+    },
+    {
+      "question_id": "446-1",
+      "video_id": "ACvLYz9nHvg",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9890152243856022
+    },
+    {
+      "question_id": "446-2",
+      "video_id": "ACvLYz9nHvg",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.5475341644540807
+    },
+    {
+      "question_id": "446-3",
+      "video_id": "ACvLYz9nHvg",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.39159430865488937
+    },
+    {
+      "question_id": "800-1",
+      "video_id": "Cb91B0wZYLE",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9999484184686958
+    },
+    {
+      "question_id": "800-2",
+      "video_id": "Cb91B0wZYLE",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.4027958130995054
+    },
+    {
+      "question_id": "800-3",
+      "video_id": "Cb91B0wZYLE",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.5547899444635219
+    },
+    {
+      "question_id": "799-1",
+      "video_id": "D0ZMmQjKn2Q",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.5460735845271726
+    },
+    {
+      "question_id": "799-2",
+      "video_id": "D0ZMmQjKn2Q",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9303987041924581
+    },
+    {
+      "question_id": "799-3",
+      "video_id": "D0ZMmQjKn2Q",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.6723867945633751
+    },
+    {
+      "question_id": "053-1",
+      "video_id": "DF_J3vCcbBA",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.657444497136026
+    },
+    {
+      "question_id": "053-2",
+      "video_id": "DF_J3vCcbBA",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.7926690480044725
+    },
+    {
+      "question_id": "053-3",
+      "video_id": "DF_J3vCcbBA",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.6898966950893591
+    },
+    {
+      "question_id": "476-1",
+      "video_id": "DfZIv2FKWj4",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.4967746048214357
+    },
+    {
+      "question_id": "476-2",
+      "video_id": "DfZIv2FKWj4",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.6597732844973029
+    },
+    {
+      "question_id": "476-3",
+      "video_id": "DfZIv2FKWj4",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.3999907893069031
+    },
+    {
+      "question_id": "613-1",
+      "video_id": "ElWG0_kjy_Y",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9938623092123688
+    },
+    {
+      "question_id": "613-2",
+      "video_id": "ElWG0_kjy_Y",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.4261873382162056
+    },
+    {
+      "question_id": "613-3",
+      "video_id": "ElWG0_kjy_Y",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.8367120410424855
+    },
+    {
+      "question_id": "787-1",
+      "video_id": "FkrIcmXvv18",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.41063280933376256
+    },
+    {
+      "question_id": "787-2",
+      "video_id": "FkrIcmXvv18",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5350601258624327
+    },
+    {
+      "question_id": "787-3",
+      "video_id": "FkrIcmXvv18",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.5280021123784294
+    },
+    {
+      "question_id": "222-1",
+      "video_id": "FlcVBKTSjRs",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9974464952125707
+    },
+    {
+      "question_id": "222-2",
+      "video_id": "FlcVBKTSjRs",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.5120395848209336
+    },
+    {
+      "question_id": "222-3",
+      "video_id": "FlcVBKTSjRs",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9993831354903315
+    },
+    {
+      "question_id": "103-1",
+      "video_id": "G267g0DpCVg",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.48486314534670827
+    },
+    {
+      "question_id": "103-2",
+      "video_id": "G267g0DpCVg",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.5570713547282008
+    },
+    {
+      "question_id": "103-3",
+      "video_id": "G267g0DpCVg",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.6763735114664401
+    },
+    {
+      "question_id": "425-1",
+      "video_id": "HK13nVxBYxI",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9773197860615636
+    },
+    {
+      "question_id": "425-2",
+      "video_id": "HK13nVxBYxI",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "section",
+      "confidence": 0.5475081777268261
+    },
+    {
+      "question_id": "425-3",
+      "video_id": "HK13nVxBYxI",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.48692721106631687
+    },
+    {
+      "question_id": "316-1",
+      "video_id": "IaTaaNinolU",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.4233589523465152
+    },
+    {
+      "question_id": "316-2",
+      "video_id": "IaTaaNinolU",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.494937243908998
+    },
+    {
+      "question_id": "316-3",
+      "video_id": "IaTaaNinolU",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.7149788751955287
+    },
+    {
+      "question_id": "637-1",
+      "video_id": "J5Npf2xJpag",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.4149100734806159
+    },
+    {
+      "question_id": "637-2",
+      "video_id": "J5Npf2xJpag",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "section",
+      "confidence": 0.993261872933429
+    },
+    {
+      "question_id": "637-3",
+      "video_id": "J5Npf2xJpag",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.8727975076729735
+    },
+    {
+      "question_id": "055-1",
+      "video_id": "K0mjUgHKfJo",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9188740675518247
+    },
+    {
+      "question_id": "055-2",
+      "video_id": "K0mjUgHKfJo",
+      "task_type": "Spatial Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.7383057857476709
+    },
+    {
+      "question_id": "055-3",
+      "video_id": "K0mjUgHKfJo",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.612724687427544
+    },
+    {
+      "question_id": "844-1",
+      "video_id": "K7YNoRZMv2k",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.931723094666646
+    },
+    {
+      "question_id": "844-2",
+      "video_id": "K7YNoRZMv2k",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.4659526330219596
+    },
+    {
+      "question_id": "844-3",
+      "video_id": "K7YNoRZMv2k",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.4443293074374221
+    },
+    {
+      "question_id": "455-1",
+      "video_id": "KlbDo9o5SC8",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5194410227782049
+    },
+    {
+      "question_id": "455-2",
+      "video_id": "KlbDo9o5SC8",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.4581852011813789
+    },
+    {
+      "question_id": "455-3",
+      "video_id": "KlbDo9o5SC8",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.8292645305123094
+    },
+    {
+      "question_id": "615-1",
+      "video_id": "LCfBYE97rFk",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.5079700502849173
+    },
+    {
+      "question_id": "615-2",
+      "video_id": "LCfBYE97rFk",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.515723264516425
+    },
+    {
+      "question_id": "615-3",
+      "video_id": "LCfBYE97rFk",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.48121398605424137
+    },
+    {
+      "question_id": "136-1",
+      "video_id": "LlajSKnbcGk",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9443161830115504
+    },
+    {
+      "question_id": "136-2",
+      "video_id": "LlajSKnbcGk",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9376068195316735
+    },
+    {
+      "question_id": "136-3",
+      "video_id": "LlajSKnbcGk",
+      "task_type": "Spatial Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.6355195640774943
+    },
+    {
+      "question_id": "295-1",
+      "video_id": "Lv7cYKTYE2g",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9254730097841963
+    },
+    {
+      "question_id": "295-2",
+      "video_id": "Lv7cYKTYE2g",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.6004793760889447
+    },
+    {
+      "question_id": "295-3",
+      "video_id": "Lv7cYKTYE2g",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.4318926695956118
+    },
+    {
+      "question_id": "094-1",
+      "video_id": "M69Sn3OERZo",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9550114973736198
+    },
+    {
+      "question_id": "094-2",
+      "video_id": "M69Sn3OERZo",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.44107535337846565
+    },
+    {
+      "question_id": "094-3",
+      "video_id": "M69Sn3OERZo",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.4152868974326892
+    },
+    {
+      "question_id": "112-1",
+      "video_id": "MPfuSfiZ96A",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.8919659261783359
+    },
+    {
+      "question_id": "112-2",
+      "video_id": "MPfuSfiZ96A",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.4626466360509198
+    },
+    {
+      "question_id": "112-3",
+      "video_id": "MPfuSfiZ96A",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.4774531531458682
+    },
+    {
+      "question_id": "346-1",
+      "video_id": "MaAv2IVzqhM",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.4073601508826646
+    },
+    {
+      "question_id": "346-2",
+      "video_id": "MaAv2IVzqhM",
+      "task_type": "Spatial Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.4767239520498337
+    },
+    {
+      "question_id": "346-3",
+      "video_id": "MaAv2IVzqhM",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.48086527484765995
+    },
+    {
+      "question_id": "059-1",
+      "video_id": "NEFG7YcIDcI",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.4591514374143343
+    },
+    {
+      "question_id": "059-2",
+      "video_id": "NEFG7YcIDcI",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9534863034440967
+    },
+    {
+      "question_id": "059-3",
+      "video_id": "NEFG7YcIDcI",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5373534844163228
+    },
+    {
+      "question_id": "560-1",
+      "video_id": "NeLj-gLWgug",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9292049491046217
+    },
+    {
+      "question_id": "560-2",
+      "video_id": "NeLj-gLWgug",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.6217668182826088
+    },
+    {
+      "question_id": "560-3",
+      "video_id": "NeLj-gLWgug",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.5174464868259113
+    },
+    {
+      "question_id": "610-1",
+      "video_id": "O7zcPvQDIMU",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.8104322328511271
+    },
+    {
+      "question_id": "610-2",
+      "video_id": "O7zcPvQDIMU",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.6792699044045551
+    },
+    {
+      "question_id": "610-3",
+      "video_id": "O7zcPvQDIMU",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.47998596941977417
+    },
+    {
+      "question_id": "249-1",
+      "video_id": "OGQ7KwUXuBk",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9541673833801602
+    },
+    {
+      "question_id": "249-2",
+      "video_id": "OGQ7KwUXuBk",
+      "task_type": "Spatial Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.8437971268158991
+    },
+    {
+      "question_id": "249-3",
+      "video_id": "OGQ7KwUXuBk",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.5337861873473569
+    },
+    {
+      "question_id": "786-1",
+      "video_id": "P69idA8JO98",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.8501369585093583
+    },
+    {
+      "question_id": "786-2",
+      "video_id": "P69idA8JO98",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.493633993024681
+    },
+    {
+      "question_id": "786-3",
+      "video_id": "P69idA8JO98",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.4333744682391675
+    },
+    {
+      "question_id": "417-1",
+      "video_id": "QrmxMNBhH2Q",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.6898298032919564
+    },
+    {
+      "question_id": "417-2",
+      "video_id": "QrmxMNBhH2Q",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.6899379161051884
+    },
+    {
+      "question_id": "417-3",
+      "video_id": "QrmxMNBhH2Q",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5162556057637128
+    },
+    {
+      "question_id": "407-1",
+      "video_id": "QxYHkKLaFmY",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.425604934543138
+    },
+    {
+      "question_id": "407-2",
+      "video_id": "QxYHkKLaFmY",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.8865716314692534
+    },
+    {
+      "question_id": "407-3",
+      "video_id": "QxYHkKLaFmY",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.4902628771638437
+    },
+    {
+      "question_id": "051-1",
+      "video_id": "Qyg_91gNHCc",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9939556060235802
+    },
+    {
+      "question_id": "051-2",
+      "video_id": "Qyg_91gNHCc",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.7513069833625085
+    },
+    {
+      "question_id": "051-3",
+      "video_id": "Qyg_91gNHCc",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.4738740143549167
+    },
+    {
+      "question_id": "259-1",
+      "video_id": "RU8IfXp7LbE",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.5177469852156158
+    },
+    {
+      "question_id": "259-2",
+      "video_id": "RU8IfXp7LbE",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.4281080379749358
+    },
+    {
+      "question_id": "259-3",
+      "video_id": "RU8IfXp7LbE",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.4041977147950506
+    },
+    {
+      "question_id": "790-1",
+      "video_id": "RgJVug6iNs8",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.47053197798860186
+    },
+    {
+      "question_id": "790-2",
+      "video_id": "RgJVug6iNs8",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.8723772976770968
+    },
+    {
+      "question_id": "790-3",
+      "video_id": "RgJVug6iNs8",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.4244353071159301
+    },
+    {
+      "question_id": "753-1",
+      "video_id": "RwdvZLz-aSk",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.580040847967999
+    },
+    {
+      "question_id": "753-2",
+      "video_id": "RwdvZLz-aSk",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.4920044256308602
+    },
+    {
+      "question_id": "753-3",
+      "video_id": "RwdvZLz-aSk",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.5017044110180648
+    },
+    {
+      "question_id": "738-1",
+      "video_id": "S8w44Tl5atk",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9927750476105928
+    },
+    {
+      "question_id": "738-2",
+      "video_id": "S8w44Tl5atk",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.428584215200518
+    },
+    {
+      "question_id": "738-3",
+      "video_id": "S8w44Tl5atk",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.3834233453218027
+    },
+    {
+      "question_id": "766-1",
+      "video_id": "SB4NLADmT_k",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.6026113499608929
+    },
+    {
+      "question_id": "766-2",
+      "video_id": "SB4NLADmT_k",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.6121993458163529
+    },
+    {
+      "question_id": "766-3",
+      "video_id": "SB4NLADmT_k",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5073700923238043
+    },
+    {
+      "question_id": "462-1",
+      "video_id": "SBssmtYTJpM",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.40760815596254285
+    },
+    {
+      "question_id": "462-2",
+      "video_id": "SBssmtYTJpM",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.5903597275198729
+    },
+    {
+      "question_id": "462-3",
+      "video_id": "SBssmtYTJpM",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.46378512964441376
+    },
+    {
+      "question_id": "466-1",
+      "video_id": "UIX6f0xMQ2U",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9680502008895269
+    },
+    {
+      "question_id": "466-2",
+      "video_id": "UIX6f0xMQ2U",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9996911717579529
+    },
+    {
+      "question_id": "466-3",
+      "video_id": "UIX6f0xMQ2U",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.5894837143674089
+    },
+    {
+      "question_id": "323-1",
+      "video_id": "URUJD5NEXC8",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.39165347866360883
+    },
+    {
+      "question_id": "323-2",
+      "video_id": "URUJD5NEXC8",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.47058736231447124
+    },
+    {
+      "question_id": "323-3",
+      "video_id": "URUJD5NEXC8",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9762160239136015
+    },
+    {
+      "question_id": "775-1",
+      "video_id": "Xjf5N9S3jAA",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9587688826803594
+    },
+    {
+      "question_id": "775-2",
+      "video_id": "Xjf5N9S3jAA",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.404955115715159
+    },
+    {
+      "question_id": "775-3",
+      "video_id": "Xjf5N9S3jAA",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5830472475336311
+    },
+    {
+      "question_id": "020-1",
+      "video_id": "YPaLGP_xr-w",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.8989648004681406
+    },
+    {
+      "question_id": "020-2",
+      "video_id": "YPaLGP_xr-w",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.925602479940029
+    },
+    {
+      "question_id": "020-3",
+      "video_id": "YPaLGP_xr-w",
+      "task_type": "Spatial Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.4257897425313414
+    },
+    {
+      "question_id": "127-1",
+      "video_id": "YlAefotZNAc",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9619613930792311
+    },
+    {
+      "question_id": "127-2",
+      "video_id": "YlAefotZNAc",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.4170866620838486
+    },
+    {
+      "question_id": "127-3",
+      "video_id": "YlAefotZNAc",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5860099118348236
+    },
+    {
+      "question_id": "653-1",
+      "video_id": "YtAL8y2lACs",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9968315131896236
+    },
+    {
+      "question_id": "653-2",
+      "video_id": "YtAL8y2lACs",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9054851772558821
+    },
+    {
+      "question_id": "653-3",
+      "video_id": "YtAL8y2lACs",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.800248924614254
+    },
+    {
+      "question_id": "464-1",
+      "video_id": "ZQIZx5Oqw88",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.997556233282112
+    },
+    {
+      "question_id": "464-2",
+      "video_id": "ZQIZx5Oqw88",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.5013463347859011
+    },
+    {
+      "question_id": "464-3",
+      "video_id": "ZQIZx5Oqw88",
+      "task_type": "Temporal Perception",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5045051394414796
+    },
+    {
+      "question_id": "358-1",
+      "video_id": "_qepWb_NVj4",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9540953197643055
+    },
+    {
+      "question_id": "358-2",
+      "video_id": "_qepWb_NVj4",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.5310198283679968
+    },
+    {
+      "question_id": "358-3",
+      "video_id": "_qepWb_NVj4",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.530062751094877
+    },
+    {
+      "question_id": "489-1",
+      "video_id": "_w4XRiUVfY4",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.988428884778232
+    },
+    {
+      "question_id": "489-2",
+      "video_id": "_w4XRiUVfY4",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.41482472166003137
+    },
+    {
+      "question_id": "489-3",
+      "video_id": "_w4XRiUVfY4",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9378408420057923
+    },
+    {
+      "question_id": "515-1",
+      "video_id": "a7jZszvFpTY",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9897989406359228
+    },
+    {
+      "question_id": "515-2",
+      "video_id": "a7jZszvFpTY",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.6806413954290392
+    },
+    {
+      "question_id": "515-3",
+      "video_id": "a7jZszvFpTY",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.7729562140950892
+    },
+    {
+      "question_id": "494-1",
+      "video_id": "a8IGDMrohnY",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.6830237870332175
+    },
+    {
+      "question_id": "494-2",
+      "video_id": "a8IGDMrohnY",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.5173780499551095
+    },
+    {
+      "question_id": "494-3",
+      "video_id": "a8IGDMrohnY",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.5598953896791168
+    },
+    {
+      "question_id": "480-1",
+      "video_id": "awHc8IySU-I",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.4433699264769234
+    },
+    {
+      "question_id": "480-2",
+      "video_id": "awHc8IySU-I",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.7653896822989161
+    },
+    {
+      "question_id": "480-3",
+      "video_id": "awHc8IySU-I",
+      "task_type": "Temporal Perception",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.6232991670948268
+    },
+    {
+      "question_id": "385-1",
+      "video_id": "bepwr1-CNRU",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9911279052828685
+    },
+    {
+      "question_id": "385-2",
+      "video_id": "bepwr1-CNRU",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9998700052682886
+    },
+    {
+      "question_id": "385-3",
+      "video_id": "bepwr1-CNRU",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.6789850920702253
+    },
+    {
+      "question_id": "528-1",
+      "video_id": "biiLScgI3u4",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.5127195007023481
+    },
+    {
+      "question_id": "528-2",
+      "video_id": "biiLScgI3u4",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.7522265484209731
+    },
+    {
+      "question_id": "528-3",
+      "video_id": "biiLScgI3u4",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.4088349633192937
+    },
+    {
+      "question_id": "124-1",
+      "video_id": "c0siCya457M",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "section",
+      "confidence": 0.4411584210182605
+    },
+    {
+      "question_id": "124-2",
+      "video_id": "c0siCya457M",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.48073138432975876
+    },
+    {
+      "question_id": "124-3",
+      "video_id": "c0siCya457M",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9382796302598622
+    },
+    {
+      "question_id": "868-1",
+      "video_id": "eZ5lFBPpRkM",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.45350355460823416
+    },
+    {
+      "question_id": "868-2",
+      "video_id": "eZ5lFBPpRkM",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.9815982463544409
+    },
+    {
+      "question_id": "868-3",
+      "video_id": "eZ5lFBPpRkM",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.434721953558541
+    },
+    {
+      "question_id": "246-1",
+      "video_id": "frX8GujpmkI",
+      "task_type": "Spatial Reasoning",
+      "silver_label": "section",
+      "prediction": "whole_video",
+      "confidence": 0.5929362358811869
+    },
+    {
+      "question_id": "246-2",
+      "video_id": "frX8GujpmkI",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9643746091545493
+    },
+    {
+      "question_id": "246-3",
+      "video_id": "frX8GujpmkI",
+      "task_type": "Counting Problem",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9348233321064089
+    },
+    {
+      "question_id": "299-1",
+      "video_id": "g7PjwIzqyCQ",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9819394695695849
+    },
+    {
+      "question_id": "299-2",
+      "video_id": "g7PjwIzqyCQ",
+      "task_type": "Spatial Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.697835457152747
+    },
+    {
+      "question_id": "299-3",
+      "video_id": "g7PjwIzqyCQ",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9998986067761583
+    },
+    {
+      "question_id": "768-1",
+      "video_id": "g8UiXbc19og",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9597303146837213
+    },
+    {
+      "question_id": "768-2",
+      "video_id": "g8UiXbc19og",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.6584273688245041
+    },
+    {
+      "question_id": "768-3",
+      "video_id": "g8UiXbc19og",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.8370473293489139
+    },
+    {
+      "question_id": "762-1",
+      "video_id": "gTPHH880Cyc",
+      "task_type": "Spatial Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.6793411186138631
+    },
+    {
+      "question_id": "762-2",
+      "video_id": "gTPHH880Cyc",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.8603963166626285
+    },
+    {
+      "question_id": "762-3",
+      "video_id": "gTPHH880Cyc",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.7943826656141032
+    },
+    {
+      "question_id": "024-1",
+      "video_id": "jkNxmTrrZSk",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9999602809908364
+    },
+    {
+      "question_id": "024-2",
+      "video_id": "jkNxmTrrZSk",
+      "task_type": "Temporal Perception",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.6705164245164748
+    },
+    {
+      "question_id": "024-3",
+      "video_id": "jkNxmTrrZSk",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9864278446336205
+    },
+    {
+      "question_id": "584-1",
+      "video_id": "lNvBXLbInXE",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.4333894590914963
+    },
+    {
+      "question_id": "584-2",
+      "video_id": "lNvBXLbInXE",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.4677708485595661
+    },
+    {
+      "question_id": "584-3",
+      "video_id": "lNvBXLbInXE",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.39353705758622276
+    },
+    {
+      "question_id": "620-1",
+      "video_id": "mOiEOs3ZlT8",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.5868237603415264
+    },
+    {
+      "question_id": "620-2",
+      "video_id": "mOiEOs3ZlT8",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.3849235103699056
+    },
+    {
+      "question_id": "620-3",
+      "video_id": "mOiEOs3ZlT8",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.4771962410974307
+    },
+    {
+      "question_id": "760-1",
+      "video_id": "md6mZDhuR9s",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.4776662323523215
+    },
+    {
+      "question_id": "760-2",
+      "video_id": "md6mZDhuR9s",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.4802324989777995
+    },
+    {
+      "question_id": "760-3",
+      "video_id": "md6mZDhuR9s",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.6036487727599112
+    },
+    {
+      "question_id": "535-1",
+      "video_id": "ooqdg9Wr-mo",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.8203890653855961
+    },
+    {
+      "question_id": "535-2",
+      "video_id": "ooqdg9Wr-mo",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.48126224989882893
+    },
+    {
+      "question_id": "535-3",
+      "video_id": "ooqdg9Wr-mo",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.9831342271589464
+    },
+    {
+      "question_id": "204-1",
+      "video_id": "pcm_E7UoKLo",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.5198655064926566
+    },
+    {
+      "question_id": "204-2",
+      "video_id": "pcm_E7UoKLo",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9995874054528401
+    },
+    {
+      "question_id": "204-3",
+      "video_id": "pcm_E7UoKLo",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.7957479116681607
+    },
+    {
+      "question_id": "721-1",
+      "video_id": "qd2ivr-5oEM",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "frame",
+      "confidence": 0.5622946849454118
+    },
+    {
+      "question_id": "721-2",
+      "video_id": "qd2ivr-5oEM",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.5678063719256699
+    },
+    {
+      "question_id": "721-3",
+      "video_id": "qd2ivr-5oEM",
+      "task_type": "Action Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.481168602630041
+    },
+    {
+      "question_id": "247-1",
+      "video_id": "uVR-DZQuRbM",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.39429479158025965
+    },
+    {
+      "question_id": "247-2",
+      "video_id": "uVR-DZQuRbM",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.450049723119342
+    },
+    {
+      "question_id": "247-3",
+      "video_id": "uVR-DZQuRbM",
+      "task_type": "Attribute Perception",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.9747429756560503
+    },
+    {
+      "question_id": "823-1",
+      "video_id": "vDzNVHXc66U",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5084383339180776
+    },
+    {
+      "question_id": "823-2",
+      "video_id": "vDzNVHXc66U",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.41495734418616287
+    },
+    {
+      "question_id": "823-3",
+      "video_id": "vDzNVHXc66U",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9713931487243905
+    },
+    {
+      "question_id": "467-1",
+      "video_id": "vf3sPa2W0sA",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.40138801767634197
+    },
+    {
+      "question_id": "467-2",
+      "video_id": "vf3sPa2W0sA",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.5324294328771947
+    },
+    {
+      "question_id": "467-3",
+      "video_id": "vf3sPa2W0sA",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.4834249145105593
+    },
+    {
+      "question_id": "855-1",
+      "video_id": "vzfTpidE5wg",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.5887117851396412
+    },
+    {
+      "question_id": "855-2",
+      "video_id": "vzfTpidE5wg",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.46513932596521135
+    },
+    {
+      "question_id": "855-3",
+      "video_id": "vzfTpidE5wg",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.4916643100916471
+    },
+    {
+      "question_id": "176-1",
+      "video_id": "wGfRSojH0PE",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.7034028302977163
+    },
+    {
+      "question_id": "176-2",
+      "video_id": "wGfRSojH0PE",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.5494386518131288
+    },
+    {
+      "question_id": "176-3",
+      "video_id": "wGfRSojH0PE",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.8277510085657076
+    },
+    {
+      "question_id": "547-1",
+      "video_id": "x-ccfWcbht4",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.46325420314856147
+    },
+    {
+      "question_id": "547-2",
+      "video_id": "x-ccfWcbht4",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.8614426947394904
+    },
+    {
+      "question_id": "547-3",
+      "video_id": "x-ccfWcbht4",
+      "task_type": "Temporal Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.8822151925651677
+    },
+    {
+      "question_id": "605-1",
+      "video_id": "xKiRmesHWIA",
+      "task_type": "Information Synopsis",
+      "silver_label": "whole_video",
+      "prediction": "whole_video",
+      "confidence": 0.9478072838432587
+    },
+    {
+      "question_id": "605-2",
+      "video_id": "xKiRmesHWIA",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.9512319898329268
+    },
+    {
+      "question_id": "605-3",
+      "video_id": "xKiRmesHWIA",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5499974855883331
+    },
+    {
+      "question_id": "732-1",
+      "video_id": "xvQOEdwAgj0",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "frame",
+      "confidence": 0.5067283307631776
+    },
+    {
+      "question_id": "732-2",
+      "video_id": "xvQOEdwAgj0",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.8253460469026088
+    },
+    {
+      "question_id": "732-3",
+      "video_id": "xvQOEdwAgj0",
+      "task_type": "Action Recognition",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.602972176054424
+    },
+    {
+      "question_id": "840-1",
+      "video_id": "y9Fne3oUwX4",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.47232242907168764
+    },
+    {
+      "question_id": "840-2",
+      "video_id": "y9Fne3oUwX4",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.49593478335198377
+    },
+    {
+      "question_id": "840-3",
+      "video_id": "y9Fne3oUwX4",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "whole_video",
+      "confidence": 0.9970020241411742
+    },
+    {
+      "question_id": "332-1",
+      "video_id": "zIbNJCSCEjk",
+      "task_type": "Object Recognition",
+      "silver_label": "frame",
+      "prediction": "frame",
+      "confidence": 0.5718330537434112
+    },
+    {
+      "question_id": "332-2",
+      "video_id": "zIbNJCSCEjk",
+      "task_type": "OCR Problems",
+      "silver_label": "frame",
+      "prediction": "section",
+      "confidence": 0.8560490157679915
+    },
+    {
+      "question_id": "332-3",
+      "video_id": "zIbNJCSCEjk",
+      "task_type": "Object Reasoning",
+      "silver_label": "section",
+      "prediction": "section",
+      "confidence": 0.7402329626036744
+    }
+  ]
+}
