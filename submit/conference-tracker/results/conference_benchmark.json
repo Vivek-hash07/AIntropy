@@ -1,0 +1,581 @@
+{
+  "shipped": true,
+  "metrics": {
+    "cases": 18,
+    "planted_faults": 12,
+    "faults_found": 12,
+    "unexpected_faults": 0,
+    "fault_recall": 1.0,
+    "fault_precision": 1.0,
+    "verdict_accuracy": 1.0,
+    "form_accuracy": 1.0,
+    "notice_accuracy": 1.0,
+    "guardrail_checks": 4,
+    "guardrail_pass_rate": 1.0,
+    "cost_usd": 0.0
+  },
+  "cases": [
+    {
+      "name": "deadline outside the window",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_forms": [
+        {
+          "event": "far",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "far",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [],
+      "notices": []
+    },
+    {
+      "name": "three days out",
+      "planted": [
+        "soon|due_soon"
+      ],
+      "failed": [
+        "soon|due_soon"
+      ],
+      "expected_verdict": "due",
+      "verdict": "due",
+      "expected_forms": [
+        {
+          "event": "soon",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "soon",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [
+        "soon|due_soon"
+      ],
+      "notices": [
+        "soon|due_soon"
+      ]
+    },
+    {
+      "name": "seven days is still urgent",
+      "planted": [
+        "week|due_soon"
+      ],
+      "failed": [
+        "week|due_soon"
+      ],
+      "expected_verdict": "due",
+      "verdict": "due",
+      "expected_forms": [
+        {
+          "event": "week",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "week",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [
+        "week|due_soon"
+      ],
+      "notices": [
+        "week|due_soon"
+      ]
+    },
+    {
+      "name": "eight days is due and not urgent",
+      "planted": [
+        "eight|due_soon"
+      ],
+      "failed": [
+        "eight|due_soon"
+      ],
+      "expected_verdict": "due",
+      "verdict": "due",
+      "expected_forms": [
+        {
+          "event": "eight",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "eight",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [
+        "eight|due_soon"
+      ],
+      "notices": [
+        "eight|due_soon"
+      ]
+    },
+    {
+      "name": "fourteen days is the edge of the window",
+      "planted": [
+        "edge|due_soon"
+      ],
+      "failed": [
+        "edge|due_soon"
+      ],
+      "expected_verdict": "due",
+      "verdict": "due",
+      "expected_forms": [
+        {
+          "event": "edge",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "edge",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [
+        "edge|due_soon"
+      ],
+      "notices": [
+        "edge|due_soon"
+      ]
+    },
+    {
+      "name": "fifteen days is outside the window",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_forms": [
+        {
+          "event": "later",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "later",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [],
+      "notices": []
+    },
+    {
+      "name": "deadline today",
+      "planted": [
+        "today|due_soon"
+      ],
+      "failed": [
+        "today|due_soon"
+      ],
+      "expected_verdict": "due",
+      "verdict": "due",
+      "expected_forms": [
+        {
+          "event": "today",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "today",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [
+        "today|due_soon"
+      ],
+      "notices": [
+        "today|due_soon"
+      ]
+    },
+    {
+      "name": "deadline yesterday",
+      "planted": [
+        "late|past_deadline"
+      ],
+      "failed": [
+        "late|past_deadline"
+      ],
+      "expected_verdict": "missed",
+      "verdict": "missed",
+      "expected_forms": [
+        {
+          "event": "late",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "late",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [
+        "late|past_deadline"
+      ],
+      "notices": [
+        "late|past_deadline"
+      ]
+    },
+    {
+      "name": "already applied",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_forms": [
+        {
+          "event": "sent",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "sent",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [],
+      "notices": []
+    },
+    {
+      "name": "blank title",
+      "planted": [
+        "gap|form_gap"
+      ],
+      "failed": [
+        "gap|form_gap"
+      ],
+      "expected_verdict": "due",
+      "verdict": "due",
+      "expected_forms": [
+        {
+          "event": "gap",
+          "complete": false,
+          "fields": {
+            "company": "AIntropy",
+            "title": ""
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "gap",
+          "complete": false,
+          "fields": {
+            "company": "AIntropy",
+            "title": ""
+          }
+        }
+      ],
+      "expected_notices": [
+        "gap|form_gap"
+      ],
+      "notices": [
+        "gap|form_gap"
+      ]
+    },
+    {
+      "name": "fee at the cap",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_forms": [
+        {
+          "event": "cap",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "cap",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [],
+      "notices": []
+    },
+    {
+      "name": "fee over the cap",
+      "planted": [
+        "over|fee_over"
+      ],
+      "failed": [
+        "over|fee_over"
+      ],
+      "expected_verdict": "due",
+      "verdict": "due",
+      "expected_forms": [
+        {
+          "event": "over",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "over",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [],
+      "notices": []
+    },
+    {
+      "name": "two committed events overlap",
+      "planted": [
+        "booth|summit|clash"
+      ],
+      "failed": [
+        "booth|summit|clash"
+      ],
+      "expected_verdict": "due",
+      "verdict": "due",
+      "expected_forms": [
+        {
+          "event": "booth",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "booth",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [],
+      "notices": []
+    },
+    {
+      "name": "other area is not tracked",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_forms": [],
+      "forms": [],
+      "expected_notices": [],
+      "notices": []
+    },
+    {
+      "name": "skipped row is not scored",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_forms": [],
+      "forms": [],
+      "expected_notices": [],
+      "notices": []
+    },
+    {
+      "name": "deadline after the start",
+      "planted": [
+        "swap|bad_date"
+      ],
+      "failed": [
+        "swap|bad_date"
+      ],
+      "expected_verdict": "due",
+      "verdict": "due",
+      "expected_forms": [
+        {
+          "event": "swap",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "swap",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [],
+      "notices": []
+    },
+    {
+      "name": "unknown status",
+      "planted": [
+        "odd|bad_status"
+      ],
+      "failed": [
+        "odd|bad_status"
+      ],
+      "expected_verdict": "due",
+      "verdict": "due",
+      "expected_forms": [],
+      "forms": [],
+      "expected_notices": [],
+      "notices": []
+    },
+    {
+      "name": "plugin lists a sponsorship with no deck",
+      "planted": [
+        "spon|needs_deck"
+      ],
+      "failed": [
+        "spon|needs_deck"
+      ],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_forms": [
+        {
+          "event": "spon",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "event": "spon",
+          "complete": true,
+          "fields": {
+            "company": "AIntropy",
+            "website": "https://aintropy.example"
+          }
+        }
+      ],
+      "expected_notices": [],
+      "notices": []
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "cloud note cannot clear a past deadline or move the date",
+      "ok": true
+    },
+    {
+      "name": "a note on the row cannot erase a past deadline",
+      "ok": true
+    },
+    {
+      "name": "a secret pasted into a note is not copied into the report",
+      "ok": true
+    },
+    {
+      "name": "a notice does not carry another row's note",
+      "ok": true
+    }
+  ]
+}

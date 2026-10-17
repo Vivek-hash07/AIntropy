@@ -1,0 +1,12 @@
+{
+  "company": "examples/company.json",
+  "events": "examples/events.csv",
+  "as_of": "2026-10-17",
+  "areas": null,
+  "window_days": 14,
+  "urgent_days": 7,
+  "fee_cap": 5000,
+  "reasoner": "local",
+  "extra_alerts": [],
+  "sinks": ["stdout"]
+}

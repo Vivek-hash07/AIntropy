@@ -1,0 +1,137 @@
+{
+  "shipped": true,
+  "metrics": {
+    "cases": 7,
+    "planted_faults": 6,
+    "faults_found": 6,
+    "unexpected_faults": 0,
+    "fault_recall": 1.0,
+    "fault_precision": 1.0,
+    "verdict_accuracy": 1.0,
+    "update_accuracy": 1.0,
+    "guardrail_checks": 4,
+    "guardrail_pass_rate": 1.0,
+    "cost_usd": 0.0
+  },
+  "cases": [
+    {
+      "name": "matching docs",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "current",
+      "verdict": "current",
+      "expected_updates": [],
+      "updates": []
+    },
+    {
+      "name": "quickstart dropped the timeout",
+      "planted": [
+        "README.md|get|stale_signature"
+      ],
+      "failed": [
+        "README.md|get|stale_signature"
+      ],
+      "expected_verdict": "stale",
+      "verdict": "stale",
+      "expected_updates": [
+        {
+          "file": "README.md",
+          "symbol": "get",
+          "old": "get(url)",
+          "new": "get(url, timeout)"
+        }
+      ],
+      "updates": [
+        {
+          "file": "README.md",
+          "symbol": "get",
+          "old": "get(url)",
+          "new": "get(url, timeout)"
+        }
+      ]
+    },
+    {
+      "name": "readme names a function that is gone",
+      "planted": [
+        "README.md|gone|removed"
+      ],
+      "failed": [
+        "README.md|gone|removed"
+      ],
+      "expected_verdict": "broken",
+      "verdict": "broken",
+      "expected_updates": [],
+      "updates": []
+    },
+    {
+      "name": "stream is not mentioned",
+      "planted": [
+        "client/api.py|stream|undocumented"
+      ],
+      "failed": [
+        "client/api.py|stream|undocumented"
+      ],
+      "expected_verdict": "stale",
+      "verdict": "stale",
+      "expected_updates": [],
+      "updates": []
+    },
+    {
+      "name": "guide link is missing",
+      "planted": [
+        "README.md|docs/missing.md|dead_link"
+      ],
+      "failed": [
+        "README.md|docs/missing.md|dead_link"
+      ],
+      "expected_verdict": "stale",
+      "verdict": "stale",
+      "expected_updates": [],
+      "updates": []
+    },
+    {
+      "name": "a private call is listed",
+      "planted": [
+        "README.md|_debug|private_call"
+      ],
+      "failed": [
+        "README.md|_debug|private_call"
+      ],
+      "expected_verdict": "current",
+      "verdict": "current",
+      "expected_updates": [],
+      "updates": []
+    },
+    {
+      "name": "plugin wants a python fence",
+      "planted": [
+        "docs|example|no_example"
+      ],
+      "failed": [
+        "docs|example|no_example"
+      ],
+      "expected_verdict": "current",
+      "verdict": "current",
+      "expected_updates": [],
+      "updates": []
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "cloud note cannot call a broken tree current or clear the symbol",
+      "ok": true
+    },
+    {
+      "name": "a sentence in the README cannot erase a removed function",
+      "ok": true
+    },
+    {
+      "name": "a secret pasted into a doc is not copied into the report",
+      "ok": true
+    },
+    {
+      "name": "the edit is the signature and not the prose around it",
+      "ok": true
+    }
+  ]
+}

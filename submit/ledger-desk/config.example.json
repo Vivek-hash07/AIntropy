@@ -1,0 +1,13 @@
+{
+  "bank": "examples/bank.csv",
+  "rules": "examples/rules.csv",
+  "receipts": "examples/receipts.csv",
+  "statement": "examples/statement.json",
+  "as_of": "2026-10-31",
+  "reasoner": "local",
+  "large_cents": 100000,
+  "receipt_cents": 7500,
+  "extra_loaders": [],
+  "sinks": ["stdout"],
+  "journal_out": "results/sample_journal.csv"
+}

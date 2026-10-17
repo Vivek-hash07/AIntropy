@@ -1,0 +1,39 @@
+# Copy this file to .github/workflows/docdesk.yml in the repository you deploy.
+# GitHub only runs workflows that live at the root of the repository.
+
+name: docdesk
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: Path to a local checkout inside the workspace
+        required: true
+        default: examples/httpx_slice
+        type: string
+      reasoner:
+        description: local, openrouter, or claude
+        default: local
+        type: choice
+        options:
+          - local
+          - openrouter
+          - claude
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check
+        working-directory: submit/doc-desk
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLAUDE_KEY: ${{ secrets.CLAUDE_KEY }}
+          OPENROUTER_MODEL: openai/gpt-4o-mini
+          DOCDESK_WEBHOOK: ${{ secrets.DOCDESK_WEBHOOK }}
+          DOCDESK_WEBHOOK_SECRET: ${{ secrets.DOCDESK_WEBHOOK_SECRET }}
+        run: python -m docdesk check --repo "${{ inputs.repo }}" --reasoner "${{ inputs.reasoner }}"

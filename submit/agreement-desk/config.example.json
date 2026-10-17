@@ -1,0 +1,9 @@
+{
+  "company": "examples/company.json",
+  "packets": "examples/contracts",
+  "signatures": "examples/signatures.json",
+  "as_of": "2026-10-17",
+  "reasoner": "local",
+  "extra_types": "",
+  "sinks": ["stdout"]
+}

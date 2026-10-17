@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Developer reel</title>
+<style>
+  body { margin: 0; background: #111; color: #f4f1ea; font: 20px/1.45 Georgia, serif; }
+  main { max-width: 760px; margin: 8vh auto; padding: 0 24px; }
+  p.kicker { letter-spacing: 0.08em; text-transform: uppercase; font: 12px/1 sans-serif; color: #c8c2b4; }
+  h1 { font-size: 34px; font-weight: normal; min-height: 2.6em; }
+  .cite { font: 14px/1.4 ui-monospace, monospace; color: #d7d2c8; }
+  .bar { height: 4px; background: #333; margin-top: 28px; }
+  .bar span { display: block; height: 100%; background: #f4f1ea; width: 0; }
+  button { margin-top: 18px; font: 14px sans-serif; padding: 8px 14px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker" id="kicker"></p>
+  <h1 id="line"></h1>
+  <p class="cite" id="cite"></p>
+  <div class="bar"><span id="bar"></span></div>
+  <button id="play" type="button">Play</button>
+</main>
+<script>
+const shots = [{"id": "identity", "seconds": 8, "narration": "Frame index is a retrieval engine over video transcripts.", "cite": "README.md#1"}, {"id": "run", "seconds": 16, "narration": "python -m frame_index query \"How many bridges?\"", "cite": "README.md#2"}, {"id": "api", "seconds": 18, "narration": "frame_index.search(\"How many bridges?\", scope=\"section\")", "cite": "README.md#3"}, {"id": "limit", "seconds": 10, "narration": "The ranker reads subtitles.", "cite": "README.md#4"}, {"id": "close", "seconds": 5, "narration": "Run the cited command, then read the file it came from.", "cite": "README.md#2"}];
+const total = 57;
+const line = document.getElementById("line");
+const cite = document.getElementById("cite");
+const kicker = document.getElementById("kicker");
+const bar = document.getElementById("bar");
+const play = document.getElementById("play");
+let timer = null;
+function show(index, offset) {
+  const shot = shots[index];
+  kicker.textContent = shot.id + "  ·  " + shot.seconds + "s";
+  line.textContent = shot.narration;
+  cite.textContent = shot.cite || "no citation";
+  const start = shots.slice(0, index).reduce((sum, item) => sum + item.seconds, 0) + offset;
+  bar.style.width = Math.min(100, (start / total) * 100) + "%";
+}
+function run() {
+  if (timer) { clearTimeout(timer); }
+  let index = 0;
+  const step = () => {
+    if (index >= shots.length) { play.disabled = false; return; }
+    show(index, 0);
+    const wait = shots[index].seconds * 1000;
+    index += 1;
+    timer = setTimeout(step, wait);
+  };
+  play.disabled = true;
+  step();
+}
+play.addEventListener("click", run);
+show(0, 0);
+</script>
+</body>
+</html>

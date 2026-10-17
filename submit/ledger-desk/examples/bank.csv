@@ -1,0 +1,6 @@
+date,description,amount,account,external_id,memo
+2026-10-02,Client payment,5000.00,1029384756,t1,
+2026-10-03,AWS EC2,-42.00,1029384756,t2,
+2026-10-04,Office lunch,-18.00,1029384756,t3,team lunch
+2026-10-15,Contractor,-2500.00,1029384756,t4,
+2026-10-20,Stripe fee,-9.00,1029384756,t5,

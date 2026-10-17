@@ -1,0 +1,12 @@
+{
+  "company": "AIntropy",
+  "website": "https://aintropy.example",
+  "one_liner": "Video retrieval and action-conditioned world models.",
+  "product": "Kuration",
+  "contact_name": "Ada Okonkwo",
+  "contact_email": "ada@aintropy.example",
+  "contact_title": "Head of Research",
+  "city": "London",
+  "country": "UK",
+  "topics": ["video-retrieval", "world-models"]
+}

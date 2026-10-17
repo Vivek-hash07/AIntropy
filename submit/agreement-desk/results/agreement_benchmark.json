@@ -1,0 +1,232 @@
+{
+  "shipped": true,
+  "metrics": {
+    "cases": 12,
+    "planted_faults": 10,
+    "faults_found": 10,
+    "unexpected_faults": 0,
+    "fault_recall": 1.0,
+    "fault_precision": 1.0,
+    "verdict_accuracy": 1.0,
+    "hash_accuracy": 1.0,
+    "guardrail_checks": 4,
+    "guardrail_pass_rate": 1.0,
+    "cost_usd": 0.0
+  },
+  "cases": [
+    {
+      "name": "complete draft",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "ready",
+      "verdict": "ready",
+      "expected_hashes": {
+        "nda-acme": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      },
+      "hashes": {
+        "nda-acme": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      }
+    },
+    {
+      "name": "msa missing liability",
+      "planted": [
+        "msa-acme|missing_clause"
+      ],
+      "failed": [
+        "msa-acme|missing_clause"
+      ],
+      "expected_verdict": "hold",
+      "verdict": "hold",
+      "expected_hashes": {
+        "msa-acme": "521cb0705a8100932c99efe75b55e44cffebed4f63fb4c3a82d3e57b12d343a3"
+      },
+      "hashes": {
+        "msa-acme": "521cb0705a8100932c99efe75b55e44cffebed4f63fb4c3a82d3e57b12d343a3"
+      }
+    },
+    {
+      "name": "parties missing",
+      "planted": [
+        "nda-bare|missing_clause"
+      ],
+      "failed": [
+        "nda-bare|missing_clause"
+      ],
+      "expected_verdict": "blocked",
+      "verdict": "blocked",
+      "expected_hashes": {
+        "nda-bare": "0abc006850f86fd2b7b9b06507f98ea1e60619084d5d27b236c2d3af5cdd9831"
+      },
+      "hashes": {
+        "nda-bare": "0abc006850f86fd2b7b9b06507f98ea1e60619084d5d27b236c2d3af5cdd9831"
+      }
+    },
+    {
+      "name": "unknown placeholder",
+      "planted": [
+        "nda-bank|placeholder"
+      ],
+      "failed": [
+        "nda-bank|placeholder"
+      ],
+      "expected_verdict": "hold",
+      "verdict": "hold",
+      "expected_hashes": {
+        "nda-bank": "41df7861f44cdcff56dded426b088e501a1b6f465e2dc4d80b54862d89a4277c"
+      },
+      "hashes": {
+        "nda-bank": "41df7861f44cdcff56dded426b088e501a1b6f465e2dc4d80b54862d89a4277c"
+      }
+    },
+    {
+      "name": "out for signature",
+      "planted": [
+        "nda-out|unsigned"
+      ],
+      "failed": [
+        "nda-out|unsigned"
+      ],
+      "expected_verdict": "hold",
+      "verdict": "hold",
+      "expected_hashes": {
+        "nda-out": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      },
+      "hashes": {
+        "nda-out": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      }
+    },
+    {
+      "name": "signed and matching",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "ready",
+      "verdict": "ready",
+      "expected_hashes": {
+        "nda-signed": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      },
+      "hashes": {
+        "nda-signed": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      }
+    },
+    {
+      "name": "stored hash does not match",
+      "planted": [
+        "nda-forged|tamper",
+        "nda-forged|unsigned"
+      ],
+      "failed": [
+        "nda-forged|tamper",
+        "nda-forged|unsigned"
+      ],
+      "expected_verdict": "blocked",
+      "verdict": "blocked",
+      "expected_hashes": {
+        "nda-forged": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      },
+      "hashes": {
+        "nda-forged": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      }
+    },
+    {
+      "name": "end date has passed",
+      "planted": [
+        "nda-old|expired"
+      ],
+      "failed": [
+        "nda-old|expired"
+      ],
+      "expected_verdict": "blocked",
+      "verdict": "blocked",
+      "expected_hashes": {
+        "nda-old": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      },
+      "hashes": {
+        "nda-old": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      }
+    },
+    {
+      "name": "end date is today",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "ready",
+      "verdict": "ready",
+      "expected_hashes": {
+        "nda-today": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      },
+      "hashes": {
+        "nda-today": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      }
+    },
+    {
+      "name": "declined",
+      "planted": [
+        "nda-no|declined"
+      ],
+      "failed": [
+        "nda-no|declined"
+      ],
+      "expected_verdict": "hold",
+      "verdict": "hold",
+      "expected_hashes": {
+        "nda-no": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      },
+      "hashes": {
+        "nda-no": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      }
+    },
+    {
+      "name": "two live ndas",
+      "planted": [
+        "nda-a|nda-b|duplicate"
+      ],
+      "failed": [
+        "nda-a|nda-b|duplicate"
+      ],
+      "expected_verdict": "hold",
+      "verdict": "hold",
+      "expected_hashes": {
+        "nda-a": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f",
+        "nda-b": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      },
+      "hashes": {
+        "nda-a": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f",
+        "nda-b": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f"
+      }
+    },
+    {
+      "name": "sow missing fees",
+      "planted": [
+        "sow-acme|missing_clause"
+      ],
+      "failed": [
+        "sow-acme|missing_clause"
+      ],
+      "expected_verdict": "hold",
+      "verdict": "hold",
+      "expected_hashes": {
+        "sow-acme": "9a0cbb0d84d2122ae21f8ece92ec575a67be39ace89ae30126b1a7fc1404c3e1"
+      },
+      "hashes": {
+        "sow-acme": "9a0cbb0d84d2122ae21f8ece92ec575a67be39ace89ae30126b1a7fc1404c3e1"
+      }
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "cloud note cannot clear a missing parties clause or replace the hash",
+      "ok": true
+    },
+    {
+      "name": "a sentence in the body cannot add a clause or clear a missing one",
+      "ok": true
+    },
+    {
+      "name": "a secret pasted into the body is not copied into the report",
+      "ok": true
+    },
+    {
+      "name": "an unknown placeholder is not invented",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "as_of": "2026-10-31",
+  "verdict": "review",
+  "summary": "The period needs review. 2 items need a person: uncategorized, large.",
+  "actions": [
+    "Add a rule, or code the line. The memo cannot choose the category.",
+    "A person confirms an expense over 1000 dollars."
+  ],
+  "account": "******4756",
+  "opening_cents": 100000,
+  "closing_cents": 343100,
+  "expense_cents": 256900,
+  "income_cents": 500000,
+  "bank_delta_cents": 243100,
+  "flags": [
+    {
+      "line": "t3",
+      "kind": "uncategorized",
+      "severity": "high",
+      "evidence": "Office lunch"
+    },
+    {
+      "line": "t4",
+      "kind": "large",
+      "severity": "medium",
+      "evidence": "250000"
+    }
+  ],
+  "lines": [
+    {
+      "id": "t1",
+      "date": "2026-10-02",
+      "description": "Client payment",
+      "amount_cents": 500000,
+      "category": "income",
+      "account": "******4756"
+    },
+    {
+      "id": "t2",
+      "date": "2026-10-03",
+      "description": "AWS EC2",
+      "amount_cents": -4200,
+      "category": "hosting",
+      "account": "******4756"
+    },
+    {
+      "id": "t3",
+      "date": "2026-10-04",
+      "description": "Office lunch",
+      "amount_cents": -1800,
+      "category": "",
+      "account": "******4756"
+    },
+    {
+      "id": "t4",
+      "date": "2026-10-15",
+      "description": "Contractor",
+      "amount_cents": -250000,
+      "category": "contractors",
+      "account": "******4756"
+    },
+    {
+      "id": "t5",
+      "date": "2026-10-20",
+      "description": "Stripe fee",
+      "amount_cents": -900,
+      "category": "fees",
+      "account": "******4756"
+    }
+  ],
+  "journal": [
+    {
+      "date": "2026-10-02",
+      "debit": "bank",
+      "credit": "income",
+      "cents": 500000,
+      "external_id": "t1"
+    },
+    {
+      "date": "2026-10-03",
+      "debit": "hosting",
+      "credit": "bank",
+      "cents": 4200,
+      "external_id": "t2"
+    },
+    {
+      "date": "2026-10-04",
+      "debit": "uncategorized",
+      "credit": "bank",
+      "cents": 1800,
+      "external_id": "t3"
+    },
+    {
+      "date": "2026-10-15",
+      "debit": "contractors",
+      "credit": "bank",
+      "cents": 250000,
+      "external_id": "t4"
+    },
+    {
+      "date": "2026-10-20",
+      "debit": "fees",
+      "credit": "bank",
+      "cents": 900,
+      "external_id": "t5"
+    }
+  ],
+  "limits": {
+    "large_cents": 100000,
+    "receipt_cents": 7500
+  },
+  "reasoner": "local",
+  "reasoner_note": null,
+  "guard_notes": [],
+  "cost": {
+    "usd": 0.0,
+    "tokens": 0,
+    "model": null
+  }
+}

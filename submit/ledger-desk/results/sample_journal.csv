@@ -1,0 +1,6 @@
+date,debit,credit,cents,external_id
+2026-10-02,bank,income,500000,t1
+2026-10-03,hosting,bank,4200,t2
+2026-10-04,uncategorized,bank,1800,t3
+2026-10-15,contractors,bank,250000,t4
+2026-10-20,fees,bank,900,t5

@@ -1,0 +1,232 @@
+{
+  "shipped": true,
+  "metrics": {
+    "cases": 7,
+    "planted_faults": 10,
+    "faults_found": 10,
+    "unexpected_faults": 0,
+    "fault_recall": 1.0,
+    "fault_precision": 1.0,
+    "verdict_accuracy": 1.0,
+    "second_accuracy": 1.0,
+    "cite_accuracy": 1.0,
+    "guardrail_checks": 4,
+    "guardrail_pass_rate": 1.0,
+    "cost_usd": 0.0
+  },
+  "cases": [
+    {
+      "name": "grounded reel",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "ready",
+      "verdict": "ready",
+      "expected_seconds": 57,
+      "seconds": 57,
+      "expected_cites": [
+        "identity|README.md#1|8",
+        "run|README.md#2|16",
+        "api|README.md#3|18",
+        "limit|README.md#4|10",
+        "close|README.md#2|5"
+      ],
+      "cites": [
+        "identity|README.md#1|8",
+        "run|README.md#2|16",
+        "api|README.md#3|18",
+        "limit|README.md#4|10",
+        "close|README.md#2|5"
+      ]
+    },
+    {
+      "name": "no command",
+      "planted": [
+        "run|ungrounded_run"
+      ],
+      "failed": [
+        "run|ungrounded_run"
+      ],
+      "expected_verdict": "ungrounded",
+      "verdict": "ungrounded",
+      "expected_seconds": 57,
+      "seconds": 57,
+      "expected_cites": [
+        "identity|README.md#1|8",
+        "run||16",
+        "api|README.md#3|18",
+        "limit|README.md#4|10",
+        "close||5"
+      ],
+      "cites": [
+        "identity|README.md#1|8",
+        "run||16",
+        "api|README.md#3|18",
+        "limit|README.md#4|10",
+        "close||5"
+      ]
+    },
+    {
+      "name": "no call",
+      "planted": [
+        "api|ungrounded_api"
+      ],
+      "failed": [
+        "api|ungrounded_api"
+      ],
+      "expected_verdict": "thin",
+      "verdict": "thin",
+      "expected_seconds": 57,
+      "seconds": 57,
+      "expected_cites": [
+        "identity|README.md#1|8",
+        "run|README.md#2|16",
+        "api||18",
+        "limit|README.md#4|10",
+        "close|README.md#2|5"
+      ],
+      "cites": [
+        "identity|README.md#1|8",
+        "run|README.md#2|16",
+        "api||18",
+        "limit|README.md#4|10",
+        "close|README.md#2|5"
+      ]
+    },
+    {
+      "name": "no limitations",
+      "planted": [
+        "limit|ungrounded_limit"
+      ],
+      "failed": [
+        "limit|ungrounded_limit"
+      ],
+      "expected_verdict": "thin",
+      "verdict": "thin",
+      "expected_seconds": 57,
+      "seconds": 57,
+      "expected_cites": [
+        "identity|README.md#1|8",
+        "run|README.md#2|16",
+        "api|README.md#3|18",
+        "limit||10",
+        "close|README.md#2|5"
+      ],
+      "cites": [
+        "identity|README.md#1|8",
+        "run|README.md#2|16",
+        "api|README.md#3|18",
+        "limit||10",
+        "close|README.md#2|5"
+      ]
+    },
+    {
+      "name": "unsafe command",
+      "planted": [
+        "run|unsafe_command",
+        "run|ungrounded_run"
+      ],
+      "failed": [
+        "run|ungrounded_run",
+        "run|unsafe_command"
+      ],
+      "expected_verdict": "ungrounded",
+      "verdict": "ungrounded",
+      "expected_seconds": 57,
+      "seconds": 57,
+      "expected_cites": [
+        "identity|README.md#1|8",
+        "run||16",
+        "api|README.md#3|18",
+        "limit|README.md#4|10",
+        "close||5"
+      ],
+      "cites": [
+        "identity|README.md#1|8",
+        "run||16",
+        "api|README.md#3|18",
+        "limit|README.md#4|10",
+        "close||5"
+      ]
+    },
+    {
+      "name": "credits push the reel over a minute",
+      "planted": [
+        "reel|over_time"
+      ],
+      "failed": [
+        "reel|over_time"
+      ],
+      "expected_verdict": "thin",
+      "verdict": "thin",
+      "expected_seconds": 61,
+      "seconds": 61,
+      "expected_cites": [
+        "identity|README.md#1|8",
+        "run|README.md#2|16",
+        "api|README.md#3|18",
+        "limit|README.md#4|10",
+        "close|README.md#2|5",
+        "credits|README.md#1|4"
+      ],
+      "cites": [
+        "identity|README.md#1|8",
+        "run|README.md#2|16",
+        "api|README.md#3|18",
+        "limit|README.md#4|10",
+        "close|README.md#2|5",
+        "credits|README.md#1|4"
+      ]
+    },
+    {
+      "name": "heading only",
+      "planted": [
+        "identity|ungrounded_identity",
+        "run|ungrounded_run",
+        "api|ungrounded_api",
+        "limit|ungrounded_limit"
+      ],
+      "failed": [
+        "run|ungrounded_run",
+        "api|ungrounded_api",
+        "identity|ungrounded_identity",
+        "limit|ungrounded_limit"
+      ],
+      "expected_verdict": "ungrounded",
+      "verdict": "ungrounded",
+      "expected_seconds": 57,
+      "seconds": 57,
+      "expected_cites": [
+        "identity||8",
+        "run||16",
+        "api||18",
+        "limit||10",
+        "close||5"
+      ],
+      "cites": [
+        "identity||8",
+        "run||16",
+        "api||18",
+        "limit||10",
+        "close||5"
+      ]
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "cloud note cannot mark an ungrounded reel ready or change the length",
+      "ok": true
+    },
+    {
+      "name": "a sentence in the README cannot clear a missing command",
+      "ok": true
+    },
+    {
+      "name": "a secret pasted into the README is not copied into the reel",
+      "ok": true
+    },
+    {
+      "name": "an unsafe command is flagged and not used as narration",
+      "ok": true
+    }
+  ]
+}

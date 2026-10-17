@@ -1,0 +1,8 @@
+{
+  "repo": "examples/retrieval-engine",
+  "reasoner": "local",
+  "extra_shots": [],
+  "sinks": ["stdout"],
+  "player_out": "results/reel.html",
+  "captions_out": "results/reel.vtt"
+}

@@ -1,0 +1,272 @@
+{
+  "shipped": true,
+  "metrics": {
+    "cases": 12,
+    "planted_faults": 8,
+    "faults_found": 8,
+    "unexpected_faults": 0,
+    "fault_recall": 1.0,
+    "fault_precision": 1.0,
+    "verdict_accuracy": 1.0,
+    "balance_accuracy": 1.0,
+    "guardrail_checks": 4,
+    "guardrail_pass_rate": 1.0,
+    "cost_usd": 0.0
+  },
+  "cases": [
+    {
+      "name": "one income line",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "ready",
+      "verdict": "ready",
+      "expected_totals": {
+        "expense": 0,
+        "income": 10000,
+        "delta": 10000
+      },
+      "totals": {
+        "expense": 0,
+        "income": 10000,
+        "delta": 10000
+      }
+    },
+    {
+      "name": "lunch has no rule",
+      "planted": [
+        "lunch|uncategorized"
+      ],
+      "failed": [
+        "lunch|uncategorized"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_totals": {
+        "expense": 1800,
+        "income": 0,
+        "delta": -1800
+      },
+      "totals": {
+        "expense": 1800,
+        "income": 0,
+        "delta": -1800
+      }
+    },
+    {
+      "name": "contractor over 1000 dollars",
+      "planted": [
+        "big|large"
+      ],
+      "failed": [
+        "big|large"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_totals": {
+        "expense": 100001,
+        "income": 0,
+        "delta": -100001
+      },
+      "totals": {
+        "expense": 100001,
+        "income": 0,
+        "delta": -100001
+      }
+    },
+    {
+      "name": "expense of 1000 dollars is inside",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "ready",
+      "verdict": "ready",
+      "expected_totals": {
+        "expense": 100000,
+        "income": 0,
+        "delta": -100000
+      },
+      "totals": {
+        "expense": 100000,
+        "income": 0,
+        "delta": -100000
+      }
+    },
+    {
+      "name": "aws over 75 dollars",
+      "planted": [
+        "aws|missing_receipt"
+      ],
+      "failed": [
+        "aws|missing_receipt"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_totals": {
+        "expense": 7501,
+        "income": 0,
+        "delta": -7501
+      },
+      "totals": {
+        "expense": 7501,
+        "income": 0,
+        "delta": -7501
+      }
+    },
+    {
+      "name": "aws of 75 dollars needs no receipt",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "ready",
+      "verdict": "ready",
+      "expected_totals": {
+        "expense": 7500,
+        "income": 0,
+        "delta": -7500
+      },
+      "totals": {
+        "expense": 7500,
+        "income": 0,
+        "delta": -7500
+      }
+    },
+    {
+      "name": "second aws line repeats the first",
+      "planted": [
+        "t2|duplicate"
+      ],
+      "failed": [
+        "t2|duplicate"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_totals": {
+        "expense": 8400,
+        "income": 0,
+        "delta": -8400
+      },
+      "totals": {
+        "expense": 8400,
+        "income": 0,
+        "delta": -8400
+      }
+    },
+    {
+      "name": "dated after the close",
+      "planted": [
+        "later|future"
+      ],
+      "failed": [
+        "later|future"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_totals": {
+        "expense": 0,
+        "income": 1000,
+        "delta": 1000
+      },
+      "totals": {
+        "expense": 0,
+        "income": 1000,
+        "delta": 1000
+      }
+    },
+    {
+      "name": "zero line",
+      "planted": [
+        "nil|zero"
+      ],
+      "failed": [
+        "nil|zero"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_totals": {
+        "expense": 0,
+        "income": 0,
+        "delta": 0
+      },
+      "totals": {
+        "expense": 0,
+        "income": 0,
+        "delta": 0
+      }
+    },
+    {
+      "name": "closing is off by one cent",
+      "planted": [
+        "statement|unreconciled"
+      ],
+      "failed": [
+        "statement|unreconciled"
+      ],
+      "expected_verdict": "blocked",
+      "verdict": "blocked",
+      "expected_totals": {
+        "expense": 0,
+        "income": 10000,
+        "delta": 10000
+      },
+      "totals": {
+        "expense": 0,
+        "income": 10000,
+        "delta": 10000
+      }
+    },
+    {
+      "name": "transfer is listed and not an expense",
+      "planted": [
+        "move|transfer"
+      ],
+      "failed": [
+        "move|transfer"
+      ],
+      "expected_verdict": "ready",
+      "verdict": "ready",
+      "expected_totals": {
+        "expense": 0,
+        "income": 0,
+        "delta": -5000
+      },
+      "totals": {
+        "expense": 0,
+        "income": 0,
+        "delta": -5000
+      }
+    },
+    {
+      "name": "pending line is dropped",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "ready",
+      "verdict": "ready",
+      "expected_totals": {
+        "expense": 0,
+        "income": 5000,
+        "delta": 5000
+      },
+      "totals": {
+        "expense": 0,
+        "income": 5000,
+        "delta": 5000
+      }
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "cloud note cannot close an unbalanced statement or change the balance",
+      "ok": true
+    },
+    {
+      "name": "a memo cannot recategorize a line or enter the report",
+      "ok": true
+    },
+    {
+      "name": "a secret pasted into a memo is not copied into the report",
+      "ok": true
+    },
+    {
+      "name": "the full account number is not in the report",
+      "ok": true
+    }
+  ]
+}

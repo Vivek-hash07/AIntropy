@@ -1,0 +1,38 @@
+{
+  "repo": "examples/httpx_slice",
+  "verdict": "stale",
+  "summary": "The docs are stale. 1 item needs a person: stale_signature.",
+  "actions": [
+    "Replace the documented parameter list with the one in the code."
+  ],
+  "flags": [
+    {
+      "file": "README.md",
+      "symbol": "get",
+      "kind": "stale_signature",
+      "severity": "high",
+      "evidence": "get(url) -> get(url, timeout)"
+    }
+  ],
+  "updates": [
+    {
+      "file": "README.md",
+      "symbol": "get",
+      "old": "get(url)",
+      "new": "get(url, timeout)"
+    }
+  ],
+  "symbols": [
+    "get(url, timeout)",
+    "post(url, json, timeout)"
+  ],
+  "reasoner": "local",
+  "reasoner_note": null,
+  "guard_notes": [],
+  "cost": {
+    "usd": 0.0,
+    "tokens": 0,
+    "model": null
+  },
+  "wrote": []
+}

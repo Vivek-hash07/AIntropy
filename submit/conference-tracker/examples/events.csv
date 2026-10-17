@@ -1,0 +1,6 @@
+id,name,area,kind,deadline,start,end,fee,status,needs,note
+cvpr,CVPR workshop,video-retrieval,cfp,2026-10-20,2027-06-16,2027-06-18,0,watching,company|website|description|contact_email,Camera-ready workshop on retrieval.
+neurips,NeurIPS,world-models,conference,2026-11-20,2026-12-06,2026-12-12,400,watching,company|website|description|contact_email,
+booth,Retrieval summit booth,video-retrieval,sponsorship,2026-10-30,2026-11-02,2026-11-04,8000,applied,company|website|contact_name|contact_email,
+icml,ICML,ml-systems,conference,2026-10-01,2026-07-01,2026-07-05,0,watching,company,Outside the tracked areas.
+eccv,ECCV,video-retrieval,cfp,2026-10-24,2027-09-20,2027-09-24,0,watching,company|website|description|contact_email,

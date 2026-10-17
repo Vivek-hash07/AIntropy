@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:08.000
+Frame index is a retrieval engine over video transcripts.
+
+00:08.000 --> 00:24.000
+python -m frame_index query "How many bridges?"
+
+00:24.000 --> 00:42.000
+frame_index.search("How many bridges?", scope="section")
+
+00:42.000 --> 00:52.000
+The ranker reads subtitles.
+
+00:52.000 --> 00:57.000
+Run the cited command, then read the file it came from.

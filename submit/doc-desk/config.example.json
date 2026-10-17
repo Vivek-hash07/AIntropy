@@ -1,0 +1,7 @@
+{
+  "repo": "examples/httpx_slice",
+  "reasoner": "local",
+  "extra_rules": [],
+  "sinks": ["stdout"],
+  "write": false
+}

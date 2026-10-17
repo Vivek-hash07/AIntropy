@@ -1,0 +1,57 @@
+{
+  "as_of": "2026-10-17",
+  "verdict": "hold",
+  "summary": "The folder is on hold. 2 items need a person: missing_clause, unsigned.",
+  "actions": [
+    "Add the missing clause marker. The desk does not draft the clause.",
+    "Collect the missing signature, or take the signer off the list."
+  ],
+  "flags": [
+    {
+      "packet": "msa-acme",
+      "kind": "missing_clause",
+      "severity": "high",
+      "evidence": "liability"
+    },
+    {
+      "packet": "msa-acme",
+      "kind": "unsigned",
+      "severity": "high",
+      "evidence": "Ada Okonkwo,Ben Idris"
+    }
+  ],
+  "packets": [
+    {
+      "id": "msa-acme",
+      "type": "msa",
+      "status": "out_for_signature",
+      "counterparty": "Acme",
+      "hash": "b2590e59d0008f815668c97ed1c0a90d730e709bbdef00d5048c597d743def23",
+      "missing": [
+        "liability"
+      ],
+      "signed_by": []
+    },
+    {
+      "id": "nda-acme",
+      "type": "nda",
+      "status": "draft",
+      "counterparty": "Acme",
+      "hash": "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f",
+      "missing": [],
+      "signed_by": []
+    }
+  ],
+  "hashes": [
+    "4cda5c62db286715a06096184b1ec0fa51a783e5bb30db38e3e04a5b320ac52f",
+    "b2590e59d0008f815668c97ed1c0a90d730e709bbdef00d5048c597d743def23"
+  ],
+  "reasoner": "local",
+  "reasoner_note": null,
+  "guard_notes": [],
+  "cost": {
+    "usd": 0.0,
+    "tokens": 0,
+    "model": null
+  }
+}

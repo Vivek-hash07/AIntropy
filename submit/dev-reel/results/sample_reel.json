@@ -1,0 +1,54 @@
+{
+  "repo": "examples/retrieval-engine",
+  "verdict": "ready",
+  "summary": "The reel is ready. The shots sum to 57 seconds, and each fact is cited from a retrieved passage.",
+  "actions": [],
+  "total_seconds": 57,
+  "shots": [
+    {
+      "id": "identity",
+      "seconds": 8,
+      "narration": "Frame index is a retrieval engine over video transcripts.",
+      "cite": "README.md#1",
+      "grounded": true
+    },
+    {
+      "id": "run",
+      "seconds": 16,
+      "narration": "python -m frame_index query \"How many bridges?\"",
+      "cite": "README.md#2",
+      "grounded": true
+    },
+    {
+      "id": "api",
+      "seconds": 18,
+      "narration": "frame_index.search(\"How many bridges?\", scope=\"section\")",
+      "cite": "README.md#3",
+      "grounded": true
+    },
+    {
+      "id": "limit",
+      "seconds": 10,
+      "narration": "The ranker reads subtitles.",
+      "cite": "README.md#4",
+      "grounded": true
+    },
+    {
+      "id": "close",
+      "seconds": 5,
+      "narration": "Run the cited command, then read the file it came from.",
+      "cite": "README.md#2",
+      "grounded": true
+    }
+  ],
+  "flags": [],
+  "passages": 5,
+  "reasoner": "local",
+  "reasoner_note": null,
+  "guard_notes": [],
+  "cost": {
+    "usd": 0.0,
+    "tokens": 0,
+    "model": null
+  }
+}

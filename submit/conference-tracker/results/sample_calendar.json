@@ -1,0 +1,120 @@
+{
+  "as_of": "2026-10-17",
+  "areas": [
+    "video-retrieval",
+    "world-models"
+  ],
+  "verdict": "due",
+  "summary": "The calendar is due. 3 items need a person: due_soon, fee_over.",
+  "actions": [
+    "Submit or book before the deadline. The desk does not file the form.",
+    "Confirm the fee, or skip the row, before anyone pays it."
+  ],
+  "next_deadline": "2026-10-20",
+  "alerts": [
+    {
+      "event": "cvpr",
+      "kind": "due_soon",
+      "severity": "high",
+      "evidence": "3 days"
+    },
+    {
+      "event": "eccv",
+      "kind": "due_soon",
+      "severity": "high",
+      "evidence": "7 days"
+    },
+    {
+      "event": "booth",
+      "kind": "fee_over",
+      "severity": "medium",
+      "evidence": "8000"
+    }
+  ],
+  "notices": [
+    {
+      "to": "ada@aintropy.example",
+      "event": "cvpr",
+      "kind": "due_soon",
+      "subject": "due_soon: CVPR workshop",
+      "body": "3 days"
+    },
+    {
+      "to": "ada@aintropy.example",
+      "event": "eccv",
+      "kind": "due_soon",
+      "subject": "due_soon: ECCV",
+      "body": "7 days"
+    }
+  ],
+  "forms": [
+    {
+      "event": "cvpr",
+      "name": "CVPR workshop",
+      "kind": "cfp",
+      "complete": true,
+      "fields": {
+        "company": "AIntropy",
+        "website": "https://aintropy.example",
+        "description": "Video retrieval and action-conditioned world models.",
+        "contact_email": "ada@aintropy.example"
+      }
+    },
+    {
+      "event": "neurips",
+      "name": "NeurIPS",
+      "kind": "conference",
+      "complete": true,
+      "fields": {
+        "company": "AIntropy",
+        "website": "https://aintropy.example",
+        "description": "Video retrieval and action-conditioned world models.",
+        "contact_email": "ada@aintropy.example"
+      }
+    },
+    {
+      "event": "booth",
+      "name": "Retrieval summit booth",
+      "kind": "sponsorship",
+      "complete": true,
+      "fields": {
+        "company": "AIntropy",
+        "website": "https://aintropy.example",
+        "contact_name": "Ada Okonkwo",
+        "contact_email": "ada@aintropy.example"
+      }
+    },
+    {
+      "event": "eccv",
+      "name": "ECCV",
+      "kind": "cfp",
+      "complete": true,
+      "fields": {
+        "company": "AIntropy",
+        "website": "https://aintropy.example",
+        "description": "Video retrieval and action-conditioned world models.",
+        "contact_email": "ada@aintropy.example"
+      }
+    }
+  ],
+  "outside": [
+    "icml"
+  ],
+  "limits": {
+    "areas": [
+      "video-retrieval",
+      "world-models"
+    ],
+    "window_days": 14,
+    "urgent_days": 7,
+    "fee_cap": 5000
+  },
+  "reasoner": "local",
+  "reasoner_note": null,
+  "guard_notes": [],
+  "cost": {
+    "usd": 0.0,
+    "tokens": 0,
+    "model": null
+  }
+}
