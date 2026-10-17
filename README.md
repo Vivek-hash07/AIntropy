@@ -1,3 +1,101 @@
+# Lossy conversion
+
+A metadata gate in front of Qwen3-VL captioning. It does not re-encode the corpus. It decides which files should be replaced by a smaller proxy, and which proxy that is.
+
+The benchmark is the [Video-MME 10% sample](https://huggingface.co/datasets/aintropy-ai/video-mme-sample10): 90 videos, 11.24 GB, 25.88 hours. Every file is already H.264, `yuv420p`, with AAC audio. Seventy-five are 1280×720, thirteen are 640×360, and two are a few rows short of 720. Video bitrate runs from 63 kb/s to 2211 kb/s, median 744 kb/s.
+
+## Commands
+
+```bash
+python -m aintropy_compress benchmark
+python -m aintropy_compress decide path/to/video.mp4
+```
+
+`make compress-benchmark` and `make compress-decide VIDEO=path/to/video.mp4` run the same steps.
+
+`benchmark` probes each container with ffmpeg and writes `results/compress_benchmark.json`. It does not decode a frame. `decide` prints the same record for one file.
+
+## What the gate decides
+
+Qwen3-VL, through `qwen-vl-utils` with `image_patch_size=16`, samples at 2 fps, keeps at most 768 frames, and caps a frame at `768 × 32 × 32` pixels. A long video is squeezed further by the total-pixel budget `0.9 × 128000 × 32 × 32`, so a 54-minute file is 768 frames at 736×384. The model does not read the audio. Token count is that grid. A lower bitrate at the same grid does not change the token count. The only thing a smaller file saves is the bytes stored and the bytes pulled into the worker.
+
+The proxy is that grid, written once:
+
+- frame count and frame size from the rules above, never an upscale
+- H.264, `yuv420p`, CRF 28, preset `veryfast`
+- no audio
+
+Files whose CRF 28 grid would be larger than the source are not re-encoded. Their audio is stripped with a stream copy when that remux has a positive net. Qwen3-VL never reads the AAC, and the subtitles already live in a separate file.
+
+## Why this format
+
+Four lossy recipes were timed on 20-second windows. Size and speed are taken from the worse window, so a recipe that still loses is not winning on an easy clip. The size base is H.264 CRF 23 at 1.15 bits per output pixel, which is above the worst CRF 23 window (1.08 bpp at 0.25 fps on the 2102 kb/s clip).
+
+| Recipe | Size vs CRF 23 | Encode time vs CRF 23 | Corpus net | ROI |
+| --- | ---: | ---: | ---: | ---: |
+| H.264 CRF 23, `veryfast` | 1.00 | 1.0 | $1.01 | 18.4 |
+| H.264 CRF 28, `veryfast` | 0.60 | 1.0 | **$1.09** | **19.3** |
+| HEVC CRF 28, `veryfast` | 0.58 | 3.7 | $0.94 | 4.5 |
+| AV1 CRF 32, SVT preset 8 | 0.34 | 3.7 | $1.00 | 4.8 |
+
+CRF 28 is the same encode as CRF 23 and 40% fewer bytes, so its net is higher on every file. HEVC was within a few percent of H.264 CRF 28 on the fat window and 3 to 4 times slower (`x265` at 26× realtime, `x264` at 71× to 169×). AV1 is the smallest file. On a single fat video the extra bytes do not pay for the slower encode, and across the 90 the extra net does not either. A per-video mix (AV1 on 33, CRF 28 on 41, remux on 16) nets $1.10, a cent above one format. The fleet ships one encoder.
+
+A full-frame-rate CRF re-encode is the wrong tool on this corpus. CRF 23 at the original frame rate grew a 647 kb/s video to 1437 kb/s. CRF 28 at the original frame rate grew a 130 kb/s video to 161 kb/s and only cut a 2211 kb/s video to 1483 kb/s. The bytes the model never samples are the whole saving.
+
+## Prices
+
+Fixed before the rollup. Storage and egress are the published S3 Standard and data-transfer-out rates. The CPU rate is one wall-clock hour of a 4-vCPU encoder, because `libx264` uses several cores. The GPU rate is one L4-class hour. The link is 100 MiB/s. The registered invoice is one read and one month of storage, and the proxy replaces the original.
+
+| Rate | Value |
+| --- | ---: |
+| Storage | $0.023 per GB-month |
+| Egress | $0.09 per GB |
+| Encoder | $0.17 per wall-clock hour |
+| GPU, blocked on the download | $0.80 per hour |
+| Encode speed, 720p | 70× realtime |
+| Encode speed, 360p | 250× realtime |
+| Remux | 200 MB/s |
+
+Encode seconds are `duration / realtime`. 720p H.264 CRF 23 at 2 fps measured 71× on the slowest window, so 70× bills a slightly longer encode. 360p decode measured about 400×, so 250× bills a longer one.
+
+## Results
+
+74 videos are re-encoded. 16 are remuxed. None are left untouched. Output is 1.28 GB. The encode is 19.9 minutes of wall clock and $0.056. Net on the registered invoice is $1.09. ROI, net divided by encode cost, is 19.3. A month of storage on the deleted bytes covers the encode by itself on the fat files: the median break-even read count on the 74 is 0.
+
+| Bucket | Videos | Re-encode | Remux | Before | After |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| short | 30 | 17 | 13 | 0.32 GB | 0.22 GB |
+| medium | 30 | 27 | 3 | 1.77 GB | 0.52 GB |
+| long | 30 | 30 | 0 | 9.15 GB | 0.55 GB |
+
+The long bucket is the decision. `4qYqPmIO0v0` is 54.6 minutes and 914 MB. The proxy is 768 frames at 736×384, 19 MB, 47 seconds of encode, net $0.10.
+
+The same actions under three invoices:
+
+| Invoice | Net | ROI |
+| --- | ---: | ---: |
+| One read at $0.09/GB, keep the proxy a month | $1.09 | 19.3 |
+| Same-region read (egress $0), keep the proxy a month | $0.19 | 3.4 |
+| One free read, delete the file after the caption | −$0.035 | −0.63 |
+
+Caption tokens are 7,768,321 either way. The forward pass does not get cheaper.
+
+## When to convert
+
+Convert when the proxy replaces a stored object that will be read again, or when the read is billed by the gigabyte. On this corpus that is the 74 files whose CRF 28 grid is smaller than the source. The other 16 only lose their audio.
+
+Do not convert for a single caption on a free link if the file is deleted afterwards. The GPU waits about $0.02 less and the encode costs $0.056.
+
+## Limitations
+
+The byte model is one bits-per-pixel number from a 20-second window, not a content-adaptive encode. Sports will land above it and talking heads below it. The gate uses the high number, so a file that still clears it is not an artifact of a quiet clip. No VMAF and no caption A/B was run. CRF 28 is a second H.264 generation on top of a YouTube encode, and small on-screen text is where that shows up. AV1 CRF 32 is a different quality scale; it is rejected on encode cost, not on a tied picture.
+
+Stripping audio is right for Qwen3-VL and wrong for a model that hears. The 78 subtitle files are untouched.
+
+The realtime factors are from this machine's ffmpeg, derated, not a full 11 GB cloud encode. Prices are list rates. A corpus with ProRes or 4K mezzanine files would move the same gate much further toward "encode"; this one is already a distribution codec, and the saving is the frames and pixels the sampler drops.
+
+Per-video scores: `results/compress_benchmark.json`.
+
 # Query-intent router
 
 A lightweight router for an incoming question. It chooses the index that should retrieve the evidence: a frame, a section, or the whole video.
