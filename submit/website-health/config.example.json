@@ -1,0 +1,7 @@
+{
+  "require_tls": true,
+  "reasoner": "local",
+  "targets": ["https://example.com"],
+  "extra_probes": [],
+  "sinks": ["stdout"]
+}

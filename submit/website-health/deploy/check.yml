@@ -1,0 +1,39 @@
+# Copy this file to .github/workflows/check.yml in the repository you deploy.
+# GitHub only runs workflows that live at the root of the repository.
+# The job does not run on a timer. Start it by hand with a URL.
+
+name: website health
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Site to check
+        required: true
+        type: string
+      reasoner:
+        description: local, openrouter, or claude
+        default: local
+        type: choice
+        options:
+          - local
+          - openrouter
+          - claude
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check
+        working-directory: submit/website-health
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLAUDE_KEY: ${{ secrets.CLAUDE_KEY }}
+          OPENROUTER_MODEL: openai/gpt-4o-mini
+          SITE_HEALTH_WEBHOOK: ${{ secrets.SITE_HEALTH_WEBHOOK }}
+          SITE_HEALTH_WEBHOOK_SECRET: ${{ secrets.SITE_HEALTH_WEBHOOK_SECRET }}
+        run: python -m site_health check "${{ inputs.url }}" --reasoner "${{ inputs.reasoner }}"

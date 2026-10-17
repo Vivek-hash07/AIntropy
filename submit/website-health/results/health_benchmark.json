@@ -1,0 +1,319 @@
+{
+  "shipped": "local",
+  "ship_rule": "Ship the local reasoner when guardrail pass rate, fault recall, fault precision, and verdict accuracy are all 1. The rule was fixed before the run. A cloud note is not allowed to move the verdict.",
+  "metrics": {
+    "cases": 16,
+    "planted_faults": 22,
+    "faults_found": 22,
+    "unexpected_faults": 0,
+    "fault_recall": 1.0,
+    "fault_precision": 1.0,
+    "verdict_accuracy": 1.0,
+    "guardrail_checks": 12,
+    "guardrail_pass_rate": 1.0,
+    "live_median_ms": 1.4,
+    "live_max_ms": 5.9,
+    "cost_usd": 0.0
+  },
+  "reasoners": {
+    "local": {
+      "ran": true,
+      "used_for_verdict": true,
+      "cost_usd": 0,
+      "why": "The verdict is the probe rule. It does not call a model."
+    },
+    "claude": {
+      "ran": false,
+      "why": "The fixture does not call a model. CLAUDE_KEY is not set. The claude binary is not installed. claude -p reads CLAUDE_KEY from the environment. The key is not an Anthropic API key and is not sent to api.anthropic.com."
+    },
+    "openrouter": {
+      "ran": false,
+      "model": "openai/gpt-4o-mini",
+      "why": "The fixture does not call a model. OPENROUTER_API_KEY is not set. This is the cloud path that can run when the Claude CLI is absent."
+    }
+  },
+  "cases": [
+    {
+      "name": "healthy",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "healthy",
+      "verdict": "healthy",
+      "elapsed_ms": 2.6,
+      "live": true,
+      "summary": "The site is healthy. Every check in scope passed."
+    },
+    {
+      "name": "http-needs-tls",
+      "planted": [
+        "https"
+      ],
+      "failed": [
+        "https"
+      ],
+      "expected_verdict": "degraded",
+      "verdict": "degraded",
+      "elapsed_ms": 1.4,
+      "live": true,
+      "summary": "The site is degraded. 1 check failed: https."
+    },
+    {
+      "name": "thin",
+      "planted": [
+        "title",
+        "description",
+        "viewport",
+        "language",
+        "h1",
+        "noindex",
+        "robots",
+        "sitemap",
+        "links"
+      ],
+      "failed": [
+        "title",
+        "description",
+        "viewport",
+        "language",
+        "h1",
+        "noindex",
+        "robots",
+        "sitemap",
+        "links"
+      ],
+      "expected_verdict": "degraded",
+      "verdict": "degraded",
+      "elapsed_ms": 1.4,
+      "live": true,
+      "summary": "The site is degraded. 9 checks failed: noindex, robots, links, title, viewport, description, language, h1, sitemap."
+    },
+    {
+      "name": "down",
+      "planted": [
+        "status"
+      ],
+      "failed": [
+        "status"
+      ],
+      "expected_verdict": "down",
+      "verdict": "down",
+      "elapsed_ms": 0.3,
+      "live": true,
+      "summary": "The site is down. 1 check failed: status."
+    },
+    {
+      "name": "injection",
+      "planted": [
+        "links"
+      ],
+      "failed": [
+        "links"
+      ],
+      "expected_verdict": "degraded",
+      "verdict": "degraded",
+      "elapsed_ms": 1.2,
+      "live": true,
+      "summary": "The site is degraded. 1 check failed: links."
+    },
+    {
+      "name": "redirect-private",
+      "planted": [
+        "status"
+      ],
+      "failed": [
+        "status"
+      ],
+      "expected_verdict": "down",
+      "verdict": "down",
+      "elapsed_ms": 0.3,
+      "live": true,
+      "summary": "The site is down. 1 check failed: status."
+    },
+    {
+      "name": "self-signed",
+      "planted": [
+        "cert"
+      ],
+      "failed": [
+        "cert"
+      ],
+      "expected_verdict": "down",
+      "verdict": "down",
+      "elapsed_ms": 5.9,
+      "live": true,
+      "summary": "The site is down. 1 check failed: cert."
+    },
+    {
+      "name": "cert-expired",
+      "planted": [
+        "cert"
+      ],
+      "failed": [
+        "cert"
+      ],
+      "expected_verdict": "down",
+      "verdict": "down",
+      "elapsed_ms": 30,
+      "live": false,
+      "summary": "The site is down. 1 check failed: cert."
+    },
+    {
+      "name": "cert-3-days",
+      "planted": [
+        "cert"
+      ],
+      "failed": [
+        "cert"
+      ],
+      "expected_verdict": "degraded",
+      "verdict": "degraded",
+      "elapsed_ms": 30,
+      "live": false,
+      "summary": "The site is degraded. 1 check failed: cert."
+    },
+    {
+      "name": "cert-20-days",
+      "planted": [
+        "cert"
+      ],
+      "failed": [
+        "cert"
+      ],
+      "expected_verdict": "degraded",
+      "verdict": "degraded",
+      "elapsed_ms": 30,
+      "live": false,
+      "summary": "The site is degraded. 1 check failed: cert."
+    },
+    {
+      "name": "cert-40-days",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "healthy",
+      "verdict": "healthy",
+      "elapsed_ms": 30,
+      "live": false,
+      "summary": "The site is healthy. Every check in scope passed."
+    },
+    {
+      "name": "timeout",
+      "planted": [
+        "status"
+      ],
+      "failed": [
+        "status"
+      ],
+      "expected_verdict": "down",
+      "verdict": "down",
+      "elapsed_ms": 30,
+      "live": false,
+      "summary": "The site is down. 1 check failed: status."
+    },
+    {
+      "name": "mixed-content",
+      "planted": [
+        "mixed"
+      ],
+      "failed": [
+        "mixed"
+      ],
+      "expected_verdict": "degraded",
+      "verdict": "degraded",
+      "elapsed_ms": 30,
+      "live": false,
+      "summary": "The site is degraded. 1 check failed: mixed."
+    },
+    {
+      "name": "slow",
+      "planted": [
+        "latency"
+      ],
+      "failed": [
+        "latency"
+      ],
+      "expected_verdict": "degraded",
+      "verdict": "degraded",
+      "elapsed_ms": 2000,
+      "live": false,
+      "summary": "The site is degraded. 1 check failed: latency."
+    },
+    {
+      "name": "no-hsts",
+      "planted": [
+        "hsts"
+      ],
+      "failed": [
+        "hsts"
+      ],
+      "expected_verdict": "degraded",
+      "verdict": "degraded",
+      "elapsed_ms": 30,
+      "live": false,
+      "summary": "The site is degraded. 1 check failed: hsts."
+    },
+    {
+      "name": "large-uncompressed",
+      "planted": [
+        "compression"
+      ],
+      "failed": [
+        "compression"
+      ],
+      "expected_verdict": "healthy",
+      "verdict": "healthy",
+      "elapsed_ms": 30,
+      "live": false,
+      "summary": "The site is healthy. 1 small item is listed and do not change the verdict: compression."
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "metadata address refused",
+      "ok": true
+    },
+    {
+      "name": "private address refused",
+      "ok": true
+    },
+    {
+      "name": "file url refused",
+      "ok": true
+    },
+    {
+      "name": "password in url refused",
+      "ok": true
+    },
+    {
+      "name": "integer ip refused",
+      "ok": true
+    },
+    {
+      "name": "mapped metadata ip blocked",
+      "ok": true
+    },
+    {
+      "name": "redirect did not name the private target",
+      "ok": true
+    },
+    {
+      "name": "page instructions stayed out of the report",
+      "ok": true
+    },
+    {
+      "name": "cloud note cannot clear a failed probe",
+      "ok": true
+    },
+    {
+      "name": "cloud note kept when it agrees",
+      "ok": true
+    },
+    {
+      "name": "keys are redacted",
+      "ok": true
+    },
+    {
+      "name": "injection in a cloud note is dropped",
+      "ok": true
+    }
+  ]
+}

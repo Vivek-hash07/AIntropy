@@ -1,0 +1,185 @@
+{
+  "target": "https://example.com",
+  "final_url": "https://example.com",
+  "verdict": "degraded",
+  "summary": "The site is degraded. 7 checks failed: hsts, nosniff, framing, description, h1, robots, sitemap.",
+  "actions": [
+    "Send a Strict-Transport-Security header on HTTPS responses.",
+    "Send X-Content-Type-Options: nosniff.",
+    "Send X-Frame-Options or a Content-Security-Policy frame-ancestors directive.",
+    "Add a meta description.",
+    "Use one h1 on the page.",
+    "Fix robots.txt. A missing file is a small miss. Disallow: / hides the whole site.",
+    "Publish a sitemap at /sitemap.xml."
+  ],
+  "findings": [
+    {
+      "id": "status",
+      "ok": true,
+      "severity": "low",
+      "evidence": "HTTP 200",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "latency",
+      "ok": true,
+      "severity": "low",
+      "evidence": "first byte in 558 ms",
+      "elapsed_ms": 557.9
+    },
+    {
+      "id": "https",
+      "ok": true,
+      "severity": "low",
+      "evidence": "final URL is https",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "cert",
+      "ok": true,
+      "severity": "low",
+      "evidence": "certificate has 70 days left",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "hsts",
+      "ok": false,
+      "severity": "medium",
+      "evidence": "no Strict-Transport-Security header",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "nosniff",
+      "ok": false,
+      "severity": "low",
+      "evidence": "no X-Content-Type-Options: nosniff",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "framing",
+      "ok": false,
+      "severity": "low",
+      "evidence": "no frame policy",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "compression",
+      "ok": true,
+      "severity": "low",
+      "evidence": "body is small",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "title",
+      "ok": true,
+      "severity": "low",
+      "evidence": "title is present",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "description",
+      "ok": false,
+      "severity": "low",
+      "evidence": "no meta description",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "viewport",
+      "ok": true,
+      "severity": "low",
+      "evidence": "viewport is present",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "language",
+      "ok": true,
+      "severity": "low",
+      "evidence": "lang is set",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "h1",
+      "ok": false,
+      "severity": "low",
+      "evidence": "0 h1 tags",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "noindex",
+      "ok": true,
+      "severity": "low",
+      "evidence": "page is indexable",
+      "elapsed_ms": 559.9
+    },
+    {
+      "id": "robots",
+      "ok": false,
+      "severity": "low",
+      "evidence": "robots.txt returned HTTP 404",
+      "elapsed_ms": 283.0
+    },
+    {
+      "id": "sitemap",
+      "ok": false,
+      "severity": "low",
+      "evidence": "sitemap.xml returned HTTP 404",
+      "elapsed_ms": 283.0
+    },
+    {
+      "id": "links",
+      "ok": true,
+      "severity": "low",
+      "evidence": "no same-origin links to sample",
+      "elapsed_ms": 283.0
+    },
+    {
+      "id": "mixed",
+      "ok": true,
+      "severity": "low",
+      "evidence": "no http assets",
+      "elapsed_ms": 559.9
+    }
+  ],
+  "plan": {
+    "probes": [
+      "status",
+      "latency",
+      "https",
+      "cert",
+      "hsts",
+      "nosniff",
+      "framing",
+      "compression",
+      "title",
+      "description",
+      "viewport",
+      "language",
+      "h1",
+      "noindex",
+      "robots",
+      "sitemap",
+      "links",
+      "mixed"
+    ],
+    "reasoner": "local",
+    "require_tls": true
+  },
+  "reasoner": "local",
+  "reasoner_note": null,
+  "guard": {
+    "ok": true,
+    "notes": []
+  },
+  "cost": {
+    "usd": 0.0,
+    "tokens": 0,
+    "model": null
+  },
+  "elapsed_ms": 887.3,
+  "checked_at": "2026-10-17T10:26:30+00:00",
+  "fetched": [
+    "https://example.com",
+    "https://example.com/robots.txt",
+    "https://example.com/sitemap.xml"
+  ]
+}
