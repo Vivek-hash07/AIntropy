@@ -1,3 +1,106 @@
+# Control-contract gate
+
+A gate in front of an action-conditioned world-model run. It decides which gameplay logs are allowed to share a training shard. It does not train the model.
+
+The corpus is the Pearce deathmatch metadata ([TeaPearce/CounterStrike_Deathmatch](https://huggingface.co/datasets/TeaPearce/CounterStrike_Deathmatch)): the scraped Dust II set DIAMOND trained on, the expert Dust II capture, and the expert captures on Mirage, Inferno, Nuke, and the aim map. 5,348,933 frames, 92.9 hours, at 16 fps. The files are pose and keys. There are no pixels in this pass.
+
+## Commands
+
+```bash
+python -m aintropy_curate benchmark
+python -m aintropy_curate explain
+```
+
+`make curate-benchmark` and `make curate-explain` run the same steps.
+
+`benchmark` reads `data/csgo-deathmatch/dataset_metadata.zip`, caches the columns in `data/csgo-deathmatch/frames.npz`, and writes `results/curate_benchmark.json` and the train shard to `results/curate_shard.jsonl`. The zip parse is about a minute. The cached measure is 0.73 seconds.
+
+## What a window is
+
+A window is 64 frames with stride 32, the shape in Appendix B of the Kuration paper. It does not cross a recording, and it does not cross a missing frame index. At 16 fps a window is 4 seconds.
+
+Three labels, applied in this order:
+
+- **Null.** At least half the frames have no live player (`gsi_health == 0` or `found_active` is false).
+- **Blocked.** A run of at least 4 frames of pure W, player alive, forward speed under a quarter of that source's unobstructed hold speed. Forward speed is horizontal velocity projected on the facing direction.
+- **Free.** At least 4 frames of W whose mean forward speed clears half the unobstructed speed.
+
+Anything else is `other` (strafe, idle, a tap). The unobstructed speed is the median of the upper half of pure-W holds that last at least half a second. A source with fewer than 30 such holds is not scored.
+
+The pool cuts are the gaps the Kuration paper measured between its two Counter-Strike corpora, fixed before this run. Two scored sources share a shard when their W magnitudes differ by at most 1.4×, their backward/forward ratios are not on opposite sides of 0.50 and 0.70, and their post-release decays are not on opposite sides of 0.85 and 1.05. The reference is expert Dust II. One recording in five is the test file (`file_id % 5 == 0`).
+
+## Why the scraped labels are refused
+
+Pearce's `dm_infer_actions.py` writes WASD on the scraped capture from the velocity direction. Expert captures log `tp_wasd` from the keyboard. The gate scores a contract only when every frame in the source has that log.
+
+On frames that are moving and carry one direction, the labeled direction matches the velocity bucket on 0.961 of scraped frames (3,757,287 frames, 95% interval 0.9606 to 0.9612) and on 0.748 of expert Dust II frames (64,092 frames, interval 0.742 to 0.754). The scraped number is the labeler agreeing with the column it was built from.
+
+The same split shows up in the stopped-W rate. A pure-W frame with speed exactly 0 is 0.470 of expert Dust II (interval 0.402 to 0.542) and 0.0002 of the scraped set (interval 0.0002 to 0.0002). The scraped W label is missing on the frames where W did not move the player. An action-state score on that column cannot see a wall.
+
+On a frame where speed fell by more than 70, which is the labeler's own counter-strafe cut, the scraped key is W on 2,465 of 94,128 frames (2.6%) and a diagonal on 48.4%. On expert Dust II the same frame has no direction key on 822 of 1,406 frames (58.5%). The scraped label invents a direction for the stop. The expert log often records that the key was already up.
+
+## Contract
+
+Magnitude is the unobstructed forward speed above, in engine units per second. Symmetry is the same number for pure S, divided by the W number. Decay is the median forward speed over the quarter-second after a free hold is released, divided by the median over the last quarter-second of the hold.
+
+| Source | Hours | Clean | Holds | Magnitude | Symmetry | Decay | Stopped W | Decision |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| scraped Dust II | 88.63 | no | — | — | — | — | 0.0002 | refused, inferred actions |
+| expert Dust II | 2.97 | yes | 2,486 | 213.3 | 0.882 | 0.601 | 0.470 | reference |
+| expert Inferno | 0.16 | yes | 190 | 215.0 | 0.863 | 0.631 | 0.020 | pooled |
+| expert Mirage | 0.15 | yes | 164 | 215.0 | — | 0.601 | 0.019 | pooled |
+| expert Nuke | 0.17 | yes | 173 | — | — | — | 1.000 | refused, no motion in the log |
+| aim expert | 0.78 | yes | 0 | — | — | — | — | refused, too few holds |
+
+Inferno and Mirage sit within 1% of the Dust II magnitude. All three decays are near 0.60, on the same side of 0.85, so the decay rule does not split them. Mirage has no pure-S hold long enough to score symmetry, and a missing axis does not by itself refuse the source. Nuke logged 4,982 pure-W frames and the velocity column is 0 on every one of them, across 173 holds. Aim logged no W at all. Both stay out: a shard that included Nuke would teach the model that W changes nothing.
+
+The paper's CS:GO corpus accelerated after release (1.12 to 1.26 of the in-hold shift) and its backward response was 0.26 of forward. These clean logs decelerate to 0.60 and the backward response is 0.88 of forward. The quantity here is engine velocity, not the paper's pixel shift, so the two are not a contradiction. They are a reason to score the log you have before mixing it with a number measured on pixels.
+
+## What the window filters keep
+
+The comparison is the 5,058 windows of the three pooled sources. Eight quantile bins of free-window W-shift were fixed on that set. A filter earns a bin when a free window it keeps lands in it.
+
+| System | Kept | Blocked recall | Free recall | Bins |
+| --- | ---: | ---: | ---: | ---: |
+| Uncurated | 5,058 | 1.000 | 1.000 | 8 |
+| Large shift (top quartile of W-shift) | 1,227 | 0.001 | 0.453 | 4 |
+| Rare speed (bottom decile) | 2,044 | 0.979 | 0.000 | 0 |
+| Collision windows only | 1,838 | 1.000 | 0.000 | 0 |
+| Gate | 5,058 | 1.000 | 1.000 | 8 |
+
+Large-shift blocked recall 95% interval: 0 to 0.0018. It keeps 1 of the 1,838 blocked windows. Rare-speed free recall is 0: the bottom decile is the stopped mass, and the running bins are empty. Collision-only is that mass and nothing else.
+
+On this release the gate and the uncurated row are the same keep-set. The null rule never fires: `gsi_health` is never 0 and `found_active` is always true, so the death frames Pearce's own script counted are not in the zip. The gate's decision is the source table. Inside a source whose contract already matches, deleting windows to chase one mode drops the other mode. The stopped-W mass on expert Dust II is 1,834 of 4,572 windows. It is already 36% of the pooled windows, above the 0.10 oversample target, so the blocked weight stays 1. The shard does not invent copies of a class it cannot yet call a wall.
+
+## Shard
+
+The train shard is the gate's keep-set on the train files: 4,016 windows, 168 recordings, effective count 4,016. The test split is 42 recordings. File overlap is 0. A random 20% window split, same seed, puts every held-out window in a recording that also has a train window (leak 1.0). The manifest sha256 is `e087181bd34eee591d3a2e71fdd05bdfff22f1d441c38dbcac4f4e1a07a89e36`.
+
+## SDK
+
+`explain` prints the chain the run corresponds to: `window(64, stride=32)`, a shift per control, `score("aintropy/action-state-consistency")`, a blocked class from the unobstructed curve, the pool, eight bins, equal sampling plus the blocked oversample, a recording split, and a sha256 manifest.
+
+`import kuration` fails. The Drive file linked from the paper returns a Google sign-in page, and the docs page still says private preview. The operators above ran locally, in that order.
+
+Gaps, from that missing wheel:
+
+- `pixel_shift` joins a video. This corpus already logs pose. The published chain has no `state_shift` for that column, so the optical-flow pass would remeasure a quantity the log already stores.
+- `score()` compares a press to a baseline the caller supplies. It does not test whether the action column was computed from the velocity it then scores. That test is the whole scraped-versus-expert result above.
+- `collision` is described as classifying wall hits. This run has the speed deficit the classifier is fed, and not the wall class. The 0.47 stopped-W rate mixes walls, a sticky key, and a freeze. The shard keeps the mass and names it `blocked`.
+- `slam_reconstruct` needs frames. Position is already a column here, and coverage was not the axis that separated these sources.
+
+## Limitations
+
+The shift is engine velocity, not optical flow. A HUD, a muzzle flash, and a viewmodel bob move pixels when the player speed is zero, and the reverse is possible when the camera is still and the player slides. A pixel-shift pass on the expert video is the check this metadata cannot run. The expert video zip is 24 GB and was not pulled.
+
+The blocked class is a speed deficit on pure W. It is not a traced wall. Expert Dust II's stopped-W interval is wide (0.40 to 0.54) because the 190 recordings disagree with each other.
+
+The null rule is implemented and covered by tests. On this zip it has nothing to drop. A release that still contains the death frames would exercise it; this one does not.
+
+Mirage is pooled without a symmetry number. Ten recordings is a thin contract. Nuke's refusal rests on a velocity column that is identically zero, which could be a logging failure rather than a player who never moved. Either reading is a reason to keep it out of the shard.
+
+Per-source counts and the train shard: `results/curate_benchmark.json`, `results/curate_shard.jsonl`.
+
 # Retrieval benchmark
 
 A builder for a retrieval test on a corpus that did not come with one. It writes the queries, the relevant documents, and the scores. It does not train a video embedding model.

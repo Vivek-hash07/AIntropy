@@ -1,0 +1,564 @@
+{
+  "task": "control-contract gate",
+  "dataset": "TeaPearce/CounterStrike_Deathmatch metadata",
+  "fps": 16.0,
+  "pipeline": {
+    "steps": [
+      "input(fields.action = W,A,S,D, time = frame)",
+      "window(64, stride=32)",
+      "state_shift(controls = W,A,S,D)",
+      "score(aintropy/action-state-consistency)",
+      "blocked from the unobstructed-movement curve",
+      "filter(null_fraction < 0.5)",
+      "pool(reference = expert_dust2)",
+      "bin(w_shift_mean, bins=8)",
+      "sample(equal) and oversample(blocked, target=0.1)",
+      "split(recording)",
+      "output(manifest sha256)"
+    ],
+    "gaps": [
+      "kuration does not import. The Drive file linked from arXiv:2610.09305 returns a Google sign-in page, and the docs page still says private preview.",
+      "pixel_shift joins a video and measures optical flow. These logs already contain pose, and the published chain has no state_shift for that column.",
+      "score() compares a press with a baseline the caller supplies. It does not ask whether the action column was computed from the velocity it then scores.",
+      "collision is described as classifying wall hits. The curve test is the signal that classifier is fed. This run has the signal and not the class.",
+      "slam_reconstruct needs frames. The position column is already the trajectory, so coverage was not the axis this corpus was missing."
+    ],
+    "sdk": {
+      "importable": false,
+      "error": "No module named 'kuration'"
+    }
+  },
+  "sources": {
+    "scraped_dust2": {
+      "frames": 5105164,
+      "files": 5500,
+      "hours": 88.631,
+      "clean_fraction": 0.0,
+      "null_fraction": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 5500
+      },
+      "playing_fraction": 0.0,
+      "spectating_fraction": 1.0,
+      "agreement": {
+        "hits": 3610511,
+        "frames": 3757287,
+        "rate": {
+          "value": 0.9609,
+          "low": 0.9606,
+          "high": 0.9612,
+          "files": 5500
+        }
+      },
+      "decel_keys": {
+        "w": 2465,
+        "a": 17737,
+        "s": 7972,
+        "d": 18817,
+        "none": 1613,
+        "other": 45524,
+        "frames": 94128
+      },
+      "forward_response": {
+        "frames": 1498956,
+        "stopped_fraction": {
+          "value": 0.0002,
+          "low": 0.0002,
+          "high": 0.0002,
+          "files": 5500
+        },
+        "fwd_p50": 210.27,
+        "fwd_p90": 248.5499
+      },
+      "contract": {
+        "clean": false,
+        "scored": false,
+        "holds": 0,
+        "magnitude": null,
+        "symmetry": null,
+        "decay": null,
+        "unobstructed": null
+      },
+      "windows": {
+        "windows": 130237,
+        "null": 0,
+        "blocked": 0,
+        "free": 0,
+        "other": 130237
+      }
+    },
+    "expert_dust2": {
+      "frames": 171216,
+      "files": 190,
+      "hours": 2.973,
+      "clean_fraction": 1.0,
+      "null_fraction": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 190
+      },
+      "playing_fraction": 0.9994,
+      "spectating_fraction": 0.0,
+      "agreement": {
+        "hits": 47933,
+        "frames": 64092,
+        "rate": {
+          "value": 0.7479,
+          "low": 0.7416,
+          "high": 0.7543,
+          "files": 190
+        }
+      },
+      "decel_keys": {
+        "w": 71,
+        "a": 160,
+        "s": 42,
+        "d": 235,
+        "none": 822,
+        "other": 76,
+        "frames": 1406
+      },
+      "forward_response": {
+        "frames": 57587,
+        "stopped_fraction": {
+          "value": 0.4701,
+          "low": 0.4018,
+          "high": 0.5419,
+          "files": 190
+        },
+        "fwd_p50": 85.0003,
+        "fwd_p90": 214.9922
+      },
+      "contract": {
+        "clean": true,
+        "scored": true,
+        "holds": 2486,
+        "magnitude": 213.3065,
+        "symmetry": 0.8818,
+        "decay": 0.6009,
+        "unobstructed": 213.3065
+      },
+      "windows": {
+        "windows": 4572,
+        "null": 0,
+        "blocked": 1834,
+        "free": 2240,
+        "other": 498
+      }
+    },
+    "aim_expert": {
+      "frames": 44955,
+      "files": 45,
+      "hours": 0.78,
+      "clean_fraction": 1.0,
+      "null_fraction": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 45
+      },
+      "playing_fraction": 1.0,
+      "spectating_fraction": 0.0,
+      "agreement": {
+        "hits": 0,
+        "frames": 0,
+        "rate": {
+          "value": null,
+          "low": null,
+          "high": null,
+          "files": 45
+        }
+      },
+      "decel_keys": {
+        "w": 0,
+        "a": 0,
+        "s": 0,
+        "d": 0,
+        "none": 0,
+        "other": 0,
+        "frames": 0
+      },
+      "forward_response": {
+        "frames": 0,
+        "stopped_fraction": null,
+        "fwd_p50": null,
+        "fwd_p90": null
+      },
+      "contract": {
+        "clean": true,
+        "scored": false,
+        "holds": 0,
+        "magnitude": null,
+        "symmetry": null,
+        "decay": null,
+        "unobstructed": null
+      },
+      "windows": {
+        "windows": 1350,
+        "null": 0,
+        "blocked": 0,
+        "free": 0,
+        "other": 1350
+      }
+    },
+    "inferno_expert": {
+      "frames": 9170,
+      "files": 10,
+      "hours": 0.159,
+      "clean_fraction": 1.0,
+      "null_fraction": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 10
+      },
+      "playing_fraction": 0.9998,
+      "spectating_fraction": 0.0,
+      "agreement": {
+        "hits": 5479,
+        "frames": 6821,
+        "rate": {
+          "value": 0.8033,
+          "low": 0.7869,
+          "high": 0.8186,
+          "files": 10
+        }
+      },
+      "decel_keys": {
+        "w": 13,
+        "a": 5,
+        "s": 3,
+        "d": 3,
+        "none": 54,
+        "other": 0,
+        "frames": 78
+      },
+      "forward_response": {
+        "frames": 4314,
+        "stopped_fraction": {
+          "value": 0.0199,
+          "low": 0.0147,
+          "high": 0.0252,
+          "files": 10
+        },
+        "fwd_p50": 214.095,
+        "fwd_p90": 214.9999
+      },
+      "contract": {
+        "clean": true,
+        "scored": true,
+        "holds": 190,
+        "magnitude": 214.9506,
+        "symmetry": 0.8632,
+        "decay": 0.6305,
+        "unobstructed": 214.9506
+      },
+      "windows": {
+        "windows": 252,
+        "null": 0,
+        "blocked": 4,
+        "free": 236,
+        "other": 12
+      }
+    },
+    "mirage_expert": {
+      "frames": 8901,
+      "files": 10,
+      "hours": 0.155,
+      "clean_fraction": 1.0,
+      "null_fraction": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 10
+      },
+      "playing_fraction": 0.9996,
+      "spectating_fraction": 0.0,
+      "agreement": {
+        "hits": 5208,
+        "frames": 6263,
+        "rate": {
+          "value": 0.8316,
+          "low": 0.81,
+          "high": 0.8524,
+          "files": 10
+        }
+      },
+      "decel_keys": {
+        "w": 6,
+        "a": 3,
+        "s": 2,
+        "d": 8,
+        "none": 47,
+        "other": 8,
+        "frames": 74
+      },
+      "forward_response": {
+        "frames": 4281,
+        "stopped_fraction": {
+          "value": 0.0194,
+          "low": 0.0152,
+          "high": 0.0242,
+          "files": 10
+        },
+        "fwd_p50": 214.7651,
+        "fwd_p90": 215.0
+      },
+      "contract": {
+        "clean": true,
+        "scored": true,
+        "holds": 164,
+        "magnitude": 214.9754,
+        "symmetry": null,
+        "decay": 0.6013,
+        "unobstructed": 214.9754
+      },
+      "windows": {
+        "windows": 234,
+        "null": 0,
+        "blocked": 0,
+        "free": 219,
+        "other": 15
+      }
+    },
+    "nuke_expert": {
+      "frames": 9527,
+      "files": 10,
+      "hours": 0.165,
+      "clean_fraction": 1.0,
+      "null_fraction": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 10
+      },
+      "playing_fraction": 1.0,
+      "spectating_fraction": 0.0,
+      "agreement": {
+        "hits": 0,
+        "frames": 0,
+        "rate": {
+          "value": null,
+          "low": null,
+          "high": null,
+          "files": 10
+        }
+      },
+      "decel_keys": {
+        "w": 0,
+        "a": 0,
+        "s": 0,
+        "d": 0,
+        "none": 0,
+        "other": 0,
+        "frames": 0
+      },
+      "forward_response": {
+        "frames": 4982,
+        "stopped_fraction": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "files": 10
+        },
+        "fwd_p50": 0.0,
+        "fwd_p90": -0.0
+      },
+      "contract": {
+        "clean": true,
+        "scored": false,
+        "holds": 173,
+        "magnitude": null,
+        "symmetry": null,
+        "decay": null,
+        "unobstructed": null
+      },
+      "windows": {
+        "windows": 272,
+        "null": 0,
+        "blocked": 0,
+        "free": 0,
+        "other": 272
+      }
+    }
+  },
+  "pool": {
+    "reference": "expert_dust2",
+    "eligible": [
+      "expert_dust2",
+      "inferno_expert",
+      "mirage_expert"
+    ],
+    "refused": [
+      {
+        "source": "scraped_dust2",
+        "reasons": [
+          "inferred actions"
+        ]
+      },
+      {
+        "source": "aim_expert",
+        "reasons": [
+          "too few holds"
+        ]
+      },
+      {
+        "source": "nuke_expert",
+        "reasons": [
+          "no motion in the log"
+        ]
+      }
+    ]
+  },
+  "strategies": {
+    "uncurated": {
+      "kept": 5058,
+      "null_share": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 210
+      },
+      "blocked_recall": {
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "files": 210
+      },
+      "free_recall": {
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "files": 210
+      },
+      "bins_occupied": 8,
+      "bins": 8,
+      "null_kept": 0,
+      "blocked_kept": 1838,
+      "free_kept": 2695
+    },
+    "large_shift": {
+      "kept": 1227,
+      "null_share": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 210
+      },
+      "blocked_recall": {
+        "value": 0.0005,
+        "low": 0.0,
+        "high": 0.0018,
+        "files": 210
+      },
+      "free_recall": {
+        "value": 0.4534,
+        "low": 0.4216,
+        "high": 0.4855,
+        "files": 210
+      },
+      "bins_occupied": 4,
+      "bins": 8,
+      "null_kept": 0,
+      "blocked_kept": 1,
+      "free_kept": 1222
+    },
+    "rare": {
+      "kept": 2044,
+      "null_share": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 210
+      },
+      "blocked_recall": {
+        "value": 0.9788,
+        "low": 0.9665,
+        "high": 0.9876,
+        "files": 210
+      },
+      "free_recall": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 210
+      },
+      "bins_occupied": 0,
+      "bins": 8,
+      "null_kept": 0,
+      "blocked_kept": 1799,
+      "free_kept": 0
+    },
+    "collision": {
+      "kept": 1838,
+      "null_share": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 210
+      },
+      "blocked_recall": {
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "files": 210
+      },
+      "free_recall": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 210
+      },
+      "bins_occupied": 0,
+      "bins": 8,
+      "null_kept": 0,
+      "blocked_kept": 1838,
+      "free_kept": 0
+    },
+    "gate": {
+      "kept": 5058,
+      "null_share": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "files": 210
+      },
+      "blocked_recall": {
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "files": 210
+      },
+      "free_recall": {
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "files": 210
+      },
+      "bins_occupied": 8,
+      "bins": 8,
+      "null_kept": 0,
+      "blocked_kept": 1838,
+      "free_kept": 2695
+    }
+  },
+  "free_bins": 8,
+  "shard": {
+    "rows": 4016,
+    "effective": 4016,
+    "blocked_weight": 1,
+    "train_files": 168,
+    "test_files": 42,
+    "file_overlap": 0,
+    "sha256": "e087181bd34eee591d3a2e71fdd05bdfff22f1d441c38dbcac4f4e1a07a89e36",
+    "path": "results/curate_shard.jsonl"
+  },
+  "window_split_file_leak": 1.0,
+  "seconds": {
+    "load": 0.029,
+    "measure": 0.772
+  }
+}

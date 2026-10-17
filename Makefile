@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: setup download test benchmark classify intent-benchmark intent-classify compress-benchmark compress-decide chunk-benchmark chunk retrieve-benchmark retrieve-query
+.PHONY: setup download test benchmark classify intent-benchmark intent-classify compress-benchmark compress-decide chunk-benchmark chunk retrieve-benchmark retrieve-query curate-benchmark curate-explain
 
 setup:
 	python3 -m venv .venv
@@ -41,3 +41,9 @@ retrieve-benchmark:
 
 retrieve-query:
 	$(PYTHON) -m aintropy_retrieve query $(QUERY)
+
+curate-benchmark:
+	$(PYTHON) -m aintropy_curate benchmark
+
+curate-explain:
+	$(PYTHON) -m aintropy_curate explain

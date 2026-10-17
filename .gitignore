@@ -7,6 +7,7 @@ __pycache__/
 
 # Full videos and subtitles are downloaded locally and are not part of the repo.
 data/video-mme-sample10/videos/
+data/csgo-deathmatch/
 data/video-mme-sample10/subtitles/
 data/video-mme-sample10/.cache/
 data/video-mme-sample10/.huggingface/
