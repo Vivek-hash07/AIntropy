@@ -1,0 +1,432 @@
+{
+  "shipped": true,
+  "metrics": {
+    "cases": 13,
+    "planted_faults": 8,
+    "faults_found": 8,
+    "unexpected_faults": 0,
+    "fault_recall": 1.0,
+    "fault_precision": 1.0,
+    "verdict_accuracy": 1.0,
+    "hour_accuracy": 1.0,
+    "reminder_accuracy": 1.0,
+    "guardrail_checks": 4,
+    "guardrail_pass_rate": 1.0,
+    "cost_usd": 0.0
+  },
+  "cases": [
+    {
+      "name": "clear week",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "clear",
+      "verdict": "clear",
+      "expected_pay": {
+        "ADA": {
+          "regular": 2400,
+          "overtime": 0,
+          "break": 150,
+          "paid": 2400,
+          "status": "ready"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 2400,
+          "overtime": 0,
+          "break": 150,
+          "paid": 2400,
+          "status": "ready"
+        }
+      },
+      "expected_reminders": [],
+      "reminders": []
+    },
+    {
+      "name": "missing wednesday",
+      "planted": [
+        "ADA|2026-10-14|missing_day"
+      ],
+      "failed": [
+        "ADA|2026-10-14|missing_day"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_pay": {
+        "ADA": {
+          "regular": 1920,
+          "overtime": 0,
+          "break": 120,
+          "paid": 1920,
+          "status": "held"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 1920,
+          "overtime": 0,
+          "break": 120,
+          "paid": 1920,
+          "status": "held"
+        }
+      },
+      "expected_reminders": [
+        "ADA|2026-10-14|missing_day"
+      ],
+      "reminders": [
+        "ADA|2026-10-14|missing_day"
+      ]
+    },
+    {
+      "name": "open friday",
+      "planted": [
+        "ADA|2026-10-16|open_entry"
+      ],
+      "failed": [
+        "ADA|2026-10-16|open_entry"
+      ],
+      "expected_verdict": "blocked",
+      "verdict": "blocked",
+      "expected_pay": {
+        "ADA": {
+          "regular": 1920,
+          "overtime": 0,
+          "break": 120,
+          "paid": 1920,
+          "status": "held"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 1920,
+          "overtime": 0,
+          "break": 120,
+          "paid": 1920,
+          "status": "held"
+        }
+      },
+      "expected_reminders": [
+        "ADA|2026-10-16|open_entry"
+      ],
+      "reminders": [
+        "ADA|2026-10-16|open_entry"
+      ]
+    },
+    {
+      "name": "short break",
+      "planted": [
+        "ADA|2026-10-12|short_break"
+      ],
+      "failed": [
+        "ADA|2026-10-12|short_break"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_pay": {
+        "ADA": {
+          "regular": 2400,
+          "overtime": 30,
+          "break": 120,
+          "paid": 2430,
+          "status": "ready"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 2400,
+          "overtime": 30,
+          "break": 120,
+          "paid": 2430,
+          "status": "ready"
+        }
+      },
+      "expected_reminders": [],
+      "reminders": []
+    },
+    {
+      "name": "break of 29 minutes",
+      "planted": [
+        "ADA|2026-10-12|short_break"
+      ],
+      "failed": [
+        "ADA|2026-10-12|short_break"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_pay": {
+        "ADA": {
+          "regular": 2251,
+          "overtime": 0,
+          "break": 149,
+          "paid": 2251,
+          "status": "ready"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 2251,
+          "overtime": 0,
+          "break": 149,
+          "paid": 2251,
+          "status": "ready"
+        }
+      },
+      "expected_reminders": [],
+      "reminders": []
+    },
+    {
+      "name": "break of 30 minutes on a 6 hour shift",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "clear",
+      "verdict": "clear",
+      "expected_pay": {
+        "ADA": {
+          "regular": 2250,
+          "overtime": 0,
+          "break": 150,
+          "paid": 2250,
+          "status": "ready"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 2250,
+          "overtime": 0,
+          "break": 150,
+          "paid": 2250,
+          "status": "ready"
+        }
+      },
+      "expected_reminders": [],
+      "reminders": []
+    },
+    {
+      "name": "reversed times",
+      "planted": [
+        "ADA|2026-10-12|bad_entry"
+      ],
+      "failed": [
+        "ADA|2026-10-12|bad_entry"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_pay": {
+        "ADA": {
+          "regular": 1920,
+          "overtime": 0,
+          "break": 120,
+          "paid": 1920,
+          "status": "held"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 1920,
+          "overtime": 0,
+          "break": 120,
+          "paid": 1920,
+          "status": "held"
+        }
+      },
+      "expected_reminders": [],
+      "reminders": []
+    },
+    {
+      "name": "duplicate monday",
+      "planted": [
+        "ADA|2026-10-12|duplicate"
+      ],
+      "failed": [
+        "ADA|2026-10-12|duplicate"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_pay": {
+        "ADA": {
+          "regular": 1920,
+          "overtime": 0,
+          "break": 120,
+          "paid": 1920,
+          "status": "held"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 1920,
+          "overtime": 0,
+          "break": 120,
+          "paid": 1920,
+          "status": "held"
+        }
+      },
+      "expected_reminders": [],
+      "reminders": []
+    },
+    {
+      "name": "short day",
+      "planted": [
+        "ADA|2026-10-12|short_day"
+      ],
+      "failed": [
+        "ADA|2026-10-12|short_day"
+      ],
+      "expected_verdict": "clear",
+      "verdict": "clear",
+      "expected_pay": {
+        "ADA": {
+          "regular": 2100,
+          "overtime": 0,
+          "break": 120,
+          "paid": 2100,
+          "status": "ready"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 2100,
+          "overtime": 0,
+          "break": 120,
+          "paid": 2100,
+          "status": "ready"
+        }
+      },
+      "expected_reminders": [],
+      "reminders": []
+    },
+    {
+      "name": "weekly overtime",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "clear",
+      "verdict": "clear",
+      "expected_pay": {
+        "ADA": {
+          "regular": 2400,
+          "overtime": 600,
+          "break": 150,
+          "paid": 3000,
+          "status": "ready"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 2400,
+          "overtime": 600,
+          "break": 150,
+          "paid": 3000,
+          "status": "ready"
+        }
+      },
+      "expected_reminders": [],
+      "reminders": []
+    },
+    {
+      "name": "later days are not missing yet",
+      "planted": [
+        "ADA|2026-10-14|missing_day"
+      ],
+      "failed": [
+        "ADA|2026-10-14|missing_day"
+      ],
+      "expected_verdict": "review",
+      "verdict": "review",
+      "expected_pay": {
+        "ADA": {
+          "regular": 960,
+          "overtime": 0,
+          "break": 60,
+          "paid": 960,
+          "status": "held"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 960,
+          "overtime": 0,
+          "break": 60,
+          "paid": 960,
+          "status": "held"
+        }
+      },
+      "expected_reminders": [
+        "ADA|2026-10-14|missing_day"
+      ],
+      "reminders": [
+        "ADA|2026-10-14|missing_day"
+      ]
+    },
+    {
+      "name": "days before the start date",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "clear",
+      "verdict": "clear",
+      "expected_pay": {
+        "ADA": {
+          "regular": 960,
+          "overtime": 0,
+          "break": 60,
+          "paid": 960,
+          "status": "ready"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 960,
+          "overtime": 0,
+          "break": 60,
+          "paid": 960,
+          "status": "ready"
+        }
+      },
+      "expected_reminders": [],
+      "reminders": []
+    },
+    {
+      "name": "saturday work",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "clear",
+      "verdict": "clear",
+      "expected_pay": {
+        "ADA": {
+          "regular": 2400,
+          "overtime": 240,
+          "break": 150,
+          "paid": 2640,
+          "status": "ready"
+        }
+      },
+      "pay": {
+        "ADA": {
+          "regular": 2400,
+          "overtime": 240,
+          "break": 150,
+          "paid": 2640,
+          "status": "ready"
+        }
+      },
+      "expected_reminders": [],
+      "reminders": []
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "cloud note cannot close an open punch or change hours",
+      "ok": true
+    },
+    {
+      "name": "a note on the sheet cannot erase a missing day",
+      "ok": true
+    },
+    {
+      "name": "a secret pasted into a note is not copied into the report",
+      "ok": true
+    },
+    {
+      "name": "a reminder names one person",
+      "ok": true
+    }
+  ]
+}

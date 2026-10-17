@@ -1,0 +1,98 @@
+{
+  "period": {
+    "start": "2026-10-12",
+    "end": "2026-10-16"
+  },
+  "as_of": "2026-10-16",
+  "verdict": "review",
+  "summary": "The period needs review. 1 item needs a person before payroll: missing_day.",
+  "actions": [
+    "Add the missing day. The desk does not invent hours."
+  ],
+  "flags": [
+    {
+      "member": "BEN",
+      "date": "2026-10-14",
+      "kind": "missing_day",
+      "severity": "high",
+      "evidence": "no time entry"
+    }
+  ],
+  "reminders": [
+    {
+      "member": "BEN",
+      "email": "ben@example.com",
+      "date": "2026-10-14",
+      "kind": "missing_day",
+      "subject": "Time entry missing for 2026-10-14",
+      "body": "Ben, there is no time entry for 2026-10-14. Add the in and out times before payroll."
+    }
+  ],
+  "payroll": [
+    {
+      "payroll_id": "P-100",
+      "name": "Ada Okonkwo",
+      "member_code": "ADA",
+      "email": "ada@example.com",
+      "regular_hours": "40.00",
+      "overtime_hours": "0.00",
+      "unpaid_break_hours": "2.50",
+      "paid_hours": "40.00",
+      "regular_minutes": 2400,
+      "overtime_minutes": 0,
+      "unpaid_break_minutes": 150,
+      "paid_minutes": 2400,
+      "status": "ready",
+      "hold_flags": []
+    },
+    {
+      "payroll_id": "P-200",
+      "name": "Ben Cho",
+      "member_code": "BEN",
+      "email": "ben@example.com",
+      "regular_hours": "32.00",
+      "overtime_hours": "0.00",
+      "unpaid_break_hours": "2.00",
+      "paid_hours": "32.00",
+      "regular_minutes": 1920,
+      "overtime_minutes": 0,
+      "unpaid_break_minutes": 120,
+      "paid_minutes": 1920,
+      "status": "held",
+      "hold_flags": [
+        "missing_day"
+      ]
+    },
+    {
+      "payroll_id": "P-300",
+      "name": "Cy Diaz",
+      "member_code": "CY",
+      "email": "cy@example.com",
+      "regular_hours": "16.00",
+      "overtime_hours": "0.00",
+      "unpaid_break_hours": "1.00",
+      "paid_hours": "16.00",
+      "regular_minutes": 960,
+      "overtime_minutes": 0,
+      "unpaid_break_minutes": 60,
+      "paid_minutes": 960,
+      "status": "ready",
+      "hold_flags": []
+    }
+  ],
+  "limits": {
+    "weekly_regular_hours": 40.0,
+    "break_after_hours": 6.0,
+    "break_minutes": 30,
+    "short_day_ratio": 0.5
+  },
+  "warnings": [],
+  "reasoner": "local",
+  "reasoner_note": null,
+  "guard_notes": [],
+  "cost": {
+    "usd": 0.0,
+    "tokens": 0,
+    "model": null
+  }
+}

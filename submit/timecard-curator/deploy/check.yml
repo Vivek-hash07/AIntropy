@@ -1,0 +1,44 @@
+# Copy this file to .github/workflows/timecard.yml in the repository you deploy.
+# GitHub only runs workflows that live at the root of the repository.
+
+name: timecard
+
+on:
+  workflow_dispatch:
+    inputs:
+      period:
+        description: START:END, both YYYY-MM-DD
+        required: true
+        default: 2026-10-12:2026-10-16
+        type: string
+      as_of:
+        description: As-of date
+        required: true
+        default: 2026-10-16
+        type: string
+      reasoner:
+        description: local, openrouter, or claude
+        default: local
+        type: choice
+        options:
+          - local
+          - openrouter
+          - claude
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run
+        working-directory: submit/timecard-curator
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLAUDE_KEY: ${{ secrets.CLAUDE_KEY }}
+          OPENROUTER_MODEL: openai/gpt-4o-mini
+          TIMECARD_WEBHOOK: ${{ secrets.TIMECARD_WEBHOOK }}
+          TIMECARD_WEBHOOK_SECRET: ${{ secrets.TIMECARD_WEBHOOK_SECRET }}
+        run: python -m timecard run --period "${{ inputs.period }}" --as-of "${{ inputs.as_of }}" --reasoner "${{ inputs.reasoner }}"

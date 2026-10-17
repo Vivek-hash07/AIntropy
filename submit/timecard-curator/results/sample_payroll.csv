@@ -1,0 +1,4 @@
+payroll_id,name,member_code,period_start,period_end,regular_hours,overtime_hours,unpaid_break_hours,paid_hours,status,hold_flags
+P-100,Ada Okonkwo,ADA,2026-10-12,2026-10-16,40.00,0.00,2.50,40.00,ready,
+P-200,Ben Cho,BEN,2026-10-12,2026-10-16,32.00,0.00,2.00,32.00,held,missing_day
+P-300,Cy Diaz,CY,2026-10-12,2026-10-16,16.00,0.00,1.00,16.00,ready,
