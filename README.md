@@ -1,3 +1,121 @@
+# Retrieval benchmark
+
+A builder for a retrieval test on a corpus that did not come with one. It writes the queries, the relevant documents, and the scores. It does not train a video embedding model.
+
+The input on this sample is one directory, split by the duration field into three corpora: short, medium, and long. Those are the three datasets. A short clip and an hour-long recording do not share a ranking. Three separate directories can be passed instead, as `NAME=DIR`, each with `qa/test.jsonl` and `subtitles/`.
+
+## Commands
+
+```bash
+python -m aintropy_retrieve benchmark
+python -m aintropy_retrieve query "How many bridges can be spotted in the video?" --scope whole_video
+```
+
+`make retrieve-benchmark` and `make retrieve-query QUERY="How many bridges can be spotted in the video?"` run the same steps.
+
+Three directories instead of the sample:
+
+```bash
+python -m aintropy_retrieve benchmark \
+  --corpus short=path/to/short \
+  --corpus medium=path/to/medium \
+  --corpus long=path/to/long
+```
+
+`benchmark` writes `results/retrieval_benchmark.json` and the query set to `results/retrieval_queries.jsonl`. `download` fetches questions and subtitles and leaves the videos.
+
+## What a query is
+
+Each Video-MME question is one query. The query string is the question alone. Options are not query terms. The scope is the task-type crosswalk from the intent router, so a frame question searches 8-second windows, a section question searches 30-second windows, and a synopsis or a count searches one document per video. Windows do not overlap. A cue goes to the window that contains its midpoint, so the same sentence is not two hits.
+
+The ranker is BM25, `k1=1.2`, `b=0.75`. That is the sparse baseline video-retrieval codebases report against. It is implemented here so the benchmark does not stand up a second service. IDF was not tuned.
+
+A document is relevant at video level when it is the video the question was written for. A window is relevant when it contains a correct-option word that is not in the question and not in any distractor, and when it contains more correct-option words than any distractor. A question with no such window is left out of hit rate. It is still in the query file. Sixteen videos have no usable speech (missing file, or only `[Music]`), so 222 of 270 questions have a video label and 85 have a moment label.
+
+The reader that stands in for the answering model counts option words in the top 5 texts and picks the option with the most. A tie abstains. It never sees the question. The same reader on the full source transcript is the oracle. The same reader on the question alone is the closed book.
+
+## Diversity
+
+The sample is already 30, 30, and 30 videos. The headline does not then let the largest cell take the average. Inside a corpus each scope counts once. Then each corpus counts once. A cell of 17 questions and a cell of 1 question cast the same vote. The weights on the query file sum to 1.
+
+| Slice | Classes present | Perplexity |
+| --- | ---: | ---: |
+| Corpus | 3 | 3.00 |
+| Scope | 3 | 2.87 |
+| Domain | 6 | 5.10 |
+| Task type | 12 | 10.16 |
+| Sub-category | 28 | 24.10 |
+
+Forty-seven of the 54 corpus-by-scope-by-domain cells are filled. The smallest filled cell has 1 question and the largest has 17. Hard negatives are other videos of the same sub-category, capped at 8, drawn from every corpus. 67.8% of them sit in a different duration corpus than the query. The reported scores search the full index, not the negative list. The list is there so a later embedding model can train on the same set.
+
+## Scores
+
+Standard retrieval scores are hit rate, MRR, recall, and nDCG. Hit rate is the one that should predict an answer, because the reader needs one evidence span, not every mention.
+
+The task-specific scores are answer accuracy and answer regret. Regret is the share of questions the oracle reader gets right and the retrieved text gets wrong. It is 0 when retrieval did not change a correct answer. Lower is better. Closed-book accuracy is 0.020. Oracle accuracy is 0.180. That 0.180 is the ceiling of this reader, not of a captioning model.
+
+Pooled index, one candidate set over all three corpora. Answer accuracy and video hit use the 222 questions that have a transcript. Moment hit uses only the questions that have a relevant document in that index, so the denominators differ and are listed.
+
+| System | Moment hit@5 | n | Video hit@5 | MRR | nDCG@10 | Answer accuracy | Answer regret |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Random | 0.019 | 85 | 0.044 | 0.015 | 0.008 | 0.022 | 0.984 |
+| Routed windows | 0.155 | 85 | 0.430 | 0.145 | 0.117 | 0.109 | 0.778 |
+| 30 s windows for every query | 0.190 | 93 | 0.382 | 0.157 | 0.123 | 0.112 | 0.778 |
+| One document per video | **0.564** | 43 | **0.466** | **0.461** | **0.494** | **0.178** | **0.521** |
+
+The video index ships. The rule was fixed first: lowest answer regret, and a gap under 0.01 is broken by answer accuracy. Regret 0.521 against 0.778 is not a tie. Answer accuracy 95% interval: 0.121 to 0.234. Regret 95% interval: 0.373 to 0.657. The interval is wide because 44 questions are ones the oracle can answer.
+
+Video-index answer accuracy (0.178) sits on the oracle (0.180). Regret is still 0.521. The index is right about as often as the full transcript and wrong on a different half of the questions. Top-5 transcripts from other videos mention the correct option by accident, and they also bury it.
+
+Matthews correlation says which retrieval score actually tracks the reader. On the routed index, moment hit against a correct answer is 0.624 (85 questions). Video hit against a correct answer is 0.143 (222 questions). Finding the video is a weak predictor of the answer. Finding the window is a strong one, and the window is rarely in the top 5.
+
+| Scope | Moment hit@5 | Video hit@5 | Answer accuracy | Moment-hit phi | Questions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| frame | 0.122 | 0.467 | 0.037 | 0.798 | 93 |
+| section | 0.166 | 0.492 | 0.141 | 0.585 | 121 |
+| whole_video | 0.167 | 0.332 | 0.150 | 0.632 | 56 |
+
+Frame questions are where speech is the wrong evidence. The window, when it is found, agrees with the reader (phi 0.798), and the answer accuracy is 0.037. A color or an on-screen number is not in the subtitle often enough for this label.
+
+Latency is the BM25 score, not a model. Median 0.415 ms per question, 95th percentile 1.318 ms, on 9,154 frame windows, 2,774 section windows, and 74 video documents.
+
+## Cross-dataset
+
+Two tests, on purpose.
+
+The first holds out one corpus. The index is that corpus. IDF is fit on the other two. The candidate set does not change, so a gap is term-statistics transfer and nothing else.
+
+| Held out | Native hit@5 | Foreign hit@5 | Native answer accuracy | Foreign answer accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| short | 0.361 | 0.361 | 0.089 | 0.097 |
+| medium | 0.338 | 0.256 | 0.166 | 0.154 |
+| long | 0.103 | 0.103 | 0.103 | 0.132 |
+| Macro | 0.267 | 0.240 | 0.119 | 0.128 |
+
+Foreign IDF does not break the ranker. Medium is the only hit-rate drop. Video hit@5 is 0.576 native and 0.578 foreign. These numbers are higher than the pooled table because the held-out index is smaller.
+
+The second test is the pooled index, which is the real candidate set. Top-1 video corpus, routed index, 90 questions per row:
+
+| Query corpus | Top-1 short | Top-1 medium | Top-1 long |
+| --- | ---: | ---: | ---: |
+| short | 13 | 19 | 58 |
+| medium | 5 | 27 | 58 |
+| long | 7 | 5 | 78 |
+
+Long transcripts contain more of the query words, so they take the first rank from short and medium questions. Video hit@5 on that pooled index is 0.255 for short, 0.431 for medium, and 0.605 for long. "How many bridges can be spotted in the video?" is a short geography question. The first hit is a long news video about the Baltimore bridge collapse. The source video is not in the top 5.
+
+An academic score on short clips would report the short row and miss this. The macro over the three corpora, and the top-1 corpus table, are the check that it did not.
+
+## Limitations
+
+The moment label is option words in a subtitle, not a person marking a span. A visual answer that is never spoken has no moment label, and hit rate does not see it. The reader cannot do the reasoning the questions ask for. Oracle accuracy 0.18 is that ceiling.
+
+Auto captions insert `[Music]`, `foreign`, and duplicated lines. Those cues are dropped when they are the whole line. What remains is still a noisy transcript.
+
+Scope is the task-type crosswalk, not the intent router's prediction. A wrong route is that router's regret, and it is not added again here. The section-for-every-query row is the comparison.
+
+Per-question rows: `results/retrieval_benchmark.json`, `results/retrieval_queries.jsonl`.
+
 # Intelligent chunking
 
 A cutter for one video. It returns time spans. A later component reads those spans, pulls out events and objects, and indexes them. This one does not embed, caption, or search.
