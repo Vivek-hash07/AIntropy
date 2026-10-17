@@ -1,0 +1,5 @@
+numpy>=1.26
+scikit-learn>=1.4
+imageio-ffmpeg>=0.5
+huggingface_hub>=0.26
+joblib>=1.4

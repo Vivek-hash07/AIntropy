@@ -1,0 +1,1622 @@
+{
+  "dataset": "aintropy-ai/video-mme-sample10",
+  "n_videos": 90,
+  "n_features": 69,
+  "feature_version": 3,
+  "model": "StandardScaler + L2 logistic regression (C=1, class_weight=balanced)",
+  "validation": "stratified 3-fold, shuffle, seed 42",
+  "labels_are": "silver crosswalk from Video-MME sub_category, not human chunking labels",
+  "router": {
+    "accuracy": 0.3888888888888889,
+    "balanced_accuracy": 0.33898508898508894,
+    "macro_f1": 0.34513270101505394,
+    "weighted_f1": 0.3832370488252841,
+    "cohen_kappa": 0.28735963144255683,
+    "family_accuracy": 0.5222222222222223,
+    "chunking_regret": 0.21736111111111114,
+    "mean_pair_cost": 0.5216666666666667,
+    "underchunk_rate": 0.18888888888888888,
+    "per_class": [
+      {
+        "label": "gameplay",
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4,
+        "support": 3
+      },
+      {
+        "label": "sports",
+        "precision": 0.6842105263157895,
+        "recall": 0.7222222222222222,
+        "f1": 0.7027027027027027,
+        "support": 18
+      },
+      {
+        "label": "egocentric",
+        "precision": 0.4,
+        "recall": 0.5454545454545454,
+        "f1": 0.46153846153846156,
+        "support": 11
+      },
+      {
+        "label": "podcast",
+        "precision": 0.3125,
+        "recall": 0.2777777777777778,
+        "f1": 0.29411764705882354,
+        "support": 18
+      },
+      {
+        "label": "wildlife",
+        "precision": 0.5,
+        "recall": 0.2857142857142857,
+        "f1": 0.36363636363636365,
+        "support": 7
+      },
+      {
+        "label": "performance",
+        "precision": 0.38461538461538464,
+        "recall": 0.45454545454545453,
+        "f1": 0.4166666666666667,
+        "support": 11
+      },
+      {
+        "label": "narrative",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 7
+      },
+      {
+        "label": "news",
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1": 0.2857142857142857,
+        "support": 4
+      },
+      {
+        "label": "lifestyle",
+        "precision": 0.18181818181818182,
+        "recall": 0.18181818181818182,
+        "f1": 0.18181818181818182,
+        "support": 11
+      }
+    ],
+    "labels": [
+      "gameplay",
+      "sports",
+      "egocentric",
+      "podcast",
+      "wildlife",
+      "performance",
+      "narrative",
+      "news",
+      "lifestyle"
+    ],
+    "confusion_matrix": [
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        13,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        6,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        2,
+        5,
+        0,
+        3,
+        4,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        2,
+        3,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0,
+        5,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        4,
+        0,
+        2,
+        1,
+        1,
+        0,
+        2
+      ]
+    ]
+  },
+  "majority_baseline": {
+    "accuracy": 0.2,
+    "balanced_accuracy": 0.1111111111111111,
+    "macro_f1": 0.037037037037037035,
+    "weighted_f1": 0.06666666666666667,
+    "cohen_kappa": 0.0,
+    "family_accuracy": 0.24444444444444444,
+    "chunking_regret": 0.5935185185185187,
+    "mean_pair_cost": 1.4244444444444446,
+    "underchunk_rate": 0.7555555555555555,
+    "per_class": [
+      {
+        "label": "gameplay",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      },
+      {
+        "label": "sports",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 18
+      },
+      {
+        "label": "egocentric",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 11
+      },
+      {
+        "label": "podcast",
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.3333333333333333,
+        "support": 18
+      },
+      {
+        "label": "wildlife",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 7
+      },
+      {
+        "label": "performance",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 11
+      },
+      {
+        "label": "narrative",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 7
+      },
+      {
+        "label": "news",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4
+      },
+      {
+        "label": "lifestyle",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 11
+      }
+    ],
+    "labels": [
+      "gameplay",
+      "sports",
+      "egocentric",
+      "podcast",
+      "wildlife",
+      "performance",
+      "narrative",
+      "news",
+      "lifestyle"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "motion_only_baseline": {
+    "accuracy": 0.15555555555555556,
+    "balanced_accuracy": 0.19688953022286354,
+    "macro_f1": 0.13145894363285668,
+    "weighted_f1": 0.1425298244428679,
+    "cohen_kappa": 0.06697585595416711,
+    "family_accuracy": 0.25555555555555554,
+    "chunking_regret": 0.3159722222222223,
+    "mean_pair_cost": 0.7583333333333335,
+    "underchunk_rate": 0.2777777777777778,
+    "per_class": [
+      {
+        "label": "gameplay",
+        "precision": 0.10526315789473684,
+        "recall": 0.6666666666666666,
+        "f1": 0.18181818181818182,
+        "support": 3
+      },
+      {
+        "label": "sports",
+        "precision": 0.4,
+        "recall": 0.1111111111111111,
+        "f1": 0.17391304347826086,
+        "support": 18
+      },
+      {
+        "label": "egocentric",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 11
+      },
+      {
+        "label": "podcast",
+        "precision": 0.2857142857142857,
+        "recall": 0.1111111111111111,
+        "f1": 0.16,
+        "support": 18
+      },
+      {
+        "label": "wildlife",
+        "precision": 0.05263157894736842,
+        "recall": 0.14285714285714285,
+        "f1": 0.07692307692307693,
+        "support": 7
+      },
+      {
+        "label": "performance",
+        "precision": 0.25,
+        "recall": 0.09090909090909091,
+        "f1": 0.13333333333333333,
+        "support": 11
+      },
+      {
+        "label": "narrative",
+        "precision": 0.14285714285714285,
+        "recall": 0.2857142857142857,
+        "f1": 0.19047619047619047,
+        "support": 7
+      },
+      {
+        "label": "news",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4
+      },
+      {
+        "label": "lifestyle",
+        "precision": 0.21052631578947367,
+        "recall": 0.36363636363636365,
+        "f1": 0.26666666666666666,
+        "support": 11
+      }
+    ],
+    "labels": [
+      "gameplay",
+      "sports",
+      "egocentric",
+      "podcast",
+      "wildlife",
+      "performance",
+      "narrative",
+      "news",
+      "lifestyle"
+    ],
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        3,
+        3,
+        1,
+        3,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        4
+      ],
+      [
+        4,
+        0,
+        0,
+        2,
+        5,
+        0,
+        2,
+        1,
+        4
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        4,
+        0,
+        1,
+        0,
+        4
+      ]
+    ]
+  },
+  "bootstrap_95": {
+    "macro_f1": {
+      "mean": 0.33678382129621864,
+      "ci95_low": 0.2244295992906904,
+      "ci95_high": 0.44563682009277633
+    },
+    "chunking_regret": {
+      "mean": 0.21775625,
+      "ci95_low": 0.17083333333333334,
+      "ci95_high": 0.26597800925925924
+    },
+    "underchunk_rate": {
+      "mean": 0.18805555555555553,
+      "ci95_low": 0.1111111111111111,
+      "ci95_high": 0.26666666666666666
+    }
+  },
+  "abstain": {
+    "chunking_regret": 0.19583333333333333,
+    "abstain_rate": 0.12222222222222222,
+    "mean_pair_cost": 0.47,
+    "tau": 0.4
+  },
+  "latency": {
+    "per_video_s": {
+      "mean": 0.2374128106121336,
+      "p50": 0.24065512500237674,
+      "p95": 0.332643475162331
+    },
+    "per_source_minute_s": {
+      "mean": 0.07080031747803688,
+      "p50": 0.0261284158724662,
+      "p95": 0.2552214002267942
+    }
+  },
+  "model_file_bytes": 9590,
+  "parameter_count": 630,
+  "top_coefficients": {
+    "egocentric": [
+      {
+        "feature": "edge_mean",
+        "coefficient": -0.7293559171274704
+      },
+      {
+        "feature": "audio_silence_frac",
+        "coefficient": -0.5317849918789984
+      },
+      {
+        "feature": "temporal_mae_std",
+        "coefficient": -0.4953815052053028
+      },
+      {
+        "feature": "grid_y0_x1_g",
+        "coefficient": -0.47483302445536496
+      },
+      {
+        "feature": "grid_y0_x2_r",
+        "coefficient": 0.4684167357431374
+      }
+    ],
+    "gameplay": [
+      {
+        "feature": "shift_confidence_mean",
+        "coefficient": 0.46994089350374685
+      },
+      {
+        "feature": "audio_silence_frac",
+        "coefficient": 0.46941997586611595
+      },
+      {
+        "feature": "border_center_edge_ratio",
+        "coefficient": 0.351534793595963
+      },
+      {
+        "feature": "flow_angle_concentration",
+        "coefficient": 0.349103540010423
+      },
+      {
+        "feature": "global_shift_std",
+        "coefficient": -0.3326610986671866
+      }
+    ],
+    "lifestyle": [
+      {
+        "feature": "grid_y2_x2_b",
+        "coefficient": -0.6670000529385982
+      },
+      {
+        "feature": "grid_y1_x2_b",
+        "coefficient": -0.6257535116144031
+      },
+      {
+        "feature": "temporal_mae_max",
+        "coefficient": 0.5811032271193358
+      },
+      {
+        "feature": "green_ratio",
+        "coefficient": 0.5783010854013281
+      },
+      {
+        "feature": "log_duration",
+        "coefficient": -0.5353465460969833
+      }
+    ],
+    "narrative": [
+      {
+        "feature": "luma_temporal_std",
+        "coefficient": 0.9056295695483971
+      },
+      {
+        "feature": "audio_zcr_mean",
+        "coefficient": -0.580963578869146
+      },
+      {
+        "feature": "grid_y1_x1_r",
+        "coefficient": -0.5698768643954529
+      },
+      {
+        "feature": "skin_center_mean",
+        "coefficient": -0.45709516548893525
+      },
+      {
+        "feature": "audio_mod_4hz",
+        "coefficient": -0.4562794527491924
+      }
+    ],
+    "news": [
+      {
+        "feature": "audio_zcr_mean",
+        "coefficient": 0.5056809057873344
+      },
+      {
+        "feature": "grid_y2_x2_r",
+        "coefficient": 0.4557899920844501
+      },
+      {
+        "feature": "grid_y2_x0_g",
+        "coefficient": -0.38689838579638847
+      },
+      {
+        "feature": "audio_mod_4hz",
+        "coefficient": 0.3748539977202922
+      },
+      {
+        "feature": "global_shift_mean",
+        "coefficient": -0.3724999526738664
+      }
+    ],
+    "performance": [
+      {
+        "feature": "audio_mod_4hz",
+        "coefficient": -0.7184995841608611
+      },
+      {
+        "feature": "border_center_edge_ratio",
+        "coefficient": -0.7159869525288671
+      },
+      {
+        "feature": "green_ratio",
+        "coefficient": -0.7100756378072326
+      },
+      {
+        "feature": "skin_center_mean",
+        "coefficient": 0.6704463957372676
+      },
+      {
+        "feature": "luma_temporal_std",
+        "coefficient": -0.594869837679393
+      }
+    ],
+    "podcast": [
+      {
+        "feature": "temporal_mae_std",
+        "coefficient": 0.8203346561158887
+      },
+      {
+        "feature": "audio_flatness_mean",
+        "coefficient": -0.7023237785202063
+      },
+      {
+        "feature": "audio_rms_std",
+        "coefficient": 0.5992019145874676
+      },
+      {
+        "feature": "cut_rate",
+        "coefficient": -0.5655584117455875
+      },
+      {
+        "feature": "grid_y1_x2_r",
+        "coefficient": -0.511470026676567
+      }
+    ],
+    "sports": [
+      {
+        "feature": "colorfulness",
+        "coefficient": 0.7167249245635611
+      },
+      {
+        "feature": "audio_zcr_mean",
+        "coefficient": 0.5669731450891305
+      },
+      {
+        "feature": "edge_mean",
+        "coefficient": 0.55178117850373
+      },
+      {
+        "feature": "audio_flatness_mean",
+        "coefficient": 0.5328062687443368
+      },
+      {
+        "feature": "border_center_edge_ratio",
+        "coefficient": 0.5155625236981252
+      }
+    ],
+    "wildlife": [
+      {
+        "feature": "grid_y2_x1_r",
+        "coefficient": -0.6508816392166511
+      },
+      {
+        "feature": "grid_y2_x2_r",
+        "coefficient": -0.5328108052798224
+      },
+      {
+        "feature": "skin_center_mean",
+        "coefficient": -0.46790254727666863
+      },
+      {
+        "feature": "temporal_mae_std",
+        "coefficient": 0.4618036841791439
+      },
+      {
+        "feature": "temporal_mae_max",
+        "coefficient": 0.4519452801202125
+      }
+    ]
+  },
+  "predictions": [
+    {
+      "video_id": "026dzf-vc5g",
+      "silver_label": "performance",
+      "sub_category": "Acrobatics",
+      "duration_bucket": "short",
+      "prediction": "narrative",
+      "confidence": 0.2799953060393634,
+      "extract_s": 0.2809743750258349
+    },
+    {
+      "video_id": "1NYQf_OXDqI",
+      "silver_label": "narrative",
+      "sub_category": "Animation",
+      "duration_bucket": "long",
+      "prediction": "sports",
+      "confidence": 0.3751323544328464,
+      "extract_s": 0.2165456660441123
+    },
+    {
+      "video_id": "27YZLpw0M98",
+      "silver_label": "lifestyle",
+      "sub_category": "Travel",
+      "duration_bucket": "short",
+      "prediction": "narrative",
+      "confidence": 0.7736854638326706,
+      "extract_s": 0.21224920800887048
+    },
+    {
+      "video_id": "2QTiAmvygC4",
+      "silver_label": "performance",
+      "sub_category": "Stage Play",
+      "duration_bucket": "short",
+      "prediction": "performance",
+      "confidence": 0.6005441174772987,
+      "extract_s": 0.2897194160032086
+    },
+    {
+      "video_id": "2gFxZmb0dMo",
+      "silver_label": "lifestyle",
+      "sub_category": "Travel",
+      "duration_bucket": "short",
+      "prediction": "lifestyle",
+      "confidence": 0.6723685243827984,
+      "extract_s": 0.1859209579997696
+    },
+    {
+      "video_id": "2iHmlBmLKUE",
+      "silver_label": "lifestyle",
+      "sub_category": "Fashion",
+      "duration_bucket": "short",
+      "prediction": "wildlife",
+      "confidence": 0.6508705851612021,
+      "extract_s": 0.19997008400969207
+    },
+    {
+      "video_id": "3EQLFHRHpag",
+      "silver_label": "narrative",
+      "sub_category": "Documentary",
+      "duration_bucket": "medium",
+      "prediction": "podcast",
+      "confidence": 0.34159158827847214,
+      "extract_s": 0.23842125001829118
+    },
+    {
+      "video_id": "3EQzRz-V7uE",
+      "silver_label": "egocentric",
+      "sub_category": "Handicraft",
+      "duration_bucket": "medium",
+      "prediction": "egocentric",
+      "confidence": 0.9900573749243183,
+      "extract_s": 0.2188319999841042
+    },
+    {
+      "video_id": "4qYqPmIO0v0",
+      "silver_label": "sports",
+      "sub_category": "Basketball",
+      "duration_bucket": "long",
+      "prediction": "sports",
+      "confidence": 0.9641047126991112,
+      "extract_s": 0.30969933298183605
+    },
+    {
+      "video_id": "5LU_XY0z2ZY",
+      "silver_label": "podcast",
+      "sub_category": "Biology & Medicine",
+      "duration_bucket": "long",
+      "prediction": "performance",
+      "confidence": 0.9687636579861905,
+      "extract_s": 0.2025356669910252
+    },
+    {
+      "video_id": "5i5Be73ESUc",
+      "silver_label": "egocentric",
+      "sub_category": "Daily Life",
+      "duration_bucket": "long",
+      "prediction": "egocentric",
+      "confidence": 0.4311239412537355,
+      "extract_s": 0.37630979099776596
+    },
+    {
+      "video_id": "6DbsOZU8mBM",
+      "silver_label": "egocentric",
+      "sub_category": "Food",
+      "duration_bucket": "medium",
+      "prediction": "sports",
+      "confidence": 0.9259547340692912,
+      "extract_s": 0.30374716594815254
+    },
+    {
+      "video_id": "7fnVcXfPe5c",
+      "silver_label": "podcast",
+      "sub_category": "Life Tip",
+      "duration_bucket": "medium",
+      "prediction": "narrative",
+      "confidence": 0.6480348452497954,
+      "extract_s": 0.10255191702162847
+    },
+    {
+      "video_id": "7iXM5aq53Ts",
+      "silver_label": "podcast",
+      "sub_category": "Life Tip",
+      "duration_bucket": "short",
+      "prediction": "podcast",
+      "confidence": 0.9854293974008369,
+      "extract_s": 0.20359024999197572
+    },
+    {
+      "video_id": "8TNPeimqOO0",
+      "silver_label": "wildlife",
+      "sub_category": "Geography",
+      "duration_bucket": "short",
+      "prediction": "wildlife",
+      "confidence": 0.5321252066725186,
+      "extract_s": 0.22463991702534258
+    },
+    {
+      "video_id": "913JhnW28U4",
+      "silver_label": "sports",
+      "sub_category": "Athletics",
+      "duration_bucket": "short",
+      "prediction": "sports",
+      "confidence": 0.5562891062572141,
+      "extract_s": 0.2567644160008058
+    },
+    {
+      "video_id": "9v9NHoTXc-Q",
+      "silver_label": "lifestyle",
+      "sub_category": "Fashion",
+      "duration_bucket": "short",
+      "prediction": "lifestyle",
+      "confidence": 0.7891717247972105,
+      "extract_s": 0.19825704203685746
+    },
+    {
+      "video_id": "A30IuIjQYYg",
+      "silver_label": "lifestyle",
+      "sub_category": "Travel",
+      "duration_bucket": "medium",
+      "prediction": "performance",
+      "confidence": 0.5428376847087043,
+      "extract_s": 0.28894883301109076
+    },
+    {
+      "video_id": "ACvLYz9nHvg",
+      "silver_label": "sports",
+      "sub_category": "Basketball",
+      "duration_bucket": "medium",
+      "prediction": "performance",
+      "confidence": 0.4748125635114865,
+      "extract_s": 0.2919096670229919
+    },
+    {
+      "video_id": "Cb91B0wZYLE",
+      "silver_label": "performance",
+      "sub_category": "Magic Show",
+      "duration_bucket": "long",
+      "prediction": "performance",
+      "confidence": 0.650742370630495,
+      "extract_s": 0.24171079095685855
+    },
+    {
+      "video_id": "D0ZMmQjKn2Q",
+      "silver_label": "performance",
+      "sub_category": "Magic Show",
+      "duration_bucket": "long",
+      "prediction": "podcast",
+      "confidence": 0.6064904609894807,
+      "extract_s": 0.11642612499417737
+    },
+    {
+      "video_id": "DF_J3vCcbBA",
+      "silver_label": "wildlife",
+      "sub_category": "Geography",
+      "duration_bucket": "short",
+      "prediction": "egocentric",
+      "confidence": 0.966546175542617,
+      "extract_s": 0.2693199579953216
+    },
+    {
+      "video_id": "DfZIv2FKWj4",
+      "silver_label": "sports",
+      "sub_category": "Other Sports",
+      "duration_bucket": "medium",
+      "prediction": "sports",
+      "confidence": 0.4650383386788392,
+      "extract_s": 0.2562607919680886
+    },
+    {
+      "video_id": "ElWG0_kjy_Y",
+      "silver_label": "podcast",
+      "sub_category": "Literature & Art",
+      "duration_bucket": "long",
+      "prediction": "podcast",
+      "confidence": 0.40118014735182445,
+      "extract_s": 0.2578547910088673
+    },
+    {
+      "video_id": "FkrIcmXvv18",
+      "silver_label": "performance",
+      "sub_category": "Stage Play",
+      "duration_bucket": "long",
+      "prediction": "podcast",
+      "confidence": 0.5896308350797024,
+      "extract_s": 0.22574562503723428
+    },
+    {
+      "video_id": "FlcVBKTSjRs",
+      "silver_label": "egocentric",
+      "sub_category": "Handicraft",
+      "duration_bucket": "short",
+      "prediction": "podcast",
+      "confidence": 0.7260040774101206,
+      "extract_s": 0.2118233340443112
+    },
+    {
+      "video_id": "G267g0DpCVg",
+      "silver_label": "narrative",
+      "sub_category": "Movie & TV Show",
+      "duration_bucket": "short",
+      "prediction": "sports",
+      "confidence": 0.40457124701710634,
+      "extract_s": 0.2073090830235742
+    },
+    {
+      "video_id": "HK13nVxBYxI",
+      "silver_label": "news",
+      "sub_category": "News Report",
+      "duration_bucket": "medium",
+      "prediction": "news",
+      "confidence": 0.6284678790497528,
+      "extract_s": 0.2295819579740055
+    },
+    {
+      "video_id": "IaTaaNinolU",
+      "silver_label": "podcast",
+      "sub_category": "Literature & Art",
+      "duration_bucket": "medium",
+      "prediction": "podcast",
+      "confidence": 0.8506844099848326,
+      "extract_s": 0.2003736249753274
+    },
+    {
+      "video_id": "J5Npf2xJpag",
+      "silver_label": "podcast",
+      "sub_category": "Finance & Commerce",
+      "duration_bucket": "long",
+      "prediction": "lifestyle",
+      "confidence": 0.4424686153188874,
+      "extract_s": 0.18921974999830127
+    },
+    {
+      "video_id": "K0mjUgHKfJo",
+      "silver_label": "wildlife",
+      "sub_category": "Geography",
+      "duration_bucket": "short",
+      "prediction": "podcast",
+      "confidence": 0.5436366446399441,
+      "extract_s": 0.12254945799941197
+    },
+    {
+      "video_id": "K7YNoRZMv2k",
+      "silver_label": "lifestyle",
+      "sub_category": "Fashion",
+      "duration_bucket": "long",
+      "prediction": "egocentric",
+      "confidence": 0.3582433152074599,
+      "extract_s": 0.24938879103865474
+    },
+    {
+      "video_id": "KlbDo9o5SC8",
+      "silver_label": "sports",
+      "sub_category": "Football",
+      "duration_bucket": "medium",
+      "prediction": "sports",
+      "confidence": 0.5970550975922957,
+      "extract_s": 0.3594207079731859
+    },
+    {
+      "video_id": "LCfBYE97rFk",
+      "silver_label": "podcast",
+      "sub_category": "Literature & Art",
+      "duration_bucket": "long",
+      "prediction": "narrative",
+      "confidence": 0.4924929277668302,
+      "extract_s": 0.24187674996210262
+    },
+    {
+      "video_id": "LlajSKnbcGk",
+      "silver_label": "gameplay",
+      "sub_category": "Esports",
+      "duration_bucket": "short",
+      "prediction": "performance",
+      "confidence": 0.8069380271503657,
+      "extract_s": 0.3480644170194864
+    },
+    {
+      "video_id": "Lv7cYKTYE2g",
+      "silver_label": "podcast",
+      "sub_category": "Multilingual",
+      "duration_bucket": "short",
+      "prediction": "news",
+      "confidence": 0.4479808585059386,
+      "extract_s": 0.1785542499856092
+    },
+    {
+      "video_id": "M69Sn3OERZo",
+      "silver_label": "narrative",
+      "sub_category": "Animation",
+      "duration_bucket": "short",
+      "prediction": "lifestyle",
+      "confidence": 0.3046530675789647,
+      "extract_s": 0.20751274999929592
+    },
+    {
+      "video_id": "MPfuSfiZ96A",
+      "silver_label": "narrative",
+      "sub_category": "Documentary",
+      "duration_bucket": "short",
+      "prediction": "podcast",
+      "confidence": 0.6189967145369409,
+      "extract_s": 0.21719145798124373
+    },
+    {
+      "video_id": "MaAv2IVzqhM",
+      "silver_label": "podcast",
+      "sub_category": "Astronomy",
+      "duration_bucket": "medium",
+      "prediction": "narrative",
+      "confidence": 0.9103710680260498,
+      "extract_s": 0.27858062501763925
+    },
+    {
+      "video_id": "NEFG7YcIDcI",
+      "silver_label": "wildlife",
+      "sub_category": "Geography",
+      "duration_bucket": "short",
+      "prediction": "egocentric",
+      "confidence": 0.7448558625971285,
+      "extract_s": 0.3085887909983285
+    },
+    {
+      "video_id": "NeLj-gLWgug",
+      "silver_label": "egocentric",
+      "sub_category": "Daily Life",
+      "duration_bucket": "medium",
+      "prediction": "narrative",
+      "confidence": 0.735462249876903,
+      "extract_s": 0.230105500028003
+    },
+    {
+      "video_id": "O7zcPvQDIMU",
+      "silver_label": "podcast",
+      "sub_category": "Humanity & History",
+      "duration_bucket": "long",
+      "prediction": "narrative",
+      "confidence": 0.5446074791953384,
+      "extract_s": 0.24720525002339855
+    },
+    {
+      "video_id": "OGQ7KwUXuBk",
+      "silver_label": "lifestyle",
+      "sub_category": "Fashion",
+      "duration_bucket": "short",
+      "prediction": "egocentric",
+      "confidence": 0.4740574641641391,
+      "extract_s": 0.2458291669609025
+    },
+    {
+      "video_id": "P69idA8JO98",
+      "silver_label": "performance",
+      "sub_category": "Stage Play",
+      "duration_bucket": "long",
+      "prediction": "podcast",
+      "confidence": 0.8557119292435492,
+      "extract_s": 0.13704850000794977
+    },
+    {
+      "video_id": "QrmxMNBhH2Q",
+      "silver_label": "narrative",
+      "sub_category": "Documentary",
+      "duration_bucket": "medium",
+      "prediction": "podcast",
+      "confidence": 0.3264129203414546,
+      "extract_s": 0.188566708995495
+    },
+    {
+      "video_id": "QxYHkKLaFmY",
+      "silver_label": "narrative",
+      "sub_category": "Movie & TV Show",
+      "duration_bucket": "medium",
+      "prediction": "performance",
+      "confidence": 0.5909379741382698,
+      "extract_s": 0.2439420419977978
+    },
+    {
+      "video_id": "Qyg_91gNHCc",
+      "silver_label": "wildlife",
+      "sub_category": "Geography",
+      "duration_bucket": "short",
+      "prediction": "podcast",
+      "confidence": 0.5476245044549471,
+      "extract_s": 0.21391091699479148
+    },
+    {
+      "video_id": "RU8IfXp7LbE",
+      "silver_label": "egocentric",
+      "sub_category": "Daily Life",
+      "duration_bucket": "short",
+      "prediction": "lifestyle",
+      "confidence": 0.5111578990918251,
+      "extract_s": 0.2778161249589175
+    },
+    {
+      "video_id": "RgJVug6iNs8",
+      "silver_label": "performance",
+      "sub_category": "Stage Play",
+      "duration_bucket": "long",
+      "prediction": "performance",
+      "confidence": 0.9787085045360912,
+      "extract_s": 0.30278166703647
+    },
+    {
+      "video_id": "RwdvZLz-aSk",
+      "silver_label": "sports",
+      "sub_category": "Football",
+      "duration_bucket": "long",
+      "prediction": "lifestyle",
+      "confidence": 0.9587734703281228,
+      "extract_s": 0.30190500000026077
+    },
+    {
+      "video_id": "S8w44Tl5atk",
+      "silver_label": "gameplay",
+      "sub_category": "Esports",
+      "duration_bucket": "long",
+      "prediction": "sports",
+      "confidence": 0.7082737106039131,
+      "extract_s": 0.29013266699621454
+    },
+    {
+      "video_id": "SB4NLADmT_k",
+      "silver_label": "sports",
+      "sub_category": "Athletics",
+      "duration_bucket": "long",
+      "prediction": "performance",
+      "confidence": 0.49768267304310454,
+      "extract_s": 0.31654999998863786
+    },
+    {
+      "video_id": "SBssmtYTJpM",
+      "silver_label": "sports",
+      "sub_category": "Athletics",
+      "duration_bucket": "medium",
+      "prediction": "sports",
+      "confidence": 0.4020340368262953,
+      "extract_s": 0.25406037498032674
+    },
+    {
+      "video_id": "UIX6f0xMQ2U",
+      "silver_label": "sports",
+      "sub_category": "Athletics",
+      "duration_bucket": "medium",
+      "prediction": "sports",
+      "confidence": 0.7715667409918143,
+      "extract_s": 0.2865806659683585
+    },
+    {
+      "video_id": "URUJD5NEXC8",
+      "silver_label": "podcast",
+      "sub_category": "Biology & Medicine",
+      "duration_bucket": "medium",
+      "prediction": "egocentric",
+      "confidence": 0.3743490576887201,
+      "extract_s": 0.1894062909996137
+    },
+    {
+      "video_id": "Xjf5N9S3jAA",
+      "silver_label": "sports",
+      "sub_category": "Other Sports",
+      "duration_bucket": "long",
+      "prediction": "sports",
+      "confidence": 0.45097828709891613,
+      "extract_s": 0.22313858300913125
+    },
+    {
+      "video_id": "YPaLGP_xr-w",
+      "silver_label": "podcast",
+      "sub_category": "Literature & Art",
+      "duration_bucket": "short",
+      "prediction": "lifestyle",
+      "confidence": 0.4418919067813839,
+      "extract_s": 0.24039300001459196
+    },
+    {
+      "video_id": "YlAefotZNAc",
+      "silver_label": "news",
+      "sub_category": "News Report",
+      "duration_bucket": "short",
+      "prediction": "sports",
+      "confidence": 0.3401703213162564,
+      "extract_s": 0.21981300000334159
+    },
+    {
+      "video_id": "YtAL8y2lACs",
+      "silver_label": "wildlife",
+      "sub_category": "Geography",
+      "duration_bucket": "long",
+      "prediction": "wildlife",
+      "confidence": 0.5970100921556148,
+      "extract_s": 0.13756912504322827
+    },
+    {
+      "video_id": "ZQIZx5Oqw88",
+      "silver_label": "sports",
+      "sub_category": "Athletics",
+      "duration_bucket": "medium",
+      "prediction": "egocentric",
+      "confidence": 0.7894913321213025,
+      "extract_s": 0.3309767920291051
+    },
+    {
+      "video_id": "_qepWb_NVj4",
+      "silver_label": "wildlife",
+      "sub_category": "Geography",
+      "duration_bucket": "medium",
+      "prediction": "podcast",
+      "confidence": 0.8440029431557411,
+      "extract_s": 0.26087266602553427
+    },
+    {
+      "video_id": "_w4XRiUVfY4",
+      "silver_label": "performance",
+      "sub_category": "Stage Play",
+      "duration_bucket": "medium",
+      "prediction": "lifestyle",
+      "confidence": 0.9438040201916473,
+      "extract_s": 0.1325799580081366
+    },
+    {
+      "video_id": "a7jZszvFpTY",
+      "silver_label": "performance",
+      "sub_category": "Acrobatics",
+      "duration_bucket": "medium",
+      "prediction": "performance",
+      "confidence": 0.4471210359785879,
+      "extract_s": 0.3019567499868572
+    },
+    {
+      "video_id": "a8IGDMrohnY",
+      "silver_label": "performance",
+      "sub_category": "Magic Show",
+      "duration_bucket": "medium",
+      "prediction": "performance",
+      "confidence": 0.6713610518582194,
+      "extract_s": 0.2422449579462409
+    },
+    {
+      "video_id": "awHc8IySU-I",
+      "silver_label": "sports",
+      "sub_category": "Other Sports",
+      "duration_bucket": "medium",
+      "prediction": "sports",
+      "confidence": 0.9271607137156759,
+      "extract_s": 0.30794450000394136
+    },
+    {
+      "video_id": "bepwr1-CNRU",
+      "silver_label": "podcast",
+      "sub_category": "Technology",
+      "duration_bucket": "medium",
+      "prediction": "podcast",
+      "confidence": 0.8630203894480006,
+      "extract_s": 0.11712129204533994
+    },
+    {
+      "video_id": "biiLScgI3u4",
+      "silver_label": "egocentric",
+      "sub_category": "Handicraft",
+      "duration_bucket": "medium",
+      "prediction": "egocentric",
+      "confidence": 0.9338325462968381,
+      "extract_s": 0.10787570796674117
+    },
+    {
+      "video_id": "c0siCya457M",
+      "silver_label": "news",
+      "sub_category": "News Report",
+      "duration_bucket": "short",
+      "prediction": "lifestyle",
+      "confidence": 0.5488849027199074,
+      "extract_s": 0.2673635000246577
+    },
+    {
+      "video_id": "eZ5lFBPpRkM",
+      "silver_label": "lifestyle",
+      "sub_category": "Travel",
+      "duration_bucket": "long",
+      "prediction": "sports",
+      "confidence": 0.4460967514392848,
+      "extract_s": 0.3028710409998894
+    },
+    {
+      "video_id": "frX8GujpmkI",
+      "silver_label": "lifestyle",
+      "sub_category": "Fashion",
+      "duration_bucket": "short",
+      "prediction": "wildlife",
+      "confidence": 0.43757401797761963,
+      "extract_s": 0.10862266697222367
+    },
+    {
+      "video_id": "g7PjwIzqyCQ",
+      "silver_label": "podcast",
+      "sub_category": "Multilingual",
+      "duration_bucket": "short",
+      "prediction": "news",
+      "confidence": 0.44268591378733374,
+      "extract_s": 0.12770345900207758
+    },
+    {
+      "video_id": "g8UiXbc19og",
+      "silver_label": "sports",
+      "sub_category": "Athletics",
+      "duration_bucket": "long",
+      "prediction": "sports",
+      "confidence": 0.4930453629276101,
+      "extract_s": 0.33400712499860674
+    },
+    {
+      "video_id": "gTPHH880Cyc",
+      "silver_label": "sports",
+      "sub_category": "Athletics",
+      "duration_bucket": "long",
+      "prediction": "sports",
+      "confidence": 0.9533868426510528,
+      "extract_s": 0.3244891249923967
+    },
+    {
+      "video_id": "jkNxmTrrZSk",
+      "silver_label": "podcast",
+      "sub_category": "Biology & Medicine",
+      "duration_bucket": "short",
+      "prediction": "egocentric",
+      "confidence": 0.951032037003195,
+      "extract_s": 0.21769791695987806
+    },
+    {
+      "video_id": "lNvBXLbInXE",
+      "silver_label": "sports",
+      "sub_category": "Exercise",
+      "duration_bucket": "medium",
+      "prediction": "sports",
+      "confidence": 0.4818262990980223,
+      "extract_s": 0.11908974999096245
+    },
+    {
+      "video_id": "mOiEOs3ZlT8",
+      "silver_label": "podcast",
+      "sub_category": "Literature & Art",
+      "duration_bucket": "long",
+      "prediction": "performance",
+      "confidence": 0.509853246545712,
+      "extract_s": 0.22003179200692102
+    },
+    {
+      "video_id": "md6mZDhuR9s",
+      "silver_label": "sports",
+      "sub_category": "Football",
+      "duration_bucket": "long",
+      "prediction": "gameplay",
+      "confidence": 0.6362028350944777,
+      "extract_s": 0.2651869170367718
+    },
+    {
+      "video_id": "ooqdg9Wr-mo",
+      "silver_label": "egocentric",
+      "sub_category": "Food",
+      "duration_bucket": "medium",
+      "prediction": "lifestyle",
+      "confidence": 0.4601928645171393,
+      "extract_s": 0.2066438749898225
+    },
+    {
+      "video_id": "pcm_E7UoKLo",
+      "silver_label": "performance",
+      "sub_category": "Variety Show",
+      "duration_bucket": "short",
+      "prediction": "lifestyle",
+      "confidence": 0.44064850206248324,
+      "extract_s": 0.11704395897686481
+    },
+    {
+      "video_id": "qd2ivr-5oEM",
+      "silver_label": "news",
+      "sub_category": "News Report",
+      "duration_bucket": "long",
+      "prediction": "podcast",
+      "confidence": 0.49652220273574305,
+      "extract_s": 0.24866675003431737
+    },
+    {
+      "video_id": "uVR-DZQuRbM",
+      "silver_label": "lifestyle",
+      "sub_category": "Fashion",
+      "duration_bucket": "short",
+      "prediction": "egocentric",
+      "confidence": 0.2944335011809231,
+      "extract_s": 0.14693991700187325
+    },
+    {
+      "video_id": "vDzNVHXc66U",
+      "silver_label": "egocentric",
+      "sub_category": "Handicraft",
+      "duration_bucket": "long",
+      "prediction": "egocentric",
+      "confidence": 0.4679378061514651,
+      "extract_s": 0.3247376249637455
+    },
+    {
+      "video_id": "vf3sPa2W0sA",
+      "silver_label": "sports",
+      "sub_category": "Athletics",
+      "duration_bucket": "medium",
+      "prediction": "sports",
+      "confidence": 0.2712573441047242,
+      "extract_s": 0.23560487502254546
+    },
+    {
+      "video_id": "vzfTpidE5wg",
+      "silver_label": "egocentric",
+      "sub_category": "Daily Life",
+      "duration_bucket": "long",
+      "prediction": "egocentric",
+      "confidence": 0.9064175152258345,
+      "extract_s": 0.2409172499901615
+    },
+    {
+      "video_id": "wGfRSojH0PE",
+      "silver_label": "sports",
+      "sub_category": "Other Sports",
+      "duration_bucket": "short",
+      "prediction": "sports",
+      "confidence": 0.5493984417468973,
+      "extract_s": 0.46127470798091963
+    },
+    {
+      "video_id": "x-ccfWcbht4",
+      "silver_label": "lifestyle",
+      "sub_category": "Fashion",
+      "duration_bucket": "medium",
+      "prediction": "egocentric",
+      "confidence": 0.459131897077692,
+      "extract_s": 0.2037607500096783
+    },
+    {
+      "video_id": "xKiRmesHWIA",
+      "silver_label": "podcast",
+      "sub_category": "Humanity & History",
+      "duration_bucket": "long",
+      "prediction": "performance",
+      "confidence": 0.3828537160543302,
+      "extract_s": 0.20817024999996647
+    },
+    {
+      "video_id": "xvQOEdwAgj0",
+      "silver_label": "gameplay",
+      "sub_category": "Esports",
+      "duration_bucket": "long",
+      "prediction": "gameplay",
+      "confidence": 0.833107491235103,
+      "extract_s": 0.29321691702352837
+    },
+    {
+      "video_id": "y9Fne3oUwX4",
+      "silver_label": "egocentric",
+      "sub_category": "Food",
+      "duration_bucket": "long",
+      "prediction": "egocentric",
+      "confidence": 0.4407857896303842,
+      "extract_s": 0.2798941670334898
+    },
+    {
+      "video_id": "zIbNJCSCEjk",
+      "silver_label": "podcast",
+      "sub_category": "Finance & Commerce",
+      "duration_bucket": "medium",
+      "prediction": "podcast",
+      "confidence": 0.6143283546537851,
+      "extract_s": 0.24595062498701736
+    }
+  ]
+}
