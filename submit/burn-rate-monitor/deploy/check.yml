@@ -1,0 +1,39 @@
+# Copy this file to .github/workflows/burn.yml in the repository you deploy.
+# GitHub only runs workflows that live at the root of the repository.
+
+name: burn rate
+
+on:
+  workflow_dispatch:
+    inputs:
+      workbook:
+        description: Workbook path inside the repo
+        required: true
+        default: examples/acme.xlsx
+        type: string
+      reasoner:
+        description: local, openrouter, or claude
+        default: local
+        type: choice
+        options:
+          - local
+          - openrouter
+          - claude
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check
+        working-directory: submit/burn-rate-monitor
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLAUDE_KEY: ${{ secrets.CLAUDE_KEY }}
+          OPENROUTER_MODEL: openai/gpt-4o-mini
+          BURN_WEBHOOK: ${{ secrets.BURN_WEBHOOK }}
+          BURN_WEBHOOK_SECRET: ${{ secrets.BURN_WEBHOOK_SECRET }}
+        run: python -m burn check "${{ inputs.workbook }}" --reasoner "${{ inputs.reasoner }}"

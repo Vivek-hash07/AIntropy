@@ -1,0 +1,2 @@
+# The desk uses the Python standard library, including its xlsx reader.
+# A cloud note is optional. See the README, "Which key this uses".

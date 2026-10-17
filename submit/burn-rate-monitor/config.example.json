@@ -1,0 +1,6 @@
+{
+  "workbook": "examples/acme.xlsx",
+  "reasoner": "local",
+  "policy": "",
+  "sinks": ["stdout"]
+}

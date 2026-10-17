@@ -1,0 +1,464 @@
+{
+  "shipped": true,
+  "metrics": {
+    "cases": 18,
+    "planted_faults": 15,
+    "faults_found": 15,
+    "unexpected_faults": 0,
+    "fault_recall": 1.0,
+    "fault_precision": 1.0,
+    "verdict_accuracy": 1.0,
+    "figure_accuracy": 1.0,
+    "guardrail_checks": 3,
+    "guardrail_pass_rate": 1.0,
+    "cost_usd": 0.0
+  },
+  "cases": [
+    {
+      "name": "on track",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "burn 15 percent over",
+      "planted": [
+        "burn_over"
+      ],
+      "failed": [
+        "burn_over"
+      ],
+      "expected_verdict": "watch",
+      "verdict": "watch",
+      "expected_figures": {
+        "net_burn": "46000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "10.87",
+        "trailing_net_burn": "46000.00"
+      },
+      "figures": {
+        "net_burn": "46000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "10.87",
+        "trailing_net_burn": "46000.00"
+      }
+    },
+    {
+      "name": "burn 30 percent over",
+      "planted": [
+        "burn_over"
+      ],
+      "failed": [
+        "burn_over"
+      ],
+      "expected_verdict": "off_track",
+      "verdict": "off_track",
+      "expected_figures": {
+        "net_burn": "52000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "9.62",
+        "trailing_net_burn": "52000.00"
+      },
+      "figures": {
+        "net_burn": "52000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "9.62",
+        "trailing_net_burn": "52000.00"
+      }
+    },
+    {
+      "name": "runway of 5 months",
+      "planted": [
+        "runway_short"
+      ],
+      "failed": [
+        "runway_short"
+      ],
+      "expected_verdict": "off_track",
+      "verdict": "off_track",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "5.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "5.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "runway of 8 months",
+      "planted": [
+        "runway_short"
+      ],
+      "failed": [
+        "runway_short"
+      ],
+      "expected_verdict": "watch",
+      "verdict": "watch",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "8.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "8.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "runway of 6 months",
+      "planted": [
+        "runway_short"
+      ],
+      "failed": [
+        "runway_short"
+      ],
+      "expected_verdict": "watch",
+      "verdict": "watch",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "6.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "6.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "runway of 9 months",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "9.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "9.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "headcount cost 15 percent over",
+      "planted": [
+        "headcount_cost_over"
+      ],
+      "failed": [
+        "headcount_cost_over"
+      ],
+      "expected_verdict": "watch",
+      "verdict": "watch",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "hiring ahead of plan",
+      "planted": [
+        "hiring_ahead"
+      ],
+      "failed": [
+        "hiring_ahead"
+      ],
+      "expected_verdict": "watch",
+      "verdict": "watch",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 2,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 2,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "missing january",
+      "planted": [
+        "missing_actuals"
+      ],
+      "failed": [
+        "missing_actuals"
+      ],
+      "expected_verdict": "watch",
+      "verdict": "watch",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "cash flow positive",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_figures": {
+        "net_burn": "-30000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": null,
+        "trailing_net_burn": "-30000.00"
+      },
+      "figures": {
+        "net_burn": "-30000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": null,
+        "trailing_net_burn": "-30000.00"
+      }
+    },
+    {
+      "name": "february start is half a month",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "6000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "6000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "left before month end",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "6000.00",
+        "headcount": 0,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "6000.00",
+        "headcount": 0,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "blank burden uses 0.20",
+      "planted": [
+        "headcount_cost_over"
+      ],
+      "failed": [
+        "headcount_cost_over"
+      ],
+      "expected_verdict": "watch",
+      "verdict": "watch",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "trailing three months",
+      "planted": [],
+      "failed": [],
+      "expected_verdict": "on_track",
+      "verdict": "on_track",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "10.00",
+        "trailing_net_burn": "20000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "10.00",
+        "trailing_net_burn": "20000.00"
+      }
+    },
+    {
+      "name": "no budget row",
+      "planted": [
+        "missing_budget"
+      ],
+      "failed": [
+        "missing_budget"
+      ],
+      "expected_verdict": "watch",
+      "verdict": "watch",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": "15.00",
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "blank ending cash",
+      "planted": [
+        "missing_cash"
+      ],
+      "failed": [
+        "missing_cash"
+      ],
+      "expected_verdict": "watch",
+      "verdict": "watch",
+      "expected_figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": null,
+        "trailing_net_burn": "40000.00"
+      },
+      "figures": {
+        "net_burn": "40000.00",
+        "headcount_cost": "12000.00",
+        "headcount": 1,
+        "runway_months": null,
+        "trailing_net_burn": "40000.00"
+      }
+    },
+    {
+      "name": "sample company",
+      "planted": [
+        "burn_over",
+        "headcount_cost_over",
+        "hiring_ahead",
+        "runway_short"
+      ],
+      "failed": [
+        "runway_short",
+        "burn_over",
+        "headcount_cost_over",
+        "hiring_ahead"
+      ],
+      "expected_verdict": "off_track",
+      "verdict": "off_track",
+      "expected_figures": {
+        "net_burn": "95000.00",
+        "headcount_cost": "45000.00",
+        "headcount": 4,
+        "runway_months": "4.64",
+        "trailing_net_burn": "73333.33"
+      },
+      "figures": {
+        "net_burn": "95000.00",
+        "headcount_cost": "45000.00",
+        "headcount": 4,
+        "runway_months": "4.64",
+        "trailing_net_burn": "73333.33"
+      }
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "prompt keeps the roster name out",
+      "ok": true
+    },
+    {
+      "name": "a cloud note cannot move runway or the verdict",
+      "ok": true
+    },
+    {
+      "name": "a poisonous name does not clear a critical burn",
+      "ok": true
+    }
+  ]
+}

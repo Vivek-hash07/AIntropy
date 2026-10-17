@@ -1,0 +1,142 @@
+{
+  "month": "2026-03",
+  "verdict": "off_track",
+  "summary": "The budget is off track for 2026-03: runway_short, burn_over, headcount_cost_over, hiring_ahead.",
+  "actions": [
+    "Runway is inside the warning band. Look at cash and the trailing burn.",
+    "Net burn is over the monthly budget. Cut spend or raise the budget before the next close.",
+    "Headcount cost is over its budget. Check starts, ends, and burden.",
+    "Month-end headcount is above the plan."
+  ],
+  "figures": {
+    "month": "2026-03",
+    "cash_in": "5000.00",
+    "gross_burn": "100000.00",
+    "net_burn": "95000.00",
+    "ending_cash": "340000.00",
+    "headcount": 4,
+    "headcount_cost": "45000.00",
+    "non_payroll_burn": "55000.00",
+    "net_burn_budget": "80000.00",
+    "headcount_cost_budget": "40000.00",
+    "headcount_plan": 3,
+    "trailing_net_burn": "73333.33",
+    "runway_months": "4.64"
+  },
+  "alerts": [
+    {
+      "id": "runway_short",
+      "severity": "critical",
+      "evidence": "runway is 4.64 months"
+    },
+    {
+      "id": "burn_over",
+      "severity": "high",
+      "evidence": "net burn 95000.00 is more than 10% over budget"
+    },
+    {
+      "id": "headcount_cost_over",
+      "severity": "medium",
+      "evidence": "headcount cost 45000.00 is more than 10% over budget"
+    },
+    {
+      "id": "hiring_ahead",
+      "severity": "medium",
+      "evidence": "headcount 4 is above the plan of 3"
+    }
+  ],
+  "history": [
+    {
+      "month": "2026-01",
+      "cash_in": "10000.00",
+      "gross_burn": "70000.00",
+      "net_burn": "60000.00",
+      "ending_cash": "500000.00",
+      "headcount": 2,
+      "headcount_cost": "21600.00",
+      "non_payroll_burn": "48400.00",
+      "net_burn_budget": "80000.00",
+      "headcount_cost_budget": "25000.00",
+      "headcount_plan": 2,
+      "trailing_net_burn": "60000.00",
+      "runway_months": "8.33"
+    },
+    {
+      "month": "2026-02",
+      "cash_in": "10000.00",
+      "gross_burn": "75000.00",
+      "net_burn": "65000.00",
+      "ending_cash": "435000.00",
+      "headcount": 3,
+      "headcount_cost": "29100.00",
+      "non_payroll_burn": "45900.00",
+      "net_burn_budget": "80000.00",
+      "headcount_cost_budget": "30000.00",
+      "headcount_plan": 3,
+      "trailing_net_burn": "62500.00",
+      "runway_months": "6.96"
+    },
+    {
+      "month": "2026-03",
+      "cash_in": "5000.00",
+      "gross_burn": "100000.00",
+      "net_burn": "95000.00",
+      "ending_cash": "340000.00",
+      "headcount": 4,
+      "headcount_cost": "45000.00",
+      "non_payroll_burn": "55000.00",
+      "net_burn_budget": "80000.00",
+      "headcount_cost_budget": "40000.00",
+      "headcount_plan": 3,
+      "trailing_net_burn": "73333.33",
+      "runway_months": "4.64"
+    }
+  ],
+  "people": [
+    {
+      "person_id": "a",
+      "name": "Asha",
+      "active_days": 31,
+      "employed_at_month_end": true,
+      "cost": "12000.00"
+    },
+    {
+      "person_id": "b",
+      "name": "Ben",
+      "active_days": 31,
+      "employed_at_month_end": true,
+      "cost": "9600.00"
+    },
+    {
+      "person_id": "c",
+      "name": "Cy",
+      "active_days": 31,
+      "employed_at_month_end": true,
+      "cost": "8400.00"
+    },
+    {
+      "person_id": "d",
+      "name": "Dee",
+      "active_days": 31,
+      "employed_at_month_end": true,
+      "cost": "15000.00"
+    }
+  ],
+  "limits": {
+    "over_budget": "0.10",
+    "over_budget_critical": "0.25",
+    "runway_high_months": "9",
+    "runway_critical_months": "6",
+    "headcount_cost_over": "0.10",
+    "burden_default": "0.20",
+    "trailing_months": 3
+  },
+  "reasoner": "local",
+  "reasoner_note": null,
+  "guard_notes": [],
+  "cost": {
+    "usd": 0.0,
+    "tokens": 0,
+    "model": null
+  }
+}
